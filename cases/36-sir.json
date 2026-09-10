@@ -1,0 +1,24 @@
+{
+  "case": 36,
+  "domain": "1. Epidemiology / public health",
+  "name": "SIR epidemic",
+  "source": "Kermack & McKendrick 1927, constant-rate special case (§10); see poietic-mcp-cases.md §6.6",
+  "slug": "36-sir",
+  "simulation": { "startTime": 0, "finalTime": 60, "timeStep": 0.1, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "susceptible", "formula": "999" },
+    { "type": "Stock", "name": "infectious", "formula": "1" },
+    { "type": "Stock", "name": "removed", "formula": "0" },
+    { "type": "FlowRate", "name": "infection", "formula": "kappa * susceptible * infectious" },
+    { "type": "FlowRate", "name": "removal", "formula": "ell * infectious" },
+    { "type": "Auxiliary", "name": "kappa", "formula": "0.0005" },
+    { "type": "Auxiliary", "name": "ell", "formula": "0.25" },
+    { "type": "Auxiliary", "name": "total_population", "formula": "susceptible + infectious + removed" },
+    { "type": "Auxiliary", "name": "threshold_density", "formula": "ell / kappa" }
+  ],
+  "flows": [["susceptible", "infection"], ["infection", "infectious"], ["infectious", "removal"], ["removal", "removed"]],
+  "checks": [
+    { "variable": "removed", "finalMin": 740, "finalMax": 850, "desc": "epidemic runs to completion; most of the population is removed" },
+    { "variable": "susceptible", "finalMin": 150, "finalMax": 260, "desc": "ends with susceptibles left (final-size effect, R0 = 2 → ~20%)" }
+  ]
+}

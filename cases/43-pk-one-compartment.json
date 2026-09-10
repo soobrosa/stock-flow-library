@@ -1,0 +1,28 @@
+{
+  "case": 43,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "One-compartment pharmacokinetics",
+  "source": "Teorell 1937 / Gibaldi & Perrier 1982; see poietic-mcp-cases.md case 43",
+  "slug": "43-pk-one-compartment",
+  "simulation": { "startTime": 0, "finalTime": 24, "timeStep": 0.05, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "drug_in_gut", "formula": "500" },
+    { "type": "Stock", "name": "drug_in_plasma", "formula": "0" },
+    { "type": "FlowRate", "name": "absorption", "formula": "ka * drug_in_gut" },
+    { "type": "FlowRate", "name": "elimination", "formula": "ke * drug_in_plasma" },
+    { "type": "Auxiliary", "name": "ka", "formula": "1.0" },
+    { "type": "Auxiliary", "name": "ke", "formula": "0.2" },
+    { "type": "Auxiliary", "name": "apparent_volume", "formula": "100" },
+    { "type": "Auxiliary", "name": "plasma_concentration", "formula": "drug_in_plasma / apparent_volume" },
+    { "type": "Auxiliary", "name": "half_life", "formula": "0.693 / ke" }
+  ],
+  "flows": [
+    ["drug_in_gut", "absorption"],
+    ["absorption", "drug_in_plasma"],
+    ["drug_in_plasma", "elimination"]
+  ],
+  "checks": [
+    { "variable": "drug_in_gut", "finalMin": 0, "finalMax": 1, "desc": "dose fully absorbed" },
+    { "variable": "drug_in_plasma", "finalMin": 0, "finalMax": 10, "desc": "plasma in terminal elimination phase (analytic: 500/0.8*e^-4.8 = 5.1 mg at 24 h)" }
+  ]
+}

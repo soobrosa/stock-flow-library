@@ -1,0 +1,31 @@
+{
+  "case": 47,
+  "domain": "11. Reliability & maintainability engineering",
+  "name": "Markov reliability states (up/down)",
+  "source": "Billinton & Allan 1992 / Rausand & Høyland 2004; see poietic-mcp-cases.md case 47",
+  "slug": "47-markov-reliability",
+  "simulation": { "startTime": 0, "finalTime": 200, "timeStep": 0.25, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "units_operating", "formula": "100" },
+    { "type": "Stock", "name": "units_failed", "formula": "0" },
+    { "type": "FlowRate", "name": "failure", "formula": "lambda * units_operating" },
+    { "type": "FlowRate", "name": "repair", "formula": "mu * units_failed" },
+    { "type": "Auxiliary", "name": "lambda", "formula": "0.002" },
+    { "type": "Auxiliary", "name": "mu", "formula": "0.1" },
+    { "type": "Auxiliary", "name": "units_total", "formula": "units_operating + units_failed" },
+    { "type": "Auxiliary", "name": "availability", "formula": "units_operating / units_total" },
+    { "type": "Auxiliary", "name": "steady_state_availability", "formula": "mu / (mu + lambda)" },
+    { "type": "Auxiliary", "name": "outage_cost_rate", "formula": "(1 - availability) * cost_per_outage_hour" },
+    { "type": "Auxiliary", "name": "cost_per_outage_hour", "formula": "5000" }
+  ],
+  "flows": [
+    ["units_operating", "failure"],
+    ["failure", "units_failed"],
+    ["units_failed", "repair"],
+    ["repair", "units_operating"]
+  ],
+  "checks": [
+    { "variable": "availability", "finalMin": 0.96, "finalMax": 0.999, "desc": "availability converges to mu / (mu + lambda) = 0.9804" },
+    { "variable": "units_operating", "finalMin": 95, "finalMax": 100, "desc": "operating units settle at total × steady-state availability" }
+  ]
+}

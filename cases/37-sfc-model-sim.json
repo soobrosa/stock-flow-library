@@ -1,0 +1,44 @@
+{
+  "case": 37,
+  "domain": "2. Macroeconomics — Stock-Flow Consistent (SFC)",
+  "name": "Godley & Lavoie Model SIM (pure money version)",
+  "source": "Godley & Lavoie 2007, ch. 3 pp. 103–108 (money-only model; bills arrive in Model PC); see poietic-mcp-cases.md §6.12",
+  "slug": "37-sfc-model-sim",
+  "simulation": { "startTime": 0, "finalTime": 80, "timeStep": 1, "solver": "euler" },
+  "nodes": [
+    { "type": "Stock", "name": "household_money", "formula": "0", "extra": { "allows_negative": "true" } },
+    { "type": "Stock", "name": "producer_revenue", "formula": "0", "extra": { "allows_negative": "true" } },
+    { "type": "Stock", "name": "government_money", "formula": "0", "extra": { "allows_negative": "true" } },
+    { "type": "Stock", "name": "national_income", "formula": "0" },
+    { "type": "FlowRate", "name": "consumption", "formula": "alpha_1 * disposable_income + alpha_2 * household_money" },
+    { "type": "FlowRate", "name": "govt_purchases", "formula": "govt_spending" },
+    { "type": "FlowRate", "name": "wage_payment", "formula": "national_income" },
+    { "type": "FlowRate", "name": "taxes", "formula": "theta * national_income" },
+    { "type": "FlowRate", "name": "income_up", "formula": "max(0, consumption + govt_purchases - national_income)" },
+    { "type": "FlowRate", "name": "income_down", "formula": "max(0, national_income - consumption - govt_purchases)" },
+    { "type": "Auxiliary", "name": "alpha_1", "formula": "0.6" },
+    { "type": "Auxiliary", "name": "alpha_2", "formula": "0.4" },
+    { "type": "Auxiliary", "name": "theta", "formula": "0.2" },
+    { "type": "Auxiliary", "name": "govt_spending", "formula": "20" },
+    { "type": "Auxiliary", "name": "disposable_income", "formula": "national_income - taxes" },
+    { "type": "Auxiliary", "name": "government_deficit", "formula": "govt_spending - taxes" },
+    { "type": "Auxiliary", "name": "income_steady_state", "formula": "govt_spending / theta" },
+    { "type": "Auxiliary", "name": "money_steady_state", "formula": "(1 - alpha_1) * income_steady_state / alpha_2" }
+  ],
+  "flows": [
+    ["household_money", "consumption"],
+    ["consumption", "producer_revenue"],
+    ["government_money", "govt_purchases"],
+    ["govt_purchases", "producer_revenue"],
+    ["producer_revenue", "wage_payment"],
+    ["wage_payment", "household_money"],
+    ["household_money", "taxes"],
+    ["taxes", "government_money"],
+    ["income_up", "national_income"],
+    ["national_income", "income_down"]
+  ],
+  "checks": [
+    { "variable": "national_income", "finalMin": 95, "finalMax": 105, "desc": "converges to steady state Y* = G/theta = 100" },
+    { "variable": "household_money", "finalMin": 70, "finalMax": 90, "desc": "household wealth converges to (1 - alpha_1) * Y* / alpha_2 = 80" }
+  ]
+}

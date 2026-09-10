@@ -1,0 +1,39 @@
+{
+  "case": 39,
+  "domain": "3. Ecology & resource management",
+  "name": "Gordon–Schaefer open-access fishery",
+  "source": "Gordon 1954; Meadows 2008 ch. 2 fleet economy; see poietic-mcp-cases.md §6.8/§7.5",
+  "slug": "39-fishery",
+  "simulation": { "startTime": 0, "finalTime": 100, "timeStep": 0.1, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "fish", "formula": "900" },
+    { "type": "Stock", "name": "fleet", "formula": "10" },
+    { "type": "FlowRate", "name": "regeneration", "formula": "r * fish * (1 - fish / carrying_capacity)" },
+    { "type": "FlowRate", "name": "harvest", "formula": "catchability * fleet * fish" },
+    { "type": "FlowRate", "name": "fleet_entry", "formula": "max(0, gamma * profit)" },
+    { "type": "FlowRate", "name": "fleet_exit", "formula": "fleet / fleet_lifetime" },
+    { "type": "Auxiliary", "name": "r", "formula": "0.5" },
+    { "type": "Auxiliary", "name": "carrying_capacity", "formula": "1000" },
+    { "type": "Auxiliary", "name": "catchability", "formula": "0.002" },
+    { "type": "Auxiliary", "name": "gamma", "formula": "0.08" },
+    { "type": "Auxiliary", "name": "fleet_lifetime", "formula": "15" },
+    { "type": "Auxiliary", "name": "unit_cost", "formula": "20" },
+    { "type": "Auxiliary", "name": "revenue", "formula": "price * harvest" },
+    { "type": "Auxiliary", "name": "cost", "formula": "unit_cost * fleet" },
+    { "type": "Auxiliary", "name": "profit", "formula": "revenue - cost" },
+    {
+      "type": "GraphicalFunction", "name": "price", "input": "fish", "interpolation": "linear",
+      "points": [[0, 60], [100, 20], [200, 8], [400, 3.5], [600, 2.4], [800, 1.9], [1000, 1.6]]
+    }
+  ],
+  "flows": [
+    ["regeneration", "fish"],
+    ["fish", "harvest"],
+    ["fleet_entry", "fleet"],
+    ["fleet", "fleet_exit"]
+  ],
+  "checks": [
+    { "variable": "fish", "finalMin": 1, "finalMax": 1000, "desc": "fishery approaches a bioeconomic equilibrium" },
+    { "variable": "profit", "finalMin": -60, "finalMax": 60, "desc": "open-access entry drives profit toward zero" }
+  ]
+}

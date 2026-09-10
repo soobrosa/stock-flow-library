@@ -1,0 +1,29 @@
+{
+  "case": 41,
+  "domain": "5. Hydrology & water resources",
+  "name": "Nash cascade (3 serial linear reservoirs)",
+  "source": "Nash 1957 / Sugawara 1961; see poietic-mcp-cases.md case 41",
+  "slug": "41-nash-cascade",
+  "simulation": { "startTime": 0, "finalTime": 12, "timeStep": 0.05, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "storage_1", "formula": "100" },
+    { "type": "Stock", "name": "storage_2", "formula": "0" },
+    { "type": "Stock", "name": "storage_3", "formula": "0" },
+    { "type": "FlowRate", "name": "outflow_1", "formula": "k * storage_1" },
+    { "type": "FlowRate", "name": "outflow_2", "formula": "k * storage_2" },
+    { "type": "FlowRate", "name": "outflow_3", "formula": "k * storage_3" },
+    { "type": "Auxiliary", "name": "k", "formula": "0.5" },
+    { "type": "Auxiliary", "name": "lag_time", "formula": "3 / k" }
+  ],
+  "flows": [
+    ["storage_1", "outflow_1"],
+    ["outflow_1", "storage_2"],
+    ["storage_2", "outflow_2"],
+    ["outflow_2", "storage_3"],
+    ["storage_3", "outflow_3"]
+  ],
+  "checks": [
+    { "variable": "storage_1", "finalMin": 0, "finalMax": 1, "desc": "impulse drains through the cascade" },
+    { "variable": "storage_3", "finalMin": 0, "finalMax": 10, "desc": "last reservoir in late recession by end of run" }
+  ]
+}

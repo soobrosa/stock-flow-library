@@ -1,0 +1,30 @@
+{
+  "case": 38,
+  "domain": "3. Ecology & resource management",
+  "name": "Predator–prey (Lotka–Volterra)",
+  "source": "Lotka 1925, ch. VIII, pp. 88–95; see poietic-mcp-cases.md §6.5",
+  "slug": "38-predator-prey",
+  "simulation": { "startTime": 0, "finalTime": 40, "timeStep": 0.02, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "prey", "formula": "25" },
+    { "type": "Stock", "name": "predator", "formula": "5" },
+    { "type": "FlowRate", "name": "prey_growth", "formula": "r1 * prey" },
+    { "type": "FlowRate", "name": "kills", "formula": "kappa * prey * predator" },
+    { "type": "FlowRate", "name": "predator_deaths", "formula": "d2 * predator" },
+    { "type": "Auxiliary", "name": "r1", "formula": "1.0" },
+    { "type": "Auxiliary", "name": "kappa", "formula": "0.1" },
+    { "type": "Auxiliary", "name": "d2", "formula": "0.5" },
+    { "type": "Auxiliary", "name": "prey_equilibrium", "formula": "d2 / kappa" },
+    { "type": "Auxiliary", "name": "predator_equilibrium", "formula": "r1 / kappa" }
+  ],
+  "flows": [
+    ["prey_growth", "prey"],
+    ["prey", "kills"],
+    ["kills", "predator"],
+    ["predator", "predator_deaths"]
+  ],
+  "checks": [
+    { "variable": "prey", "finalMin": 0.5, "finalMax": 60, "desc": "closed orbits: prey stays positive and bounded" },
+    { "variable": "predator", "finalMin": 0.5, "finalMax": 60, "desc": "predator stays positive and bounded" }
+  ]
+}

@@ -8,6 +8,11 @@ or models directly convertible to stocks and flows, curated as build cases for
   twelve convertible domains, collection status).
 - `poietic-mcp-cases.md` — 48 build cases: stocks, flows, and key auxiliaries for each,
   re-specified with full stock/flow/auxiliary detail (fidelity-tagged `[full-text]` / `[canonical]`).
+- `cases/`, `Makefile`, `scripts/` — one declarative build recipe per convertible domain
+  (cases 36–48), converted to validated, simulated Poietic models via
+  [poietic-mcp](https://github.com/soobrosa/poietic-mcp). `make` builds all thirteen into
+  `models/*.poietic`, validates, runs, and checks expected behavior (`output/*.csv`);
+  `make report` summarizes results.
 - `figures/` — original figures extracted from the source papers (rasterized at 150 dpi
   by `extract_figures.py`, which locates captions geometrically and crops the figure zone).
 

@@ -1,0 +1,44 @@
+{
+  "case": 40,
+  "domain": "4. Climate & integrated assessment",
+  "name": "DICE-lite / FREE carbon + temperature skeleton",
+  "source": "Fiddaman 1997 thesis; Sterman 2013 C-ROADS; build-ladder step 1, see poietic-mcp-cases.md §6.9",
+  "slug": "40-climate-lite",
+  "simulation": { "startTime": 0, "finalTime": 200, "timeStep": 0.25, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "atmosphere", "formula": "615" },
+    { "type": "Stock", "name": "mixed_layer", "formula": "675" },
+    { "type": "Stock", "name": "deep_ocean", "formula": "38000" },
+    { "type": "Stock", "name": "temperature_anomaly", "formula": "0" },
+    { "type": "FlowRate", "name": "emissions", "formula": "8" },
+    { "type": "FlowRate", "name": "ocean_uptake", "formula": "(mixed_layer_equilibrium - mixed_layer) / mixing_time" },
+    { "type": "FlowRate", "name": "mixed_to_deep", "formula": "mixed_layer / deep_mixing_time" },
+    { "type": "FlowRate", "name": "warming", "formula": "max(0, net_flux) / heat_capacity" },
+    { "type": "FlowRate", "name": "cooling", "formula": "max(0, -net_flux) / heat_capacity" },
+    { "type": "Auxiliary", "name": "preindustrial_atmosphere", "formula": "590" },
+    { "type": "Auxiliary", "name": "revelle_factor", "formula": "9.4" },
+    { "type": "Auxiliary", "name": "mixing_time", "formula": "25" },
+    { "type": "Auxiliary", "name": "deep_mixing_time", "formula": "200" },
+    { "type": "Auxiliary", "name": "mixed_layer_equilibrium", "formula": "675 * (atmosphere / preindustrial_atmosphere) ^ (1 / revelle_factor)" },
+    { "type": "Auxiliary", "name": "climate_response", "formula": "1.3 * temperature_anomaly" },
+    { "type": "Auxiliary", "name": "net_flux", "formula": "radiative_forcing - climate_response" },
+    { "type": "Auxiliary", "name": "heat_capacity", "formula": "10" },
+    {
+      "type": "GraphicalFunction", "name": "radiative_forcing", "input": "atmosphere", "interpolation": "linear",
+      "points": [[590, 0], [650, 0.47], [700, 0.79], [800, 1.48], [900, 2.08], [1000, 2.59], [1200, 3.41], [1500, 4.53]]
+    }
+  ],
+  "flows": [
+    ["emissions", "atmosphere"],
+    ["atmosphere", "ocean_uptake"],
+    ["ocean_uptake", "mixed_layer"],
+    ["mixed_layer", "mixed_to_deep"],
+    ["mixed_to_deep", "deep_ocean"],
+    ["warming", "temperature_anomaly"],
+    ["temperature_anomaly", "cooling"]
+  ],
+  "checks": [
+    { "variable": "temperature_anomaly", "finalMin": 0.5, "finalMax": 6, "desc": "warming is positive but bounded (forcing ~ 3.7*ln(715/590)/ln2 ≈ 1 °C eq., still rising)" },
+    { "variable": "atmosphere", "finalMin": 615, "finalMax": 3000, "desc": "atmospheric carbon accumulates from constant emissions" }
+  ]
+}

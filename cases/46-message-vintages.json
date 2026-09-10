@@ -1,0 +1,49 @@
+{
+  "case": 46,
+  "domain": "10. Energy systems & vehicle fleets",
+  "name": "MESSAGE capacity vintages (FIFO aging chain, pll = 30 yr)",
+  "source": "Messner & Strubegger 1995 (MESSAGE III); see poietic-mcp-cases.md §6.10",
+  "slug": "46-message-vintages",
+  "simulation": { "startTime": 0, "finalTime": 60, "timeStep": 0.25, "solver": "euler" },
+  "nodes": [
+    { "type": "Stock", "name": "vintage_0", "formula": "30" },
+    { "type": "Stock", "name": "vintage_1", "formula": "25" },
+    { "type": "Stock", "name": "vintage_2", "formula": "20" },
+    { "type": "Stock", "name": "vintage_3", "formula": "18" },
+    { "type": "Stock", "name": "vintage_4", "formula": "15" },
+    { "type": "Stock", "name": "vintage_5", "formula": "10" },
+    { "type": "FlowRate", "name": "new_capacity", "formula": "max(0, min(capacity_gap / capacity_adjust, max(smoothed_construction * growth_limit, seed_construction_rate)))" },
+    { "type": "FlowRate", "name": "aging_0", "formula": "vintage_0 / bin_width" },
+    { "type": "FlowRate", "name": "aging_1", "formula": "vintage_1 / bin_width" },
+    { "type": "FlowRate", "name": "aging_2", "formula": "vintage_2 / bin_width" },
+    { "type": "FlowRate", "name": "aging_3", "formula": "vintage_3 / bin_width" },
+    { "type": "FlowRate", "name": "aging_4", "formula": "vintage_4 / bin_width" },
+    { "type": "FlowRate", "name": "retirement", "formula": "vintage_5 / bin_width" },
+    { "type": "Stock", "name": "smoothed_construction", "formula": "0" },
+    { "type": "FlowRate", "name": "smooth_up", "formula": "max(0, (new_capacity - smoothed_construction) / 1)" },
+    { "type": "FlowRate", "name": "smooth_down", "formula": "max(0, (smoothed_construction - new_capacity) / 1)" },
+    { "type": "Auxiliary", "name": "demand", "formula": "100" },
+    { "type": "Auxiliary", "name": "plant_factor", "formula": "0.85" },
+    { "type": "Auxiliary", "name": "desired_capacity", "formula": "demand / plant_factor" },
+    { "type": "Auxiliary", "name": "total_capacity", "formula": "vintage_0 + vintage_1 + vintage_2 + vintage_3 + vintage_4 + vintage_5" },
+    { "type": "Auxiliary", "name": "capacity_gap", "formula": "desired_capacity - total_capacity" },
+    { "type": "Auxiliary", "name": "capacity_adjust", "formula": "5" },
+    { "type": "Auxiliary", "name": "growth_limit", "formula": "1.6" },
+    { "type": "Auxiliary", "name": "seed_construction_rate", "formula": "2" },
+    { "type": "Auxiliary", "name": "bin_width", "formula": "5" }
+  ],
+  "flows": [
+    ["new_capacity", "vintage_0"],
+    ["vintage_0", "aging_0"], ["aging_0", "vintage_1"],
+    ["vintage_1", "aging_1"], ["aging_1", "vintage_2"],
+    ["vintage_2", "aging_2"], ["aging_2", "vintage_3"],
+    ["vintage_3", "aging_3"], ["aging_3", "vintage_4"],
+    ["vintage_4", "aging_4"], ["aging_4", "vintage_5"],
+    ["vintage_5", "retirement"],
+    ["smooth_up", "smoothed_construction"],
+    ["smoothed_construction", "smooth_down"]
+  ],
+  "checks": [
+    { "variable": "total_capacity", "finalMin": 100, "finalMax": 140, "desc": "capacity converges to demand / plant_factor ≈ 118 within the growth limit" }
+  ]
+}

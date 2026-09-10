@@ -1,0 +1,48 @@
+{
+  "case": 45,
+  "domain": "9. Operations & supply chain",
+  "name": "Multi-echelon inventory (two echelons, anchor-and-adjust)",
+  "source": "Clark & Scarf 1960; Sterman 2000 ch. 17 eqs 17-1…17-16; see poietic-mcp-cases.md §7.1",
+  "slug": "45-multi-echelon",
+  "simulation": { "startTime": 0, "finalTime": 80, "timeStep": 1, "solver": "euler" },
+  "nodes": [
+    { "type": "Stock", "name": "retail_inventory", "formula": "400" },
+    { "type": "Stock", "name": "retail_supply_line", "formula": "300" },
+    { "type": "Stock", "name": "wholesale_inventory", "formula": "400" },
+    { "type": "Stock", "name": "wholesale_supply_line", "formula": "300" },
+    { "type": "Stock", "name": "expected_demand", "formula": "100" },
+    { "type": "FlowRate", "name": "retail_shipments", "formula": "min(demand, retail_inventory)" },
+    { "type": "FlowRate", "name": "retail_orders", "formula": "max(0, expected_demand + (desired_inventory - retail_inventory) / stock_adjust + (desired_supply_line - retail_supply_line) / supply_line_adjust)" },
+    { "type": "FlowRate", "name": "retail_arrivals", "formula": "min(retail_supply_line / delivery_delay, wholesale_inventory)" },
+    { "type": "FlowRate", "name": "retail_sl_release", "formula": "retail_arrivals" },
+    { "type": "FlowRate", "name": "wholesale_orders", "formula": "max(0, expected_demand + (desired_inventory - wholesale_inventory) / stock_adjust + (desired_supply_line - wholesale_supply_line) / supply_line_adjust)" },
+    { "type": "FlowRate", "name": "production", "formula": "wholesale_supply_line / production_delay" },
+    { "type": "FlowRate", "name": "wholesale_sl_release", "formula": "production" },
+    { "type": "FlowRate", "name": "forecast_up", "formula": "max(0, (demand - expected_demand) / forecast_time)" },
+    { "type": "FlowRate", "name": "forecast_down", "formula": "max(0, (expected_demand - demand) / forecast_time)" },
+    { "type": "Auxiliary", "name": "demand", "formula": "100" },
+    { "type": "Auxiliary", "name": "desired_inventory", "formula": "400" },
+    { "type": "Auxiliary", "name": "desired_supply_line", "formula": "300" },
+    { "type": "Auxiliary", "name": "stock_adjust", "formula": "2" },
+    { "type": "Auxiliary", "name": "supply_line_adjust", "formula": "4" },
+    { "type": "Auxiliary", "name": "delivery_delay", "formula": "3" },
+    { "type": "Auxiliary", "name": "production_delay", "formula": "3" },
+    { "type": "Auxiliary", "name": "forecast_time", "formula": "8" }
+  ],
+  "flows": [
+    ["retail_inventory", "retail_shipments"],
+    ["retail_orders", "retail_supply_line"],
+    ["wholesale_inventory", "retail_arrivals"],
+    ["retail_arrivals", "retail_inventory"],
+    ["retail_supply_line", "retail_sl_release"],
+    ["production", "wholesale_inventory"],
+    ["wholesale_orders", "wholesale_supply_line"],
+    ["wholesale_supply_line", "wholesale_sl_release"],
+    ["forecast_up", "expected_demand"],
+    ["expected_demand", "forecast_down"]
+  ],
+  "checks": [
+    { "variable": "retail_inventory", "finalMin": 250, "finalMax": 600, "desc": "inventory settles near desired 400 once the demand forecast converges" },
+    { "variable": "expected_demand", "finalMin": 99, "finalMax": 101, "desc": "forecast converges to the constant demand of 100" }
+  ]
+}

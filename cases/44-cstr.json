@@ -1,0 +1,33 @@
+{
+  "case": 44,
+  "domain": "8. Chemical & process engineering",
+  "name": "CSTR reactor (isothermal, first-order)",
+  "source": "Luyben 1996 / Fogler 2016; see poietic-mcp-cases.md case 44",
+  "slug": "44-cstr",
+  "simulation": { "startTime": 0, "finalTime": 60, "timeStep": 0.1, "solver": "rk4" },
+  "nodes": [
+    { "type": "Stock", "name": "tank_volume", "formula": "1" },
+    { "type": "Stock", "name": "reactant_mass", "formula": "0" },
+    { "type": "FlowRate", "name": "feed_volume", "formula": "flow_rate" },
+    { "type": "FlowRate", "name": "feed_mass", "formula": "flow_rate * feed_concentration" },
+    { "type": "FlowRate", "name": "effluent_volume", "formula": "flow_rate" },
+    { "type": "FlowRate", "name": "effluent_mass", "formula": "flow_rate * concentration" },
+    { "type": "FlowRate", "name": "reaction_consumption", "formula": "rate_constant * concentration * tank_volume" },
+    { "type": "Auxiliary", "name": "flow_rate", "formula": "0.1" },
+    { "type": "Auxiliary", "name": "feed_concentration", "formula": "1" },
+    { "type": "Auxiliary", "name": "rate_constant", "formula": "0.5" },
+    { "type": "Auxiliary", "name": "concentration", "formula": "reactant_mass / tank_volume" },
+    { "type": "Auxiliary", "name": "residence_time", "formula": "tank_volume / flow_rate" },
+    { "type": "Auxiliary", "name": "steady_state_concentration", "formula": "feed_concentration / (1 + rate_constant * residence_time)" }
+  ],
+  "flows": [
+    ["feed_volume", "tank_volume"],
+    ["tank_volume", "effluent_volume"],
+    ["feed_mass", "reactant_mass"],
+    ["reactant_mass", "effluent_mass"],
+    ["reactant_mass", "reaction_consumption"]
+  ],
+  "checks": [
+    { "variable": "concentration", "finalMin": 0.15, "finalMax": 0.18, "desc": "converges to analytic C_ss = C_in / (1 + k*tau) = 0.1667" }
+  ]
+}
