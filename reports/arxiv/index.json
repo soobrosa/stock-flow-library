@@ -1,22 +1,20 @@
 {
-  "generated": "2026-12-04T19:29:45.570Z",
+  "generated": "2026-12-04T19:32:29.492Z",
   "days": [
     {
       "date": "2026-12-04",
       "mode": "discovery-and-ranking",
       "window": [
-        "2026-12-02T19:29:45.570Z",
-        "2026-12-04T21:29:45.570Z"
+        "2026-12-02T19:32:29.492Z",
+        "2026-12-04T21:32:29.492Z"
       ],
       "rawRecords": 3,
       "uniqueInWindow": 3,
-      "newPapers": 3,
-      "scored": 3,
-      "shortlisted": 1,
+      "newPapers": 0,
+      "scored": 0,
+      "shortlisted": 0,
       "deferred": 0,
-      "gateResults": {
-        "2612.05280": "needs-review"
-      },
+      "gateResults": {},
       "extracted": 0,
       "errors": [],
       "perFamily": {
@@ -66,15 +64,15 @@
         },
         "climate": {
           "count": 1,
-          "newCount": 1
+          "newCount": 0
         },
         "reliability": {
           "count": 1,
-          "newCount": 1
+          "newCount": 0
         },
         "projects": {
           "count": 1,
-          "newCount": 1
+          "newCount": 0
         }
       }
     }
