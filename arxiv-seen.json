@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "papers": {
+    "2612.05280": {
+      "title": "Signal-to-Noise Ratios of observations necessary to constrain AMOC tipping thresholds",
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-04; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.05280",
+      "published": "2026-12-03T09:00:43Z"
+    },
+    "2612.04985": {
+      "title": "A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier",
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.04985",
+      "published": "2026-12-03T04:55:47Z"
+    },
+    "2612.05400": {
+      "title": "A Residual-Stabilized Reduced-Order Newtonian FSI Framework for Underwater Tendon-Driven Continuum Robots",
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.05400",
+      "published": "2026-12-03T10:10:22Z"
+    }
+  }
+}

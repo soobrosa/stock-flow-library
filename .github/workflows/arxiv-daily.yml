@@ -1,0 +1,62 @@
+# Daily arXiv discovery, ranking, and reporting (see the arXiv extraction plan).
+#
+# Runs the 14 model-family queries, ranks unseen papers against the triage
+# rubric, runs the full-text extraction gate on the shortlist, and commits the
+# daily report plus the arxiv-seen.json dedup index. Nothing is promoted into
+# cases/ automatically — review is the only manual step (plan §6).
+#
+# Extraction scaffolding (candidates/) is off during the initial
+# discovery-and-ranking phase; flip EXTRACT to "--extract" once selection
+# quality has been checked for a few days.
+
+name: arxiv-daily
+
+on:
+  schedule:
+    # 07:30 Europe/Berlin = 06:30 UTC while CET (+1) is in effect; GitHub cron
+    # is UTC and does not follow DST, so this fires at 07:30 local in winter
+    # and 06:30 local in summer.
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arxiv-daily
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run arXiv discovery pipeline
+        run: node scripts/arxiv_daily.mjs
+
+      - name: Upload candidates (when extraction is enabled)
+        uses: actions/upload-artifact@v4
+        if: hashFiles('candidates/**') != ''
+        with:
+          name: candidates-${{ github.run_id }}
+          path: candidates/
+          retention-days: 60
+          if-no-files-found: ignore
+
+      - name: Commit report and dedup state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/arxiv/ arxiv-seen.json
+          if git diff --cached --quiet; then
+            echo "No report changes — nothing to commit."
+          else
+            git commit -m "arXiv daily report $(date -u +%F)"
+            git push
+          fi
