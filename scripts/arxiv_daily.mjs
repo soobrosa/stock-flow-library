@@ -297,8 +297,10 @@ function shortlistCandidates(papers, seen, { maxPerDay = 3, maxPerFamily = 1 } =
   // Rank: score desc, then newest. Enforce <= 1 paper per model family per day;
   // a paper matching several families claims its first unclaimed family and is
   // skipped only if every family it matches is already claimed.
+  // Check reconsiderability BEFORE touching p.score: already-decided papers
+  // (rejected/needs-review/extracted) are never rescored and carry no score.
   const eligible = papers
-    .filter((p) => p.score.score >= 7 && isReconsiderable(p.entry, seen.papers[p.entry.id]))
+    .filter((p) => isReconsiderable(p.entry, seen.papers[p.entry.id]) && p.score?.score >= 7)
     .sort((a, b) => b.score.score - a.score.score
       || (a.entry.published < b.entry.published ? 1 : -1));
   const picked = [];
