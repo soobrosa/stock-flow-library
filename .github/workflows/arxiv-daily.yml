@@ -18,6 +18,11 @@ on:
     # and 06:30 local in summer.
     - cron: "30 6 * * *"
   workflow_dispatch:
+  # Fired by the local extraction loop (and later the CI extraction job) via
+  # `gh api repos/soobrosa/stock-flow-library/dispatches -f event_type=model-built`
+  # whenever a model build happened, so the email below goes out immediately.
+  repository_dispatch:
+    types: [model-built]
 
 permissions:
   contents: write
@@ -60,3 +65,52 @@ jobs:
             git commit -m "arXiv daily report $(date -u +%F)"
             git push
           fi
+
+      - name: Email notification (model build in this run)
+        uses: dawidd6/action-send-mail@v4
+        # Fires when this run produced candidate models (i.e. once CI
+        # extraction is enabled). Local-loop builds notify via the
+        # notify-model-build job below instead.
+        if: hashFiles('candidates/**') != ''
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "arXiv pipeline: model build in run ${{ github.run_id }}"
+          to: ${{ secrets.MAIL_TO }}
+          from: ${{ secrets.MAIL_FROM }}
+          body: |
+            The arXiv pipeline built candidate models in run ${{ github.run_id }}.
+
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            Candidates are attached to the run as workflow artifacts.
+            Nothing is promoted into cases/ until reviewed.
+
+  notify-model-build:
+    # Email on demand: the local extraction loop (and later the CI extraction
+    # job) fires a model-built repository_dispatch after every run in which a
+    # model build happened.
+    runs-on: ubuntu-latest
+    if: github.event_name == 'repository_dispatch'
+    steps:
+      - name: Email notification (model build)
+        uses: dawidd6/action-send-mail@v4
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "arXiv pipeline: model build (${{ github.event.client_payload.paper_id }}) — ${{ github.event.client_payload.outcome }}"
+          to: ${{ secrets.MAIL_TO }}
+          from: ${{ secrets.MAIL_FROM }}
+          body: |
+            A model build happened in the arXiv extraction run.
+
+            Paper: ${{ github.event.client_payload.paper_id }}
+            Outcome: ${{ github.event.client_payload.outcome }}
+            Details: ${{ github.event.client_payload.details }}
+
+            Candidate artifacts stay uncommitted until reviewed (local:
+            candidates/; CI: workflow artifacts). See reports/arxiv/notes.md
+            for the running log.
