@@ -18,9 +18,16 @@ or models directly convertible to stocks and flows, curated as build cases for
 - `.github/workflows/arxiv-daily.yml`, `scripts/arxiv_daily.mjs` — daily arXiv discovery:
   14 model-family queries over a rolling 48-hour window, cross-family dedup
   (`arxiv-seen.json`), triage scoring, full-text extraction gate, and a daily report
-  under `reports/arxiv/`. LLM extraction of gate-passing papers into new build cases
-  runs locally (see `reports/arxiv/notes.md` and `docs/arxiv-ci-extraction.md` for the
-  planned CI deployment).
+  under `reports/arxiv/`.
+- `.github/workflows/arxiv-extract.yml`, `scripts/EXTRACTION_PROMPT.md` — LLM extraction
+  in CI: after the daily discovery run (or on manual dispatch with a forced arXiv ID),
+  a headless droid agent reads the gate-passing papers and transcribes them into
+  candidate build recipes, which a macOS job then validates through the real Poietic
+  build path. Results are posted to the "arXiv model builds" tracking issue (GitHub
+  notifications deliver them by email); candidates stay unreviewed in artifacts and
+  promotion into `cases/` remains manual. A local scheduled loop doing the same
+  extraction runs as a fallback — see `docs/arxiv-ci-extraction.md` for the
+  architecture, provisioning, and rollout state.
 
 | | |
 |---|---|
