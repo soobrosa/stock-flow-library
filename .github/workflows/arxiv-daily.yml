@@ -80,9 +80,9 @@ jobs:
         run: |
           ISSUE=$(gh issue list --search "arXiv model builds in:title" --state open --json number --jq '.[0].number')
           if [ -z "$ISSUE" ]; then
-            ISSUE=$(gh issue create --title "arXiv model builds (review queue)" \
-              --body "Tracking issue: one comment per model build. GitHub notifications deliver these to your inbox; nothing is promoted into cases/ until reviewed." \
-              --json number --jq '.number')
+            ISSUE_URL=$(gh issue create --title "arXiv model builds (review queue)" \
+              --body "Tracking issue: one comment per model build. GitHub notifications deliver these to your inbox; nothing is promoted into cases/ until reviewed.")
+            ISSUE="${ISSUE_URL##*/}"
           fi
           gh issue comment "$ISSUE" --body "Model build in run ${{ github.run_id }} — ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           Candidates are attached to the run as workflow artifacts."
@@ -100,9 +100,9 @@ jobs:
         run: |
           ISSUE=$(gh issue list --search "arXiv model builds in:title" --state open --json number --jq '.[0].number')
           if [ -z "$ISSUE" ]; then
-            ISSUE=$(gh issue create --title "arXiv model builds (review queue)" \
-              --body "Tracking issue: one comment per model build. GitHub notifications deliver these to your inbox; nothing is promoted into cases/ until reviewed." \
-              --json number --jq '.number')
+            ISSUE_URL=$(gh issue create --title "arXiv model builds (review queue)" \
+              --body "Tracking issue: one comment per model build. GitHub notifications deliver these to your inbox; nothing is promoted into cases/ until reviewed.")
+            ISSUE="${ISSUE_URL##*/}"
           fi
           gh issue comment "$ISSUE" --body "**${{ github.event.client_payload.paper_id }}** — outcome: \`${{ github.event.client_payload.outcome }}\`
           ${{ github.event.client_payload.details }}
