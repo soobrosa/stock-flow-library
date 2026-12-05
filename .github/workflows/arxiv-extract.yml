@@ -84,9 +84,13 @@ jobs:
       - name: Collect candidates
         id: candidates
         run: |
-          if compgen -G "candidates/*/cases/*.json" > /dev/null; then
+          # Layout is candidates/<date>/<arxiv-id>/cases/*.json — two levels,
+          # so a bare glob (candidates/*/cases/*.json) silently matches nothing.
+          find candidates -type f 2>/dev/null | head -50 || true
+          RECIPES=$(find candidates -name '*.json' -path '*/cases/*' 2>/dev/null)
+          if [ -n "$RECIPES" ]; then
             echo "has=true" >> "$GITHUB_OUTPUT"
-            find candidates -name '*.json' -path '*/cases/*' | tee extracted-recipes.txt
+            echo "$RECIPES" | tee extracted-recipes.txt
           else
             echo "has=false" >> "$GITHUB_OUTPUT"
             echo "No candidate recipes produced (nothing extractable today, or extraction failed — see the droid exec step log)."
@@ -140,7 +144,7 @@ jobs:
         run: |
           : > validation-results.txt
           STATUS=0
-          for recipe in candidates/*/cases/*.json; do
+          for recipe in $(find candidates -name '*.json' -path '*/cases/*'); do
             [ -e "$recipe" ] || continue
             echo "=== $recipe"
             if POIETIC_MCP_SERVER="$POIETIC_MCP_SERVER" POIETIC_BIN="$POIETIC_BIN" \
