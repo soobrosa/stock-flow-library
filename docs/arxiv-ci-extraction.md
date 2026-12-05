@@ -1,7 +1,8 @@
 # CI deployment plan: LLM extraction on GitHub Actions
 
-Status: **implemented in `.github/workflows/arxiv-extract.yml`, pending first CI
-run** (updated 2026-12-05 after local verification). The deterministic half of
+Status: **implemented and verified end-to-end in CI** (run
+[47525278812](https://github.com/soobrosa/stock-flow-library/actions/runs/47525278812),
+2026-12-05). The deterministic half of
 the arXiv pipeline (discovery, ranking, full-text gate, reports) runs daily as
 the `arxiv-daily` workflow. The LLM half — paper reading, recipe transcription
 via `droid exec`, and Poietic validation on a macOS runner — runs as
@@ -10,6 +11,16 @@ with an optional forced arXiv ID. Ground truth for validating the CI path: the
 local extraction of
 [arXiv:2610.41042](https://arxiv.org/abs/2610.41042) (2026-12-05), whose recipe,
 simulation results, and checks live in `candidates/2026-12-05/2610.41042/`.
+
+First CI acceptance run (forced `arxiv_id=2610.41042`): the agent transcribed
+the paper's fully-specified sub-models (network adequacy, road-user charge),
+classified the full fleet model needs-review with the missing parameters
+listed, and both recipes **passed** the real Poietic build path. Results were
+posted to the tracking issue. Three CI quirks were fixed on the way: the
+candidate glob must span `candidates/<date>/<id>/cases/` (two levels), the
+runner needs the Swift 6.4.2 toolchain installed from swift.org (images ship
+6.3.3 even in the newest Xcode), and the tracking-issue notification must fire
+even when validation fails.
 
 What local verification established before writing the workflow:
 
@@ -70,17 +81,12 @@ re-extract the ground-truth candidate in CI.
    the already-transcribed local recipe in CI.~~ — the recipe-level equivalent
    was verified locally: the pinned-commit Poietic build reproduces the local
    candidate bit-identically.
-2. ~~Add job 2 (droid CLI + `FACTORY_API_KEY`)~~ — both jobs are implemented in
-   `.github/workflows/arxiv-extract.yml`. Remaining steps, in order:
-   a. Add the `FACTORY_API_KEY` repo secret.
-   b. Manual `workflow_dispatch` with `arxiv_id = 2610.41042`: end-to-end CI
-      extraction of the ground-truth paper. Compare the generated recipe's
-      checks and key outputs against the local candidate — close-but-not-identical
-      numbers are expected (LLM nondeterminism); the paper's reported values are
-      the acceptance bar, not byte equality.
-   c. Only after (b) passes: the daily chain (workflow_run on the scheduled
-      arxiv-daily run) is already wired; decide whether the local 10:05 loop is
-      retired or kept as fallback. Pick one authoritative environment.
+2. ~~Add job 2 (droid CLI + `FACTORY_API_KEY`)~~ — **done and verified**: the
+   secret was added, the forced-ID run extracted and validated in CI (both
+   recipes PASS), and the notification landed on the tracking issue. The daily
+   chain (workflow_run on the scheduled arxiv-daily run) is wired and takes
+   effect on the next scheduled discovery run. Remaining decision: retire the
+   local 10:05 loop or keep it as fallback — pick one authoritative environment.
 
 ## Costs and guardrails
 
