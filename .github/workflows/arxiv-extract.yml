@@ -79,7 +79,18 @@ jobs:
           ./node_modules/.bin/droid exec --auto medium -o json \
             "$(cat scripts/EXTRACTION_PROMPT.md)
 
-          ${MODE}"
+          ${MODE}" 2>&1 | tee droid-exec-output.jsonl
+          # Print the billed usage from the final result event for the run summary.
+          jq -c 'select(.type == "result") | {num_turns, duration_ms, usage}' droid-exec-output.jsonl || true
+
+      - name: Upload droid exec transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: droid-exec-${{ github.run_id }}
+          path: droid-exec-output.jsonl
+          retention-days: 30
+          if-no-files-found: ignore
 
       - name: Collect candidates
         id: candidates
