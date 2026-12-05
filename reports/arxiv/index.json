@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T09:05:28.648Z",
+  "generated": "2026-12-05T11:00:34.201Z",
   "days": [
     {
       "date": "2026-12-04",
@@ -80,11 +80,11 @@
       "date": "2026-12-05",
       "mode": "discovery-and-ranking",
       "window": [
-        "2026-12-03T09:05:28.648Z",
-        "2026-12-05T11:05:28.648Z"
+        "2026-12-03T11:00:34.201Z",
+        "2026-12-05T13:00:34.201Z"
       ],
-      "rawRecords": 1,
-      "uniqueInWindow": 1,
+      "rawRecords": 0,
+      "uniqueInWindow": 0,
       "newPapers": 0,
       "scored": 0,
       "shortlisted": 0,
@@ -146,7 +146,7 @@
           "newCount": 0
         },
         "projects": {
-          "count": 1,
+          "count": 0,
           "newCount": 0
         }
       }
