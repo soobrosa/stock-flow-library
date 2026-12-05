@@ -15,6 +15,12 @@ or models directly convertible to stocks and flows, curated as build cases for
   `make report` summarizes results.
 - `figures/` — original figures extracted from the source papers (rasterized at 150 dpi
   by `extract_figures.py`, which locates captions geometrically and crops the figure zone).
+- `.github/workflows/arxiv-daily.yml`, `scripts/arxiv_daily.mjs` — daily arXiv discovery:
+  14 model-family queries over a rolling 48-hour window, cross-family dedup
+  (`arxiv-seen.json`), triage scoring, full-text extraction gate, and a daily report
+  under `reports/arxiv/`. LLM extraction of gate-passing papers into new build cases
+  runs locally (see `reports/arxiv/notes.md` and `docs/arxiv-ci-extraction.md` for the
+  planned CI deployment).
 
 | | |
 |---|---|
