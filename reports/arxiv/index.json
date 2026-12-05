@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T19:32:29.492Z",
+  "generated": "2026-12-05T09:05:28.648Z",
   "days": [
     {
       "date": "2026-12-04",
@@ -68,6 +68,81 @@
         },
         "reliability": {
           "count": 1,
+          "newCount": 0
+        },
+        "projects": {
+          "count": 1,
+          "newCount": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "discovery-and-ranking",
+      "window": [
+        "2026-12-03T09:05:28.648Z",
+        "2026-12-05T11:05:28.648Z"
+      ],
+      "rawRecords": 1,
+      "uniqueInWindow": 1,
+      "newPapers": 0,
+      "scored": 0,
+      "shortlisted": 0,
+      "deferred": 0,
+      "gateResults": {},
+      "extracted": 0,
+      "errors": [],
+      "perFamily": {
+        "native-sd": {
+          "count": 0,
+          "newCount": 0
+        },
+        "compartmental": {
+          "count": 0,
+          "newCount": 0
+        },
+        "cohort": {
+          "count": 0,
+          "newCount": 0
+        },
+        "pharmacokinetic": {
+          "count": 0,
+          "newCount": 0
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 0,
+          "newCount": 0
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 0,
+          "newCount": 0
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "climate": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 0,
           "newCount": 0
         },
         "projects": {
