@@ -137,6 +137,15 @@ jobs:
         with:
           xcode-version: latest
 
+      - name: Install Swift 6.4.2 toolchain
+        # Runner images ship Swift 6.3.3 even in the newest Xcode; poietic-tool
+        # requires Swift tools 6.4. This is the same version verified locally.
+        run: |
+          curl -sSLo /tmp/swift.pkg \
+            "https://download.swift.org/swift-6.4.2-release/xcode/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-osx.pkg"
+          sudo installer -pkg /tmp/swift.pkg -target /
+          echo "/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin" >> "$GITHUB_PATH"
+
       - name: Restore cached Poietic CLI build
         uses: actions/cache@v4
         with:
