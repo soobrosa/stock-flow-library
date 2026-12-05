@@ -1,0 +1,191 @@
+# LLM extraction in CI: reads the daily shortlist, transcribes candidate
+# recipes with droid exec (Factory API key), then validates every candidate
+# through the real Poietic build path on a macOS runner. Results land as
+# comments on the "arXiv model builds" tracking issue — GitHub's default
+# notifications deliver them to the maintainer's inbox.
+#
+# Provisioning notes (docs/arxiv-ci-extraction.md):
+# - The Droid CLI is installed from npm at a pinned version and authenticated
+#   with the FACTORY_API_KEY secret (no interactive login).
+# - OpenPoiesis/poietic-tool publishes no release binaries, and its v0.9/v0.11
+#   tags no longer compile against current Swift; CI builds the pinned commit
+#   below once and caches it (keyed on the commit), so daily runs never rebuild.
+# - The pinned commit was verified to reproduce the local 2610.41042 candidate
+#   bit-identically (engine version 0.10).
+
+name: arxiv-extract
+
+on:
+  workflow_dispatch:
+    inputs:
+      arxiv_id:
+        description: "Force extraction of this arXiv ID (skips shortlist selection)"
+        required: false
+  # Chain onto the scheduled daily discovery run only (not on the
+  # repository_dispatch notifications, which would loop).
+  workflow_run:
+    workflows: [arxiv-daily]
+    types: [completed]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: arxiv-extract
+  cancel-in-progress: false
+
+env:
+  DROID_CLI_VERSION: "1.20.0"
+  POIETIC_TOOL_REPO: https://github.com/OpenPoiesis/poietic-tool.git
+  POIETIC_TOOL_COMMIT: c9b4ab7
+  POIETIC_MCP_REPO: https://github.com/soobrosa/poietic-mcp.git
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      has_candidates: ${{ steps.candidates.outputs.has }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pinned Droid CLI
+        run: |
+          npm install --no-save --include=optional --ignore-scripts --no-audit --no-fund \
+            "@factory/cli@${DROID_CLI_VERSION}"
+          ./node_modules/.bin/droid --version
+
+      - name: Smoke test CLI + API key
+        env:
+          FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
+          FACTORY_DROID_AUTO_UPDATE_ENABLED: "false"
+        run: ./node_modules/.bin/droid exec -o json 'Do not use tools or change anything. Reply exactly CI_OK.'
+
+      - name: Run extraction
+        env:
+          FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
+          FACTORY_DROID_AUTO_UPDATE_ENABLED: "false"
+        run: |
+          TODAY=$(date -u +%F)
+          if [ -n "${{ inputs.arxiv_id }}" ]; then
+            MODE="Today is ${TODAY} (UTC). Forced extraction: extract exactly arXiv ID ${{ inputs.arxiv_id }}, regardless of the daily report."
+          else
+            MODE="Today is ${TODAY} (UTC). No forced ID: follow the paper-selection procedure against today's daily report."
+          fi
+          ./node_modules/.bin/droid exec --auto medium -o json \
+            "$(cat scripts/EXTRACTION_PROMPT.md)
+
+          ${MODE}"
+
+      - name: Collect candidates
+        id: candidates
+        run: |
+          if compgen -G "candidates/*/cases/*.json" > /dev/null; then
+            echo "has=true" >> "$GITHUB_OUTPUT"
+            find candidates -name '*.json' -path '*/cases/*' | tee extracted-recipes.txt
+          else
+            echo "has=false" >> "$GITHUB_OUTPUT"
+            echo "No candidate recipes produced (nothing extractable today, or extraction failed — see the droid exec step log)."
+          fi
+
+      - name: Upload candidates
+        if: steps.candidates.outputs.has == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidates-${{ github.run_id }}
+          path: candidates/
+          retention-days: 60
+
+  validate:
+    needs: extract
+    if: needs.extract.outputs.has_candidates == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download candidates
+        uses: actions/download-artifact@v4
+        with:
+          name: candidates-${{ github.run_id }}
+          path: candidates
+
+      - name: Restore cached Poietic CLI build
+        uses: actions/cache@v4
+        with:
+          path: poietic-tool/.build
+          key: poietic-cli-${{ runner.os }}-${{ env.POIETIC_TOOL_COMMIT }}
+
+      - name: Build Poietic CLI (pinned commit, cached)
+        run: |
+          git clone --quiet "$POIETIC_TOOL_REPO" poietic-tool
+          git -C poietic-tool checkout --quiet "$POIETIC_TOOL_COMMIT"
+          cd poietic-tool && swift build -c release
+          echo "POIETIC_BIN=$PWD/.build/release/poietic" >> "$GITHUB_ENV"
+
+      - name: Install poietic-mcp
+        run: |
+          git clone --quiet "$POIETIC_MCP_REPO" poietic-mcp
+          cd poietic-mcp && npm ci --no-audit --no-fund && npm run build
+          echo "POIETIC_MCP_SERVER=$PWD/dist/index.js" >> "$GITHUB_ENV"
+
+      - name: Build and validate every candidate
+        run: |
+          : > validation-results.txt
+          STATUS=0
+          for recipe in candidates/*/cases/*.json; do
+            [ -e "$recipe" ] || continue
+            echo "=== $recipe"
+            if POIETIC_MCP_SERVER="$POIETIC_MCP_SERVER" POIETIC_BIN="$POIETIC_BIN" \
+               node scripts/build_model.mjs "$recipe"; then
+              echo "PASS $recipe" >> validation-results.txt
+            else
+              echo "FAIL $recipe" >> validation-results.txt
+              STATUS=1
+            fi
+          done
+          cat validation-results.txt
+          exit $STATUS
+
+      - name: Upload models and outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: models-${{ github.run_id }}
+          path: |
+            models/
+            output/
+          retention-days: 60
+          if-no-files-found: ignore
+
+      - name: Notify tracking issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "CI extraction run ${{ github.run_id }} — validation results:"
+            echo
+            echo '```'
+            cat validation-results.txt
+            echo '```'
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "Recipes + assessments: artifact \`candidates-${{ github.run_id }}\`; built models: artifact \`models-${{ github.run_id }}\`."
+            echo "Nothing is promoted into \`cases/\` until reviewed."
+          } > notification.md
+          ISSUE=$(gh issue list --search "arXiv model builds in:title" --state open --json number --jq '.[0].number')
+          if [ -z "$ISSUE" ]; then
+            ISSUE_URL=$(gh issue create --title "arXiv model builds (review queue)" \
+              --body "Tracking issue: one comment per model build. GitHub notifications deliver these to your inbox; nothing is promoted into cases/ until reviewed.")
+            ISSUE="${ISSUE_URL##*/}"
+          fi
+          gh issue comment "$ISSUE" --body-file notification.md

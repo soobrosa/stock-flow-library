@@ -1,12 +1,30 @@
 # CI deployment plan: LLM extraction on GitHub Actions
 
-Status: **planned, not implemented** (2026-12-05). The deterministic half of the
-arXiv pipeline (discovery, ranking, full-text gate, reports) already runs daily as
-the `arxiv-daily` workflow. This plan moves the LLM half — paper reading, recipe
-transcription, Poietic validation — into CI so the pipeline runs when the local
-machine is off. Ground truth for validating the CI path: the local extraction of
+Status: **implemented in `.github/workflows/arxiv-extract.yml`, pending first CI
+run** (updated 2026-12-05 after local verification). The deterministic half of
+the arXiv pipeline (discovery, ranking, full-text gate, reports) runs daily as
+the `arxiv-daily` workflow. The LLM half — paper reading, recipe transcription
+via `droid exec`, and Poietic validation on a macOS runner — runs as
+`arxiv-extract`, chained onto the daily discovery run and available manually
+with an optional forced arXiv ID. Ground truth for validating the CI path: the
+local extraction of
 [arXiv:2610.41042](https://arxiv.org/abs/2610.41042) (2026-12-05), whose recipe,
 simulation results, and checks live in `candidates/2026-12-05/2610.41042/`.
+
+What local verification established before writing the workflow:
+
+- The Poietic CLI build from `OpenPoiesis/poietic-tool` **main** (commit
+  `c9b4ab7`, engine version 0.10) reproduces the local candidate bit-identically
+  (same 4 checks, same simulation values).
+- The `v0.9` and `v0.11` **tags no longer compile** against Swift 6.4 — so CI
+  pins the commit, not a tag. Upstream still publishes no release binaries.
+- `poietic-mcp` is public, and its `dist/` is not committed, so CI clones it and
+  runs `npm ci && npm run build`.
+- Droid Exec in CI: install `@factory/cli` from npm at a pinned version, expose
+  a Factory API key as the `FACTORY_API_KEY` env secret (no interactive login),
+  and run `droid exec --auto medium` — the default autonomy is read-only, which
+  cannot write candidate files. Exit code 0 means the turn completed, not that
+  extraction succeeded, so the validate job re-checks the work.
 
 ## Target architecture
 
@@ -25,43 +43,44 @@ promotion stays a manual step per the extraction plan.
 ## Poietic CLI provisioning (no daily builds)
 
 `OpenPoiesis/poietic-tool` is public and MIT-licensed. It publishes **tags**
-(latest `v0.11`) but **no releases** — there are no prebuilt binaries to download
-yet (checked 2026-12-05). Provisioning strategy, in order of preference:
+but **no releases** — there are no prebuilt binaries to download (checked
+2026-12-05) — and the published tags no longer compile against current Swift,
+so "use the latest release" is not currently possible. Provisioning strategy:
 
 1. **Upstream release assets (preferred, once they exist).** If a
-   `OpenPoiesis/poietic-tool` release ships a macOS (arm64) binary asset, job 3
-   downloads it, chmods it onto `PATH`, done — no Swift toolchain, no build
-   minutes. Worth an upstream issue asking for release assets; the local install
-   (0.9) already proves the binary runs standalone.
-2. **Build once, cache, never daily.** Until assets exist: `swift build -c release`
-   at a **pinned tag** with `actions/cache` keyed on that tag (`poietic-cli-v0.9`).
-   Cache hit = zero build. A build happens only on the first run or an intentional
-   version bump. macOS runners bill at 10x Linux minutes on private repos, so the
-   cache is what makes this economical; on a public repo minutes are free anyway.
+   `OpenPoiesis/poietic-tool` release ships a macOS (arm64) binary asset, the
+   validate job should download it instead of building — worth an upstream issue.
+2. **Pinned-commit build, cached (current implementation).** CI builds commit
+   `c9b4ab7` once and caches `.build` via `actions/cache` keyed on that commit,
+   so daily runs hit the cache and never rebuild. A build happens only on the
+   first run or an intentional pin bump.
 3. **Self-hosted release asset (fallback).** A separate `poietic-release`
-   workflow (manual or tag-triggered) builds the binary once and attaches it as a
-   release asset **on this repository**; job 3 then just downloads our asset, same
-   as option 1 without waiting on upstream.
+   workflow builds the binary once and attaches it as a release asset **on this
+   repository**; the validate job then downloads our asset.
 
-**Version pinning:** the local validated binary reports **0.9**; upstream's latest
-tag is **v0.11**. Pin CI to the same version as local (0.9) so CI validation
-matches the local ground truth exactly. Upgrade to v0.11 deliberately: validate
-the local candidate against 0.11 first, confirm the four checks still pass, then
-bump the pin in both places.
+**Version pinning:** local 0.9-binary vs upstream tags vs main. The pinned
+commit `c9b4ab7` (engine 0.10) was validated against the local candidate and
+reproduces it exactly. Upgrade deliberately: verify the local candidate against
+a newer build, confirm the four checks still pass, then bump the pin here and
+re-extract the ground-truth candidate in CI.
 
 ## Staged rollout
 
-1. Job 3 alone (`workflow_dispatch`, input `arxiv_id = 2610.41042`): validate the
-   already-transcribed local recipe in CI; expect the same 4/4 checks and
-   simulation values. This tests provisioning + poietic-mcp on the runner with
-   zero LLM cost.
-2. Add job 2 (droid CLI + `FACTORY_API_KEY`): re-extract `2610.41042` from the
-   PDF and compare the generated recipe's checks and key outputs against the
-   local candidate. Expect close-but-not-identical numbers (LLM nondeterminism);
-   the paper's reported values are the acceptance bar, not byte equality.
-3. Wire jobs 2–3 into the daily schedule behind the shortlist check, with the
-   local loop retired or kept as fallback. Pick one authoritative environment;
-   the other becomes documented fallback.
+1. ~~Job 3 alone (`workflow_dispatch`, input `arxiv_id = 2610.41042`): validate
+   the already-transcribed local recipe in CI.~~ — the recipe-level equivalent
+   was verified locally: the pinned-commit Poietic build reproduces the local
+   candidate bit-identically.
+2. ~~Add job 2 (droid CLI + `FACTORY_API_KEY`)~~ — both jobs are implemented in
+   `.github/workflows/arxiv-extract.yml`. Remaining steps, in order:
+   a. Add the `FACTORY_API_KEY` repo secret.
+   b. Manual `workflow_dispatch` with `arxiv_id = 2610.41042`: end-to-end CI
+      extraction of the ground-truth paper. Compare the generated recipe's
+      checks and key outputs against the local candidate — close-but-not-identical
+      numbers are expected (LLM nondeterminism); the paper's reported values are
+      the acceptance bar, not byte equality.
+   c. Only after (b) passes: the daily chain (workflow_run on the scheduled
+      arxiv-daily run) is already wired; decide whether the local 10:05 loop is
+      retired or kept as fallback. Pick one authoritative environment.
 
 ## Costs and guardrails
 
@@ -78,10 +97,10 @@ bump the pin in both places.
 
 ## Open questions
 
-- droid CLI headless mode: confirm install method and `exec` flags for
-  non-interactive CI use with a pinned model (same model as the local loop, or a
-  deliberate upgrade).
-- Candidate artifacts in CI: workflow artifacts (expiring) vs a `candidates`
-  branch (durable, reviewable in PRs). Leaning branch for review ergonomics.
+- macOS runner Swift toolchain vs the pinned commit: the build is verified on
+  local Swift 6.4 but not yet on the runner image's toolchain. If the runner's
+  Xcode is older, pin it with a setup-xcode step.
 - Whether upstream would accept an issue/PR adding release assets to
-  `OpenPoiesis/poietic-tool`.
+  `OpenPoiesis/poietic-tool` (would let CI drop the build + cache entirely).
+- Long-term: retire the local 10:05 loop once CI extraction is proven, or keep
+  it as the fallback when runners/credits are unavailable.

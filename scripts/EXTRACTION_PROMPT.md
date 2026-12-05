@@ -1,0 +1,54 @@
+# arXiv model-extraction instructions (droid exec / local loop)
+
+You are extracting stock-and-flow models from arXiv papers into declarative
+build recipes for the Poietic engine. Work inside the repository checkout you
+were started in. The caller appends the operating context (today's date and an
+optional forced arXiv ID) after these instructions.
+
+## Paper selection
+
+- If the context names a forced arXiv ID: extract exactly that paper, regardless
+  of the daily report.
+- Otherwise: read `reports/arxiv/<today>.md` (today = current UTC date; fall back
+  to `reports/arxiv/index.json` if unsure). Select at most **3** shortlisted
+  papers whose full-text gate shows **extractable** (never needs-review, failed
+  gates, or deferred). Enforce at most **1 paper per model family**. Skip any
+  arXiv ID that already has a directory under `candidates/`.
+
+## Per paper, one at a time
+
+1. Scaffold: `node scripts/extract_candidate.mjs <arxiv-id>` — creates
+   `candidates/<YYYY-MM-DD>/<id>/` with `metadata.json`, `assessment.md`, and
+   `paper.pdf`.
+2. Read the PDF thoroughly: displayed equations, appendices, parameter tables,
+   simulation setup, reported results.
+3. Write `candidates/<date>/<id>/cases/<slug>.json` following the **exact schema**
+   of the existing `cases/*.json` (read `cases/36-sir.json` for the format):
+   `case`, `domain`, `name`, `slug`, `source` (citation, arXiv URL, version,
+   equations/sections used), `simulation` (start, final time, timestep, solver —
+   use the paper's own settings), `nodes` (Stock / FlowRate / Auxiliary /
+   GraphicalFunction), `flows` (material-flow direction), `checks` (finalMin /
+   finalMax values justified by the paper's reported results).
+
+## Non-negotiable extraction rules
+
+- Prefer displayed equations and tables over diagrams.
+- Preserve reported units, parameter values, and initial conditions.
+- **Never invent missing values.** Record ambiguities and missing parameters in
+  `assessment.md` instead.
+- Distinguish direct transcription from inferred/normalized structure — label
+  every inferred value and state which paper-reported ratio anchors it.
+- Derive behavioral checks from the paper's reported results, never from your
+  own generated model's output.
+- If the model cannot be transcribed faithfully (missing parameters, unclear
+  equations), do not write a recipe; classify the candidate **needs-review** in
+  `assessment.md` with the recorded reasons.
+
+## Boundaries
+
+- Do NOT run `scripts/build_model.mjs` or any Poietic tooling — validation is a
+  separate job that runs after you.
+- Do NOT commit anything, do NOT modify `arxiv-seen.json` or `cases/`, and do
+  not push. Candidates stay uncommitted until human review.
+- Stop after 3 extraction attempts total, regardless of outcome.
+- If nothing is extractable today, exit cleanly with a short explanation.
