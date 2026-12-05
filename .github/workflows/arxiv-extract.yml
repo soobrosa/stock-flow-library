@@ -132,6 +132,11 @@ jobs:
           name: candidates-${{ github.run_id }}
           path: candidates
 
+      - name: Select newest Xcode (poietic-tool needs Swift tools 6.4)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest
+
       - name: Restore cached Poietic CLI build
         uses: actions/cache@v4
         with:
@@ -142,6 +147,7 @@ jobs:
         run: |
           git clone --quiet "$POIETIC_TOOL_REPO" poietic-tool
           git -C poietic-tool checkout --quiet "$POIETIC_TOOL_COMMIT"
+          swift --version
           cd poietic-tool && swift build -c release
           echo "POIETIC_BIN=$PWD/.build/release/poietic" >> "$GITHUB_ENV"
 
@@ -186,6 +192,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          # If an earlier step failed, the results file may not exist — the
+          # notification must still go out (that's when it matters most).
+          [ -f validation-results.txt ] || \
+            echo "validate job failed before any recipe was checked — see the job's step logs" > validation-results.txt
           {
             echo "CI extraction run ${{ github.run_id }} — validation results:"
             echo
