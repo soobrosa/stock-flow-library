@@ -42,6 +42,76 @@
       "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
       "url": "https://arxiv.org/abs/2612.05400",
       "published": "2026-12-03T10:10:22Z"
+    },
+    "2612.10932": {
+      "title": "A compartmental radiobiological model of vascular damage and indirect cell death in hypofractionated radiotherapy",
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-08",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 13,
+      "decision": "extractable",
+      "reason": "shortlisted 2026-12-08; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.10932",
+      "published": "2026-12-07T12:20:36Z"
+    },
+    "2612.10015": {
+      "title": "Structured and Causally Constrained Neural Dynamics for Target-Mediated Drug Disposition",
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-08",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2612.10015",
+      "published": "2026-12-06T20:59:45Z"
+    },
+    "2612.10376": {
+      "title": "Impact of Renewable Energy Penetration on Data Center Reliability: A Coupled Electrical and Thermal Simulation Framework",
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-08",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 10,
+      "decision": "extractable",
+      "reason": "shortlisted 2026-12-08; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.10376",
+      "published": "2026-12-07T05:37:11Z"
+    },
+    "2612.10291": {
+      "title": "AI Token Economics: A Cross-Layer Cost Model for LLM Inference on GPU, Optical, and CXL Memory Infrastructure",
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-08",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.10291",
+      "published": "2026-12-07T04:01:27Z"
+    },
+    "2612.10366": {
+      "title": "SemWM: Data-Efficient Streaming World Models with Semantic Action Priors",
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-08",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.10366",
+      "published": "2026-12-07T05:24:36Z"
     }
   }
 }
