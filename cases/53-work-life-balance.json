@@ -1,0 +1,209 @@
+{
+  "case": 53,
+  "domain": "1. Epidemiology / public health",
+  "name": "Work/life balance compartmental model (role-conflict imbalance and recovery)",
+  "source": "Singla & Kumar 2026, 'Understanding Work/Life Balance through the Mathematical Model', arXiv:2611.01091v1 (https://arxiv.org/abs/2611.01091); full 4-compartment WLB system Eqs. (1)-(4) (Sec. 3.2) with the conservation assumption N = S_T + S_r + I + R (Sec. 3.1, assumption 1); parameters n = 2, c_r = 0.5, c_T = 0.5, q_r = 0.4, q_T = 0.3, gamma = 0.1, k1 = 0.00005, S_ra = 6000 from Table 2 (Simulation 1); time horizon 0-50 from Fig. 1. Initial conditions S_T(0) = 4000, S_r(0) = 5500, I(0) = 500, R(0) = 0 are INFERRED from the t = 0 intercepts of Figs. 1-3 (not stated in the text); N = 10000 is anchored by Fig. 1 (R(t) approaches 10000) and by the reported E2 = (S_r*, I*, R*) = (9000, 0, 13000) satisfying Eq. (21). Paper integrates in MATLAB with an unstated solver; fixed-step rk4 at dt = 0.05 is inferred. Eigenvalue auxiliaries reproduce Table 3 row 1. See candidate assessment.md",
+  "slug": "53-work-life-balance",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 50,
+    "timeStep": 0.05,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "temporarily_employed",
+      "formula": "4000",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "regularly_employed",
+      "formula": "5500",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "imbalanced",
+      "formula": "500",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "balance_recovered",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "regularisation",
+      "formula": "k1 * (regular_vacancies - regularly_employed) * temporarily_employed"
+    },
+    {
+      "type": "FlowRate",
+      "name": "temporary_imbalance",
+      "formula": "q_T * c_T * n * temporarily_employed"
+    },
+    {
+      "type": "FlowRate",
+      "name": "regular_imbalance",
+      "formula": "q_r * c_r * n * regularly_employed"
+    },
+    {
+      "type": "FlowRate",
+      "name": "balance_recovery",
+      "formula": "gamma * imbalanced"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "n",
+      "formula": "2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "c_r",
+      "formula": "0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "c_T",
+      "formula": "0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "q_r",
+      "formula": "0.4"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "q_T",
+      "formula": "0.3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "k1",
+      "formula": "0.00005"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "regular_vacancies",
+      "formula": "6000"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "temporarily_employed + regularly_employed + imbalanced + balance_recovered"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "e1_eigenvalue_temporary",
+      "formula": "-(k1 * regular_vacancies + n * q_T * c_T)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "e1_eigenvalue_regular",
+      "formula": "-(n * q_r * c_r)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "e1_eigenvalue_recovery",
+      "formula": "-gamma"
+    }
+  ],
+  "flows": [
+    [
+      "temporarily_employed",
+      "regularisation"
+    ],
+    [
+      "regularisation",
+      "regularly_employed"
+    ],
+    [
+      "temporarily_employed",
+      "temporary_imbalance"
+    ],
+    [
+      "temporary_imbalance",
+      "imbalanced"
+    ],
+    [
+      "regularly_employed",
+      "regular_imbalance"
+    ],
+    [
+      "regular_imbalance",
+      "imbalanced"
+    ],
+    [
+      "imbalanced",
+      "balance_recovery"
+    ],
+    [
+      "balance_recovery",
+      "balance_recovered"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "balance_recovered",
+      "finalMin": 9850,
+      "finalMax": 9970,
+      "desc": "Fig. 1 (Simulation 1): R(t) rises toward N and reads about 9910 at t = 50 (still below 10000); Sec. 6 discussion: all trajectories settle at E1 = (0, 0, 0, N)"
+    },
+    {
+      "variable": "imbalanced",
+      "finalMin": 25,
+      "finalMax": 150,
+      "desc": "Fig. 1: I(t) peaks at 6140.46 near t = 4.92 (data tip) and decays at rate gamma = 0.1 to about 80 at t = 50; Sec. 6: Simulation 1 reaches equilibrium only after t = 45"
+    },
+    {
+      "variable": "temporarily_employed",
+      "finalMax": 5,
+      "desc": "Fig. 1: S_T(t) reaches about 0 by t = 12; E1 has S_T* = 0 (Sec. 4)"
+    },
+    {
+      "variable": "regularly_employed",
+      "finalMax": 5,
+      "desc": "Fig. 1: S_r(t) reaches about 0 by t = 18; E1 has S_r* = 0 (Eq. 27)"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 9999,
+      "finalMax": 10001,
+      "desc": "Sec. 3.1 assumption 1 and Sec. 3.3 (boundary P5): S_T + S_r + I + R = N is conserved"
+    },
+    {
+      "variable": "e1_eigenvalue_temporary",
+      "finalMin": -0.6001,
+      "finalMax": -0.5999,
+      "desc": "Table 3, Simulation 1, first column: -0.6 (= -(k1 S_ra + n q_T c_T); the column header is mislabeled, see assessment.md)"
+    },
+    {
+      "variable": "e1_eigenvalue_regular",
+      "finalMin": -0.4001,
+      "finalMax": -0.3999,
+      "desc": "Table 3, Simulation 1, second column: -0.4 (= -n q_r c_r)"
+    },
+    {
+      "variable": "e1_eigenvalue_recovery",
+      "finalMin": -0.1001,
+      "finalMax": -0.0999,
+      "desc": "Table 3, Simulation 1, third column: -gamma = -0.1"
+    }
+  ]
+}
