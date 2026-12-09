@@ -491,6 +491,554 @@
       "reason": "shortlisted backfill 2026-12-03; gate: needs-review",
       "url": "https://arxiv.org/abs/2612.06607",
       "published": "2026-12-03T22:45:53Z"
+    },
+    "2611.27887": {
+      "title": "Recurrent sets and Lyapunov functions: from topological dynamics to weak KAM theory",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-20; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.27887",
+      "published": "2026-11-20T17:27:39Z"
+    },
+    "2611.27514": {
+      "title": "Deep Cross-Division Network for Product-and-Ratio Feature Interactions in Industrial Ranking",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.27514",
+      "published": "2026-11-20T12:06:35Z"
+    },
+    "2611.26995": {
+      "title": "Beware of complexity bias: A hindrance to conceptual model generalization and interpretability",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "hydrology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.26995",
+      "published": "2026-11-20T02:24:58Z"
+    },
+    "2611.27865": {
+      "title": "SLICR: Strategy Logic-Guided Multi-Agent Reinforcement Learning",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.27865",
+      "published": "2026-11-20T17:13:50Z"
+    },
+    "2611.27405": {
+      "title": "Learning effective stochastic predator and prey dynamics across physical and biological systems from limited data",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 10,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-11-20; gate: extractable",
+      "url": "https://arxiv.org/abs/2611.27405",
+      "published": "2026-11-20T10:12:22Z"
+    },
+    "2611.27006": {
+      "title": "Physics-Guided Recursive Self-Improvement of Amortized Bayesian Inference Across Physics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 8,
+      "decision": "deferred",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.27006",
+      "published": "2026-11-20T02:36:12Z"
+    },
+    "2611.27269": {
+      "title": "MODULE: A Mutual-Promoting Deep Unfolding Framework Towards Degradation-Robust Multi-modal Image Fusion",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.27269",
+      "published": "2026-11-20T08:09:59Z"
+    },
+    "2611.29086": {
+      "title": "Tipping cascades may lock the Earth system on a pathway towards a melthouse",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.29086",
+      "published": "2026-11-21T23:05:21Z"
+    },
+    "2611.29538": {
+      "title": "STAGE: Structured Test-Time Adaptation with Global Entropic Soft-coupling for Cross-Subject Brain-to-Image Retrieval",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.29538",
+      "published": "2026-11-22T15:08:20Z"
+    },
+    "2611.29216": {
+      "title": "Verified parameter estimation for differential-equation models: NIST reference problems and the theophylline flip-flop",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-22; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.29216",
+      "published": "2026-11-22T04:33:09Z"
+    },
+    "2611.29409": {
+      "title": "The mean orders of even and odd permutations",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.29409",
+      "published": "2026-11-22T11:25:22Z"
+    },
+    "2611.29524": {
+      "title": "Nine hyperbolic limit cycles in a three-dimensional competitive Lotka-Volterra system",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.29524",
+      "published": "2026-11-22T14:50:04Z"
+    },
+    "2611.31628": {
+      "title": "A source-based decomposition of thermal noise for mechanical system design",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.31628",
+      "published": "2026-11-23T22:16:17Z"
+    },
+    "2611.31610": {
+      "title": "Monitorable-by-design architectures for a post-Astra world: a compartmentalization-based approach",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "compartmental"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.31610",
+      "published": "2026-11-23T21:55:05Z"
+    },
+    "2611.29879": {
+      "title": "Topological Pharmacokinetics: A Model-Free Framework for Quantifying the Shape of Concentration-Time Curves",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental",
+        "pharmacokinetic"
+      ],
+      "score": 13,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-23; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.29879",
+      "published": "2026-11-23T01:17:14Z"
+    },
+    "2611.31226": {
+      "title": "Analytical solution of general interface problems for reaction-advection-diffusion equations",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-23; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.31226",
+      "published": "2026-11-23T18:58:31Z"
+    },
+    "2611.30383": {
+      "title": "Bounded Autonomy: A Trust-Anchored Defense Against Resource-Exhaustion Attacks on Tool-Augmented LLM Agents",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.30383",
+      "published": "2026-11-23T09:46:30Z"
+    },
+    "2611.30593": {
+      "title": "Advancements in Diabetic Retinopathy Classification Using Novel Multi-Stacked U-Net Architectures",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.30593",
+      "published": "2026-11-23T12:31:33Z"
+    },
+    "2611.32788": {
+      "title": "Keypose or Dense? A Controlled Comparison of Action Representations for Stage-Structured Manipulation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.32788",
+      "published": "2026-11-24T15:15:00Z"
+    },
+    "2611.33039": {
+      "title": "Certifying total-variation contamination by betting on trimmed kernel witnesses",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.33039",
+      "published": "2026-11-24T17:49:44Z"
+    },
+    "2611.33442": {
+      "title": "Turing instability for periodic reaction-diffusion systems",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.33442",
+      "published": "2026-11-24T21:06:41Z"
+    },
+    "2611.33134": {
+      "title": "Regenerative range for planar random walks",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-24; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.33134",
+      "published": "2026-11-24T18:54:05Z"
+    },
+    "2611.33230": {
+      "title": "Cyclicity of period annuli of quadratic codimension four centers",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.33230",
+      "published": "2026-11-24T10:13:40Z"
+    },
+    "2611.33383": {
+      "title": "Basin-Scale Nonlinear Dynamics of Thermohaline Ocean Circulation. Part I: Theory",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "climate"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-11-24; gate: extractable",
+      "url": "https://arxiv.org/abs/2611.33383",
+      "published": "2026-11-24T20:08:27Z"
+    },
+    "2611.33721": {
+      "title": "A general-purpose safe manipulator planning framework for diverse environments without retraining",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": -3,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.33721",
+      "published": "2026-11-25T03:34:51Z"
+    },
+    "2611.35249": {
+      "title": "Synthetic Longitudinal Case Notes for Human Services: A Free-Text Corpus and Utility-Centered Evaluation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-25; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.35249",
+      "published": "2026-11-25T21:43:24Z"
+    },
+    "2611.34199": {
+      "title": "Loop4D: Embodied World Modeling with 4D VAEs and Looped Diffusion Transformers",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.34199",
+      "published": "2026-11-25T11:27:05Z"
+    },
+    "2611.34113": {
+      "title": "A Robust Optimization Framework for Energy System Capacity Expansion under Line Outage Uncertainty",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy",
+        "reliability"
+      ],
+      "score": 11,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-25; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.34113",
+      "published": "2026-11-25T10:15:42Z"
+    },
+    "2611.35241": {
+      "title": "A novel \"minimal\" model for additional food mediated biological control",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.35241",
+      "published": "2026-11-25T21:26:38Z"
+    },
+    "2611.33975": {
+      "title": "Multiple positive solutions near segregated profiles in Lotka-Volterra competition systems with asymmetric interactions",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.33975",
+      "published": "2026-11-25T08:36:25Z"
+    },
+    "2611.33978": {
+      "title": "Will national renewable costs continue declining?",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.33978",
+      "published": "2026-11-25T08:39:42Z"
+    },
+    "2611.36497": {
+      "title": "A Low-Dimensional SIR Model for Epidemic Propagation in a Network",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.36497",
+      "published": "2026-11-26T18:05:02Z"
+    },
+    "2611.35613": {
+      "title": "Low Dimensional Exact Edge-Based Compartmental Modeling for Simple Contagions",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 13,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-26; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.35613",
+      "published": "2026-11-26T06:24:28Z"
+    },
+    "2611.38063": {
+      "title": "Tracial Joint Spectral Measures For Nearly Commuting Matrices",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.38063",
+      "published": "2026-11-26T04:59:19Z"
+    },
+    "2611.36450": {
+      "title": "Some open problems on sub-Gaussian upper estimates of heat kernels",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.36450",
+      "published": "2026-11-26T17:36:12Z"
+    },
+    "2611.35944": {
+      "title": "Electric vehicle charging under household power tariffs and spot prices: Impacts on residential low-voltage grids in Sweden",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.35944",
+      "published": "2026-11-26T11:35:42Z"
+    },
+    "2611.36505": {
+      "title": "All You Need Is Yiji: A Grand Unified Theory of Ontological Lag",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "diffusion"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.36505",
+      "published": "2026-11-26T18:16:12Z"
+    },
+    "2611.36076": {
+      "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.36076",
+      "published": "2026-11-26T13:23:42Z"
+    },
+    "2611.35518": {
+      "title": "Thermodynamic limits of information storage under persistent noise",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-26; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.35518",
+      "published": "2026-11-26T04:15:48Z"
     }
   }
 }
