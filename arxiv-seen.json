@@ -1642,6 +1642,496 @@
       "reason": "+3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family",
       "url": "https://arxiv.org/abs/2611.25803",
       "published": "2026-11-19T09:26:08Z"
+    },
+    "2611.09636": {
+      "title": "Capacity of Generic Symmetric Distributed Linear Computation: The Geometry of Relations",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.09636",
+      "published": "2026-11-06T15:51:34Z"
+    },
+    "2611.08831": {
+      "title": "Global Solar Siting from Geospatial Embeddings",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.08831",
+      "published": "2026-11-06T00:37:39Z"
+    },
+    "2611.09528": {
+      "title": "StockASkill: A Local-First AgentSkill for Intelligent Stock Selection",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.09528",
+      "published": "2026-11-06T14:39:25Z"
+    },
+    "2611.10520": {
+      "title": "Error Estimates and Convergence Analysis for Learning Mechanism--AI Coupled Dynamical Systems",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.10520",
+      "published": "2026-11-07T06:37:57Z"
+    },
+    "2611.11026": {
+      "title": "Forward and pullback attraction under worst-case and ergodic exponents in a predator-prey model with bounded random refuge",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.11026",
+      "published": "2026-11-07T23:55:06Z"
+    },
+    "2611.10695": {
+      "title": "Port-Hamiltonian Systems Beyond Joules: A Review of Unexpected Application Domains",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.10695",
+      "published": "2026-11-07T12:27:21Z"
+    },
+    "2611.10923": {
+      "title": "Prescriptive Learning of Linear Policies with Feasibility Guarantees for Binary Decision-Making",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "projects"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.10923",
+      "published": "2026-11-07T19:26:33Z"
+    },
+    "2611.11421": {
+      "title": "GenRM-Flow: Generators are Process-aware Reward Models in Flow Matching",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.11421",
+      "published": "2026-11-08T14:34:51Z"
+    },
+    "2611.11071": {
+      "title": "NanoNet: Ultra-Lightweight Network for MRI Brain Tumor Classification toward Edge AI",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.11071",
+      "published": "2026-11-08T02:01:00Z"
+    },
+    "2611.11633": {
+      "title": "An Interpretable Fuzzy Tree for Turbofan Remaining Useful Life with an Auditable Per-Component Diagnostic Layer",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.11633",
+      "published": "2026-11-08T21:31:57Z"
+    },
+    "2611.13265": {
+      "title": "Effect of car-centric social norms on traffic congestion in a compartmental model of transit mode utilization",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "compartmental"
+      ],
+      "score": 7,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +2 feedback loops or stock-flow diagram; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.13265",
+      "published": "2026-11-09T21:33:33Z"
+    },
+    "2611.12270": {
+      "title": "Modelling socio-economic effects of the pandemic in a metropolitan area",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.12270",
+      "published": "2026-11-09T11:57:56Z"
+    },
+    "2611.12235": {
+      "title": "Bayesian Kinetic Model Selection in Dynamic PET via Consistency Models",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 9,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-11-09; gate: extractable",
+      "url": "https://arxiv.org/abs/2611.12235",
+      "published": "2026-11-09T11:26:35Z"
+    },
+    "2611.12691": {
+      "title": "A Lattice-Based HMM Approach to Aruz Scansion of Ottoman Poetry",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.12691",
+      "published": "2026-11-09T16:51:42Z"
+    },
+    "2611.14825": {
+      "title": "Locating Debunkers for Rumor Mitigation in Directed Networks",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.14825",
+      "published": "2026-11-10T23:22:01Z"
+    },
+    "2611.13590": {
+      "title": "Fractional-Order Hybrid SIR Forecasting of COVID-19 in Bangladesh and the United States: Memory Effects and Out-of-Sample Evaluation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.13590",
+      "published": "2026-11-10T05:02:33Z"
+    },
+    "2611.14837": {
+      "title": "Two-Stage Mixed-Integer Quadratic Programming in Polynomial Time",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.14837",
+      "published": "2026-11-10T23:39:39Z"
+    },
+    "2611.13398": {
+      "title": "The Dose Makes the Poison: Exposure-Aware Evaluation of Generative Drug Design",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.13398",
+      "published": "2026-11-10T00:20:01Z"
+    },
+    "2611.14759": {
+      "title": "U.S. Data Center Growth Through 2030: A Critical Review of Grid Adequacy and Transmission Expansion Planning",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-10; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.14759",
+      "published": "2026-11-10T21:35:52Z"
+    },
+    "2611.13866": {
+      "title": "Economic Benefits of Cross-Border Electricity Trade and Domestic Electricity Production in Switzerland",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.13866",
+      "published": "2026-11-10T10:25:23Z"
+    },
+    "2611.14501": {
+      "title": "Mutual Linearity in Nonlinear Population Dynamics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-10; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.14501",
+      "published": "2026-11-10T18:51:44Z"
+    },
+    "2611.14423": {
+      "title": "Cotangent-lift inference of stochastic microbial dynamics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.14423",
+      "published": "2026-11-10T18:00:26Z"
+    },
+    "2611.14132": {
+      "title": "Mesoscopic derivation of predator-prey dynamics via diffusive fast-reaction asymptotics: cross-diffusion and fear effects",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 8,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.14132",
+      "published": "2026-11-10T14:18:52Z"
+    },
+    "2611.13556": {
+      "title": "Incremental Input-to-State Stabilization of Partially Unknown Control-Affine Systems within Prescribed Safe Sets",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.13556",
+      "published": "2026-11-10T04:21:07Z"
+    },
+    "2611.13466": {
+      "title": "A Hierarchical View of Ecological Encounters",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.13466",
+      "published": "2026-11-10T02:21:40Z"
+    },
+    "2611.14592": {
+      "title": "Multi-Step Underwater Acoustic Channel Prediction via Dual-Domain Structure Preservation and Pretrained Transformer",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.14592",
+      "published": "2026-11-10T08:38:49Z"
+    },
+    "2611.15712": {
+      "title": "Scalable Reference Electrical Architectures for Modern Data Centers",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.15712",
+      "published": "2026-11-11T16:53:24Z"
+    },
+    "2611.15706": {
+      "title": "Quantifying the Cost of Restoring AC Feasibility for Approximate Optimal Power Flow Solutions",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-11; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.15706",
+      "published": "2026-11-11T16:46:05Z"
+    },
+    "2611.15421": {
+      "title": "Advancing global water cycle science with the upcoming MAGIC satellite mission through data assimilation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-11; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.15421",
+      "published": "2026-11-11T12:50:28Z"
+    },
+    "2611.17254": {
+      "title": "Inter-Nanoparticle Repulsion Effect on Self-Organization in Polymer Nanocomposites: A Langevin Dynamics Simulation Study",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.17254",
+      "published": "2026-11-12T18:39:28Z"
+    },
+    "2611.16617": {
+      "title": "Optimal One Health control of antimicrobial resistance: a household mean-field model with community feedback and parameters from Burkina Faso",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.16617",
+      "published": "2026-11-12T10:53:45Z"
+    },
+    "2611.16757": {
+      "title": "A risk-aware individualized blood pressure target to avoid hypotension in surgery",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-11-12; gate: extractable",
+      "url": "https://arxiv.org/abs/2611.16757",
+      "published": "2026-11-12T13:06:52Z"
+    },
+    "2611.17464": {
+      "title": "Poetry 'resurrection' from LLMs",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.17464",
+      "published": "2026-11-12T19:46:39Z"
+    },
+    "2611.16846": {
+      "title": "Impact of edge-localized resonant magnetic perturbation on L-H transition in the KSTAR tokamak",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.16846",
+      "published": "2026-11-12T14:20:11Z"
+    },
+    "2611.16369": {
+      "title": "Bait: Mitigating Harmful Agentic Reinforcement Learning via Probing Reward Function",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.16369",
+      "published": "2026-11-12T06:34:34Z"
     }
   }
 }
