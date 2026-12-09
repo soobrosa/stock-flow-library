@@ -112,6 +112,385 @@
       "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
       "url": "https://arxiv.org/abs/2612.10366",
       "published": "2026-12-07T05:24:36Z"
+    },
+    "2611.38332": {
+      "title": "Cultural multilevel selection of institutions for sustainable social metabolism",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.38332",
+      "published": "2026-11-27T22:35:28Z"
+    },
+    "2611.38222": {
+      "title": "Input-output equations for linear compartmental models with multiple outputs",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 9,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-11-27; gate: extractable",
+      "url": "https://arxiv.org/abs/2611.38222",
+      "published": "2026-11-27T19:39:02Z"
+    },
+    "2611.38367": {
+      "title": "Mechanistic Modeling of mRNA Precipitation in Batch and Continuous Operation via Population Balance Models (PBMs)",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-27; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.38367",
+      "published": "2026-11-27T23:31:53Z"
+    },
+    "2611.37649": {
+      "title": "Graph reductions and the topology of flag complexes",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.37649",
+      "published": "2026-11-27T15:53:24Z"
+    },
+    "2611.38239": {
+      "title": "The limits of reconstruction fidelity and evaluation in medical image synthesis with latent diffusion",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.38239",
+      "published": "2026-11-27T19:56:58Z"
+    },
+    "2611.37169": {
+      "title": "NoP Generator: Package-Aware Co-Design of Chiplet Systems",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.37169",
+      "published": "2026-11-27T10:05:29Z"
+    },
+    "2611.37214": {
+      "title": "RiverFormer: Attention Based Operational Streamflow Forecasting",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "hydrology"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.37214",
+      "published": "2026-11-27T10:31:25Z"
+    },
+    "2611.37122": {
+      "title": "The Longest-Edge Bisection Algorithm May Produce Degenerating Simplices in Higher Dimensions",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.37122",
+      "published": "2026-11-27T09:13:02Z"
+    },
+    "2611.39029": {
+      "title": "Beyond Low Error: Lessons from Tumor Growth Simulation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.39029",
+      "published": "2026-11-28T18:29:34Z"
+    },
+    "2611.39844": {
+      "title": "Data-Driven Flutter Suppression in a Pitch-Plunge Aeroelastic System",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.39844",
+      "published": "2026-11-29T16:36:39Z"
+    },
+    "2611.39654": {
+      "title": "Same mortality change, different life expectancy change: Counterfactual changes in life expectancy and the analogy to age-standardized death rates",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-29; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.39654",
+      "published": "2026-11-29T13:18:10Z"
+    },
+    "2611.39560": {
+      "title": "Regret for Age-of-Information Scheduling under Non-Stationary Channels",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.39560",
+      "published": "2026-11-29T11:24:55Z"
+    },
+    "2611.39524": {
+      "title": "Sharp matrix-weighted estimates for the Christ--Goldberg maximal operator",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.39524",
+      "published": "2026-11-29T10:28:51Z"
+    },
+    "2611.39259": {
+      "title": "How LLM Ordering Agents Respond to Imperfect Typhoon Warnings in a Multi-Echelon Supply Chain",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.39259",
+      "published": "2026-11-29T02:50:18Z"
+    },
+    "2611.39687": {
+      "title": "ROTE: Routing-Timescale Framework for Balanced Expert Allocation in MoE-Based Continual Segmentation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.39687",
+      "published": "2026-11-29T14:08:09Z"
+    },
+    "2612.00149": {
+      "title": "Self-assembly of a compartmentalized extracellular matrix through polymerization-induced phase separation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 10,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-11-30; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.00149",
+      "published": "2026-11-30T19:00:35Z"
+    },
+    "2611.40782": {
+      "title": "No Decision Without a Record: Fail-Closed Evidence Completeness and Its Cost in an Agent Policy Decision Point",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.40782",
+      "published": "2026-11-30T09:39:20Z"
+    },
+    "2611.41209": {
+      "title": "Nine Limit Cycles in a Three-Dimensional Competitive Lotka--Volterra System",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.41209",
+      "published": "2026-11-30T13:50:27Z"
+    },
+    "2611.40669": {
+      "title": "A fully parabolic predator-prey system with indirect pursuit-evasion and mild logistic damping: global existence, eventual regularity and asymptotic behaviour",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.40669",
+      "published": "2026-11-30T08:28:06Z"
+    },
+    "2612.00813": {
+      "title": "Molecular Origins of the Intermolecular Vibrational Sum-Frequency Generation Spectrum at the Air-Water Interface Revealed by Instantaneous Normal Mode Analysis",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.00813",
+      "published": "2026-12-01T03:04:27Z"
+    },
+    "2612.01985": {
+      "title": "Guiding Unified Multimodal Models to Generate Images from Long Prompts",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.01985",
+      "published": "2026-12-01T15:04:05Z"
+    },
+    "2612.01666": {
+      "title": "Resource Count Restores the Heisenberg Limit in Quantum Metrology",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.01666",
+      "published": "2026-12-01T12:16:22Z"
+    },
+    "2612.02275": {
+      "title": "POC flux without sediment traps: estimation from autonomous oxygen concentration measurements",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 explicit ODE / recurrence / balance equations; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.02275",
+      "published": "2026-12-01T17:33:07Z"
+    },
+    "2612.03655": {
+      "title": "Spectral Bias in Linear Port-Hamiltonian System Identification",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.03655",
+      "published": "2026-12-02T11:33:00Z"
+    },
+    "2612.04243": {
+      "title": "Fixed Splits for Banach-Valued Chaoses",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.04243",
+      "published": "2026-12-02T17:54:32Z"
+    },
+    "2612.03901": {
+      "title": "Flip Graphs in Higher Dimensions: Searching for One-Step Multiplication Algorithms",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.03901",
+      "published": "2026-12-02T14:19:18Z"
+    },
+    "2612.06607": {
+      "title": "Laal: An Architecture for Causally-Grounded Generative Agent Simulation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd",
+        "inventory"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-12-03; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.06607",
+      "published": "2026-12-03T22:45:53Z"
     }
   }
 }
