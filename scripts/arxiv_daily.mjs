@@ -15,6 +15,12 @@
 //   node scripts/arxiv_daily.mjs --extract     also scaffold candidates/
 //   node scripts/arxiv_daily.mjs --dry-run     report to stdout, write nothing
 //   node scripts/arxiv_daily.mjs --from 2026-06-01 --to 2026-12-04   probe
+//   node scripts/arxiv_daily.mjs --backfill 2026-11-20   scan one past day
+//
+// Backfill walks the archive backward day by day: the window is that single
+// day (00:00–23:59 UTC), the report lands in backfill-<day>.md so it never
+// clobbers the rolling daily report, and arxiv-seen.json dedup keeps re-runs
+// idempotent (already-decided papers are never reprocessed).
 //
 // Model extraction into cases/ recipes is deliberately NOT automated here:
 // per the plan, candidates stay in candidates/ until a human reviews them,
@@ -324,14 +330,14 @@ function fmtPaper(p) {
 
 function renderReport(ctx) {
   const {
-    date, mode, windowFrom, windowTo, familyResults, errors, merged, scoredNew,
+    date, title, windowLabel, mode, windowFrom, windowTo, familyResults, errors, merged, scoredNew,
     picked, deferred, gates, extractedCount, truncatedFamilies, check,
   } = ctx;
   const lines = [];
-  lines.push(`# arXiv daily discovery — ${date}`);
+  lines.push(`# ${title}`);
   lines.push('');
   lines.push(`- Mode: \`${mode}\``);
-  lines.push(`- Window: ${windowFrom.toISOString()} → ${windowTo.toISOString()} (rolling 48h)`);
+  lines.push(`- Window: ${windowFrom.toISOString()} → ${windowTo.toISOString()} (${windowLabel})`);
   lines.push(`- Families queried: ${familyResults.length}/${FAMILIES.length}${errors.length ? ` — **${errors.length} failed (partial run)**` : ''}`);
   lines.push(`- Raw records: ${merged.raw} → unique IDs this window: ${merged.unique.size} (${merged.newCount} new, ${merged.unique.size - merged.newCount} already seen)`);
   if (extractedCount !== null) lines.push(`- Candidate extractions scaffolded: ${extractedCount}`);
@@ -421,16 +427,20 @@ function renderReport(ctx) {
 // ---------------------------------------------------------------------------
 
 function parseArgs(argv) {
-  const args = { extract: false, dryRun: false, maxPerDay: 3, from: null, to: null, maxPerFamily: 100, check: [] };
+  const args = { extract: false, dryRun: false, maxPerDay: 3, from: null, to: null, backfill: null, maxPerFamily: 100, check: [] };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--extract') args.extract = true;
     else if (argv[i] === '--dry-run') args.dryRun = true;
     else if (argv[i] === '--from') args.from = argv[++i];
     else if (argv[i] === '--to') args.to = argv[++i];
+    else if (argv[i] === '--backfill') args.backfill = argv[++i];
     else if (argv[i] === '--max-per-day') args.maxPerDay = Number(argv[++i]);
     else if (argv[i] === '--max-per-family') args.maxPerFamily = Number(argv[++i]);
     else if (argv[i] === '--check') args.check = argv[++i].split(',');
     else throw new Error(`Unknown argument: ${argv[i]}`);
+  }
+  if (args.backfill && !/^\d{4}-\d{2}-\d{2}$/.test(args.backfill)) {
+    throw new Error(`--backfill expects YYYY-MM-DD, got: ${args.backfill}`);
   }
   return args;
 }
@@ -438,9 +448,15 @@ function parseArgs(argv) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const now = new Date();
-  const date = now.toISOString().slice(0, 10);
-  const windowTo = args.to ? new Date(`${args.to}T23:59:00Z`) : new Date(now.getTime() + 2 * 3600e3);
-  const windowFrom = args.from ? new Date(`${args.from}T00:00:00Z`) : new Date(now.getTime() - 48 * 3600e3);
+  const runDate = now.toISOString().slice(0, 10);
+  const backfillDate = args.backfill;
+  const date = backfillDate ?? runDate;
+  const windowTo = backfillDate
+    ? new Date(`${backfillDate}T23:59:00Z`)
+    : args.to ? new Date(`${args.to}T23:59:00Z`) : new Date(now.getTime() + 2 * 3600e3);
+  const windowFrom = backfillDate
+    ? new Date(`${backfillDate}T00:00:00Z`)
+    : args.from ? new Date(`${args.from}T00:00:00Z`) : new Date(now.getTime() - 48 * 3600e3);
 
   console.error(`arXiv daily discovery ${date} (mode=${args.dryRun ? 'dry-run' : args.extract ? 'extract' : 'discover'}, window=${windowFrom.toISOString()} → ${windowTo.toISOString()})`);
 
@@ -506,7 +522,7 @@ async function main() {
     await sleep(3000);
   }
   if (args.extract && picked.length) {
-    extractedCount = await scaffoldCandidates(picked, gates, date, args.dryRun);
+    extractedCount = await scaffoldCandidates(picked, gates, runDate, args.dryRun);
   }
 
   // 6. Report + state.
@@ -520,7 +536,11 @@ async function main() {
   });
   const ctx = {
     date,
-    mode: args.dryRun ? 'dry-run (discovery + ranking only, nothing written)' : args.extract ? 'extract' : 'discovery-and-ranking',
+    title: backfillDate ? `arXiv backfill discovery — ${backfillDate}` : `arXiv daily discovery — ${date}`,
+    windowLabel: backfillDate ? `single day ${backfillDate} (backfill)` : 'rolling 48h',
+    mode: args.dryRun
+      ? `dry-run${backfillDate ? ` (backfill ${backfillDate})` : ''} (discovery + ranking only, nothing written)`
+      : args.extract ? 'extract' : backfillDate ? `backfill ${backfillDate}` : 'discovery-and-ranking',
     windowFrom, windowTo, familyResults, errors, merged, scoredNew, picked, deferred,
     gates, extractedCount, check: checkResults.length ? checkResults : null,
     truncatedFamilies: familyResults.filter((r) => r.truncated).map((r) => r.family.id),
@@ -533,8 +553,9 @@ async function main() {
     return;
   }
 
+  const reportFile = backfillDate ? `backfill-${backfillDate}.md` : `${date}.md`;
   await mkdir(REPORTS_DIR, { recursive: true });
-  await writeFile(path.join(REPORTS_DIR, `${date}.md`), report);
+  await writeFile(path.join(REPORTS_DIR, reportFile), report);
 
   // Update the seen index: every paper this run decided on gets a durable decision.
   for (const p of scoredNew) {
@@ -547,13 +568,15 @@ async function main() {
       : p.score.score >= 7 ? 'deferred' : 'rejected';
     seen.papers[id] = {
       title: p.entry.title,
-      firstSeen: prev?.firstSeen ?? date,
-      lastSeen: date,
+      firstSeen: prev?.firstSeen ?? runDate,
+      lastSeen: runDate,
       version: p.entry.version,
       families: p.families,
       score: p.score.score,
       decision,
-      reason: pickedEntry ? `shortlisted ${date}; gate: ${gate?.classification ?? 'n/a'}` : p.score.hits.join('; ') || `score ${p.score.score}`,
+      reason: pickedEntry
+        ? `shortlisted ${backfillDate ? `backfill ${backfillDate}` : date}; gate: ${gate?.classification ?? 'n/a'}`
+        : p.score.hits.join('; ') || `score ${p.score.score}`,
       url: p.entry.url,
       published: p.entry.published,
     };
@@ -568,6 +591,8 @@ async function main() {
   index.days.push({
     date,
     mode: ctx.mode,
+    report: `reports/arxiv/${reportFile}`,
+    runAt: now.toISOString(),
     window: [windowFrom.toISOString(), windowTo.toISOString()],
     rawRecords: merged.raw,
     uniqueInWindow: merged.unique.size,
@@ -580,11 +605,15 @@ async function main() {
     errors,
     perFamily: Object.fromEntries(familyResults.map((r) => [r.family.id, { count: r.count, newCount: r.newCount }])),
   });
+  // Keep days in date order (backfill entries for past days slot into place);
+  // recency is carried by runAt, which the extraction prompt uses to find the
+  // latest run's report.
+  index.days.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   if (index.days.length > 400) index.days = index.days.slice(-400);
   await writeFile(indexPath, `${JSON.stringify(index, null, 2)}\n`);
 
   console.log(report);
-  console.error(`done: ${merged.unique.size} unique in window, ${scoredNew.length} scored, ${picked.length} shortlisted, ${extractedCount ?? 0} scaffolded. Report: reports/arxiv/${date}.md`);
+  console.error(`done: ${merged.unique.size} unique in window, ${scoredNew.length} scored, ${picked.length} shortlisted, ${extractedCount ?? 0} scaffolded. Report: reports/arxiv/${reportFile}`);
 }
 
 // Run only when invoked as a script, not when imported (e.g. for scorePaper).

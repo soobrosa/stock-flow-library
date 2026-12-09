@@ -5,6 +5,15 @@
 # daily report plus the arxiv-seen.json dedup index. Nothing is promoted into
 # cases/ automatically — review is the only manual step (plan §6).
 #
+# Backfill: dispatch with backfill_from (and optionally backfill_to) to walk
+# the archive backward day by day. Each past day gets its own report
+# (reports/arxiv/backfill-<day>.md); arxiv-seen.json dedup keeps re-runs
+# idempotent. Range capped at 30 days per dispatch (≈1 min of arXiv queries
+# per day). The chained arxiv-extract run picks the most recent report via
+# reports/arxiv/index.json (runAt), so per-day dispatches extract that day's
+# shortlist; range sweeps leave earlier days' shortlists to forced-ID
+# extractions (arxiv-extract's arxiv_id input).
+#
 # Extraction scaffolding (candidates/) is off during the initial
 # discovery-and-ranking phase; flip EXTRACT to "--extract" once selection
 # quality has been checked for a few days.
@@ -18,6 +27,13 @@ on:
     # and 06:30 local in summer.
     - cron: "30 6 * * *"
   workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: "Backfill: first past day to scan (YYYY-MM-DD). Empty = normal daily run."
+        required: false
+      backfill_to:
+        description: "Backfill: last past day, inclusive (defaults to backfill_from; max 30 days)."
+        required: false
   # Fired by the local extraction loop (and later the CI extraction job) via
   # `gh api repos/soobrosa/stock-flow-library/dispatches -f event_type=model-built`
   # whenever a model build happened. The notify job then comments on the
@@ -37,7 +53,9 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 30 backfill days × ~1.5 min (14 family queries + gates, 3s spacing) plus
+    # checkout/setup slack.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -45,8 +63,30 @@ jobs:
         with:
           node-version: 22
 
-      - name: Run arXiv discovery pipeline
-        run: node scripts/arxiv_daily.mjs
+      - name: Run arXiv discovery pipeline (daily, or backfill range)
+        env:
+          BACKFILL_FROM: ${{ inputs.backfill_from }}
+          BACKFILL_TO: ${{ inputs.backfill_to }}
+        run: |
+          if [ -n "$BACKFILL_FROM" ]; then
+            TO="${BACKFILL_TO:-$BACKFILL_FROM}"
+            T0=$(date -d "$BACKFILL_FROM" +%s)
+            T1=$(date -d "$TO" +%s)
+            SPAN=$(( (T1 - T0) / 86400 ))
+            if [ "$SPAN" -lt 0 ] || [ "$SPAN" -ge 30 ]; then
+              echo "backfill range must span 1..30 days (got $((SPAN + 1)))" >&2
+              exit 1
+            fi
+            # Oldest first; arxiv-seen.json dedup makes each day independent,
+            # so interrupted sweeps resume cleanly on re-dispatch.
+            for i in $(seq 0 "$SPAN"); do
+              DAY=$(date -d "$BACKFILL_FROM +$i day" +%F)
+              echo "=== backfill $DAY"
+              node scripts/arxiv_daily.mjs --backfill "$DAY" || exit 1
+            done
+          else
+            node scripts/arxiv_daily.mjs
+          fi
 
       - name: Upload candidates (when extraction is enabled)
         uses: actions/upload-artifact@v4
@@ -58,6 +98,9 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit report and dedup state
+        env:
+          BACKFILL_FROM: ${{ inputs.backfill_from }}
+          BACKFILL_TO: ${{ inputs.backfill_to }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -65,7 +108,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes — nothing to commit."
           else
-            git commit -m "arXiv daily report $(date -u +%F)"
+            if [ -n "$BACKFILL_FROM" ]; then
+              MSG="arXiv backfill reports ${BACKFILL_FROM}..${BACKFILL_TO:-$BACKFILL_FROM}"
+            else
+              MSG="arXiv daily report $(date -u +%F)"
+            fi
+            git commit -m "$MSG"
             git push
           fi
 

@@ -9,8 +9,12 @@ optional forced arXiv ID) after these instructions.
 
 - If the context names a forced arXiv ID: extract exactly that paper, regardless
   of the daily report.
-- Otherwise: read `reports/arxiv/<today>.md` (today = current UTC date; fall back
-  to `reports/arxiv/index.json` if unsure). Select at most **3** shortlisted
+- Otherwise: find the most recent run in `reports/arxiv/index.json` — the entry
+  with the newest `runAt` — and read the report file its `report` field points
+  to (daily reports are `reports/arxiv/<date>.md`; backfill reports are
+  `reports/arxiv/backfill-<date>.md`). Fall back to `reports/arxiv/<today>.md`
+  (today = current UTC date) if the index is missing or has no `report` fields.
+  Select at most **3** shortlisted
   papers whose full-text gate shows **extractable** (never needs-review, failed
   gates, or deferred). Enforce at most **1 paper per model family**. Skip any
   arXiv ID that already has a directory under `candidates/`.

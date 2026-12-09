@@ -74,7 +74,7 @@ jobs:
           if [ -n "${{ inputs.arxiv_id }}" ]; then
             MODE="Today is ${TODAY} (UTC). Forced extraction: extract exactly arXiv ID ${{ inputs.arxiv_id }}, regardless of the daily report."
           else
-            MODE="Today is ${TODAY} (UTC). No forced ID: follow the paper-selection procedure against today's daily report."
+            MODE="Today is ${TODAY} (UTC). No forced ID: follow the paper-selection procedure against the most recent report (daily or backfill) per reports/arxiv/index.json."
           fi
           ./node_modules/.bin/droid exec --auto medium -o json \
             "$(cat scripts/EXTRACTION_PROMPT.md)
@@ -98,7 +98,9 @@ jobs:
           # Layout is candidates/<date>/<arxiv-id>/cases/*.json — two levels,
           # so a bare glob (candidates/*/cases/*.json) silently matches nothing.
           find candidates -type f 2>/dev/null | head -50 || true
-          RECIPES=$(find candidates -name '*.json' -path '*/cases/*' 2>/dev/null)
+          # `|| true` matters: when candidates/ does not exist (nothing
+          # extractable today), find exits 1 and `set -e` would kill the step.
+          RECIPES=$(find candidates -name '*.json' -path '*/cases/*' 2>/dev/null || true)
           if [ -n "$RECIPES" ]; then
             echo "has=true" >> "$GITHUB_OUTPUT"
             echo "$RECIPES" | tee extracted-recipes.txt
