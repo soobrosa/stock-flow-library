@@ -148,7 +148,15 @@ jobs:
           sudo installer -pkg /tmp/swift.pkg -target /
           echo "/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin" >> "$GITHUB_PATH"
 
+      - name: Clone Poietic CLI (pinned commit)
+        run: |
+          git clone --quiet "$POIETIC_TOOL_REPO" poietic-tool
+          git -C poietic-tool checkout --quiet "$POIETIC_TOOL_COMMIT"
+
       - name: Restore cached Poietic CLI build
+        # Must come after the clone: the cache tar contains poietic-tool/.build
+        # and restoring it before the clone leaves a non-empty poietic-tool/
+        # directory that makes `git clone` fail (exit 128).
         uses: actions/cache@v4
         with:
           path: poietic-tool/.build
@@ -156,8 +164,6 @@ jobs:
 
       - name: Build Poietic CLI (pinned commit, cached)
         run: |
-          git clone --quiet "$POIETIC_TOOL_REPO" poietic-tool
-          git -C poietic-tool checkout --quiet "$POIETIC_TOOL_COMMIT"
           swift --version
           cd poietic-tool && swift build -c release
           echo "POIETIC_BIN=$PWD/.build/release/poietic" >> "$GITHUB_ENV"
