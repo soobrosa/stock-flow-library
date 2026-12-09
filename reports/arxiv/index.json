@@ -1,6 +1,559 @@
 {
-  "generated": "2026-12-09T20:34:34.647Z",
+  "generated": "2026-12-09T20:48:34.894Z",
   "days": [
+    {
+      "date": "2026-10-30",
+      "mode": "backfill 2026-10-30",
+      "report": "reports/arxiv/backfill-2026-10-30.md",
+      "runAt": "2026-12-09T20:43:39.318Z",
+      "window": [
+        "2026-10-30T00:00:00.000Z",
+        "2026-10-30T23:59:00.000Z"
+      ],
+      "rawRecords": 6,
+      "uniqueInWindow": 6,
+      "newPapers": 6,
+      "scored": 6,
+      "shortlisted": 1,
+      "deferred": 0,
+      "gateResults": {
+        "2610.41093": "needs-review"
+      },
+      "extracted": 0,
+      "errors": [],
+      "perFamily": {
+        "native-sd": {
+          "count": 0,
+          "newCount": 0
+        },
+        "compartmental": {
+          "count": 3,
+          "newCount": 3
+        },
+        "cohort": {
+          "count": 2,
+          "newCount": 2
+        },
+        "pharmacokinetic": {
+          "count": 0,
+          "newCount": 0
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 0,
+          "newCount": 0
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 0,
+          "newCount": 0
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "climate": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 1,
+          "newCount": 1
+        },
+        "projects": {
+          "count": 0,
+          "newCount": 0
+        }
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "mode": "backfill 2026-10-31",
+      "report": "reports/arxiv/backfill-2026-10-31.md",
+      "runAt": "2026-12-09T20:44:27.565Z",
+      "window": [
+        "2026-10-31T00:00:00.000Z",
+        "2026-10-31T23:59:00.000Z"
+      ],
+      "rawRecords": 2,
+      "uniqueInWindow": 2,
+      "newPapers": 2,
+      "scored": 2,
+      "shortlisted": 1,
+      "deferred": 0,
+      "gateResults": {
+        "2611.01091": "extractable"
+      },
+      "extracted": 0,
+      "errors": [],
+      "perFamily": {
+        "native-sd": {
+          "count": 0,
+          "newCount": 0
+        },
+        "compartmental": {
+          "count": 1,
+          "newCount": 1
+        },
+        "cohort": {
+          "count": 0,
+          "newCount": 0
+        },
+        "pharmacokinetic": {
+          "count": 0,
+          "newCount": 0
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 0,
+          "newCount": 0
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 0,
+          "newCount": 0
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 1,
+          "newCount": 1
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "climate": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 0,
+          "newCount": 0
+        },
+        "projects": {
+          "count": 0,
+          "newCount": 0
+        }
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "mode": "backfill 2026-11-01",
+      "report": "reports/arxiv/backfill-2026-11-01.md",
+      "runAt": "2026-12-09T20:45:15.577Z",
+      "window": [
+        "2026-11-01T00:00:00.000Z",
+        "2026-11-01T23:59:00.000Z"
+      ],
+      "rawRecords": 5,
+      "uniqueInWindow": 5,
+      "newPapers": 5,
+      "scored": 5,
+      "shortlisted": 1,
+      "deferred": 0,
+      "gateResults": {
+        "2611.01483": "needs-review"
+      },
+      "extracted": 0,
+      "errors": [],
+      "perFamily": {
+        "native-sd": {
+          "count": 1,
+          "newCount": 1
+        },
+        "compartmental": {
+          "count": 1,
+          "newCount": 1
+        },
+        "cohort": {
+          "count": 0,
+          "newCount": 0
+        },
+        "pharmacokinetic": {
+          "count": 1,
+          "newCount": 1
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 0,
+          "newCount": 0
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 1,
+          "newCount": 1
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 1,
+          "newCount": 1
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "climate": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 0,
+          "newCount": 0
+        },
+        "projects": {
+          "count": 0,
+          "newCount": 0
+        }
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "mode": "backfill 2026-11-02",
+      "report": "reports/arxiv/backfill-2026-11-02.md",
+      "runAt": "2026-12-09T20:46:03.766Z",
+      "window": [
+        "2026-11-02T00:00:00.000Z",
+        "2026-11-02T23:59:00.000Z"
+      ],
+      "rawRecords": 5,
+      "uniqueInWindow": 5,
+      "newPapers": 5,
+      "scored": 5,
+      "shortlisted": 2,
+      "deferred": 0,
+      "gateResults": {
+        "2611.02839": "needs-review",
+        "2611.04088": "needs-review"
+      },
+      "extracted": 0,
+      "errors": [],
+      "perFamily": {
+        "native-sd": {
+          "count": 1,
+          "newCount": 1
+        },
+        "compartmental": {
+          "count": 0,
+          "newCount": 0
+        },
+        "cohort": {
+          "count": 1,
+          "newCount": 1
+        },
+        "pharmacokinetic": {
+          "count": 0,
+          "newCount": 0
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 0,
+          "newCount": 0
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 1,
+          "newCount": 1
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "climate": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 2,
+          "newCount": 2
+        },
+        "projects": {
+          "count": 0,
+          "newCount": 0
+        }
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "mode": "backfill 2026-11-03",
+      "report": "reports/arxiv/backfill-2026-11-03.md",
+      "runAt": "2026-12-09T20:46:57.522Z",
+      "window": [
+        "2026-11-03T00:00:00.000Z",
+        "2026-11-03T23:59:00.000Z"
+      ],
+      "rawRecords": 6,
+      "uniqueInWindow": 6,
+      "newPapers": 6,
+      "scored": 6,
+      "shortlisted": 1,
+      "deferred": 0,
+      "gateResults": {
+        "2611.04205": "needs-review"
+      },
+      "extracted": 0,
+      "errors": [],
+      "perFamily": {
+        "native-sd": {
+          "count": 1,
+          "newCount": 1
+        },
+        "compartmental": {
+          "count": 1,
+          "newCount": 1
+        },
+        "cohort": {
+          "count": 0,
+          "newCount": 0
+        },
+        "pharmacokinetic": {
+          "count": 0,
+          "newCount": 0
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 2,
+          "newCount": 2
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 2,
+          "newCount": 2
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "climate": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 0,
+          "newCount": 0
+        },
+        "projects": {
+          "count": 0,
+          "newCount": 0
+        }
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "mode": "backfill 2026-11-04",
+      "report": "reports/arxiv/backfill-2026-11-04.md",
+      "runAt": "2026-12-09T20:47:49.802Z",
+      "window": [
+        "2026-11-04T00:00:00.000Z",
+        "2026-11-04T23:59:00.000Z"
+      ],
+      "rawRecords": 3,
+      "uniqueInWindow": 3,
+      "newPapers": 3,
+      "scored": 3,
+      "shortlisted": 0,
+      "deferred": 0,
+      "gateResults": {},
+      "extracted": 0,
+      "errors": [],
+      "perFamily": {
+        "native-sd": {
+          "count": 0,
+          "newCount": 0
+        },
+        "compartmental": {
+          "count": 0,
+          "newCount": 0
+        },
+        "cohort": {
+          "count": 1,
+          "newCount": 1
+        },
+        "pharmacokinetic": {
+          "count": 0,
+          "newCount": 0
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 0,
+          "newCount": 0
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 2,
+          "newCount": 2
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "climate": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 0,
+          "newCount": 0
+        },
+        "projects": {
+          "count": 0,
+          "newCount": 0
+        }
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "mode": "backfill 2026-11-05",
+      "report": "reports/arxiv/backfill-2026-11-05.md",
+      "runAt": "2026-12-09T20:48:34.894Z",
+      "window": [
+        "2026-11-05T00:00:00.000Z",
+        "2026-11-05T23:59:00.000Z"
+      ],
+      "rawRecords": 3,
+      "uniqueInWindow": 3,
+      "newPapers": 3,
+      "scored": 3,
+      "shortlisted": 1,
+      "deferred": 0,
+      "gateResults": {
+        "2611.08732": "needs-review"
+      },
+      "extracted": 0,
+      "errors": [
+        {
+          "family": "climate",
+          "error": "arXiv request failed"
+        }
+      ],
+      "perFamily": {
+        "native-sd": {
+          "count": 0,
+          "newCount": 0
+        },
+        "compartmental": {
+          "count": 0,
+          "newCount": 0
+        },
+        "cohort": {
+          "count": 0,
+          "newCount": 0
+        },
+        "pharmacokinetic": {
+          "count": 0,
+          "newCount": 0
+        },
+        "process": {
+          "count": 0,
+          "newCount": 0
+        },
+        "inventory": {
+          "count": 1,
+          "newCount": 1
+        },
+        "materials": {
+          "count": 0,
+          "newCount": 0
+        },
+        "energy": {
+          "count": 0,
+          "newCount": 0
+        },
+        "hydrology": {
+          "count": 0,
+          "newCount": 0
+        },
+        "ecology": {
+          "count": 1,
+          "newCount": 1
+        },
+        "diffusion": {
+          "count": 0,
+          "newCount": 0
+        },
+        "reliability": {
+          "count": 1,
+          "newCount": 1
+        },
+        "projects": {
+          "count": 0,
+          "newCount": 0
+        }
+      }
+    },
     {
       "date": "2026-11-06",
       "mode": "backfill 2026-11-06",

@@ -2132,6 +2132,426 @@
       "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2611.16369",
       "published": "2026-11-12T06:34:34Z"
+    },
+    "2610.41943": {
+      "title": "Epidemic Forecasting and Behavioral Response Estimation with a Behavior-Coupled SEIR Model",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.41943",
+      "published": "2026-10-30T16:03:30Z"
+    },
+    "2610.41791": {
+      "title": "Improving Spectral Resolution via Simultaneous Extracochlear and Apical Ground Contacts: A Neural Simulation Study",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.41791",
+      "published": "2026-10-30T14:22:11Z"
+    },
+    "2610.41093": {
+      "title": "A General-Purpose Adaptable Foundation Model for Total-Body PET Kinetic Modelling",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 12,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-30; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.41093",
+      "published": "2026-10-30T00:24:58Z"
+    },
+    "2610.41665": {
+      "title": "Breaking Information Islands in Sparse Tuning via Small-World Connectivity",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.41665",
+      "published": "2026-10-30T12:35:08Z"
+    },
+    "2610.41324": {
+      "title": "RapidDOC: Riccati-Preconditioned Implicit Differentiation for Differentiable Optimal Control under Operator Mismatch",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.41324",
+      "published": "2026-10-30T06:39:51Z"
+    },
+    "2611.00259": {
+      "title": "Model Collapse Is Avoidable Even as Real Data Vanishes: A Sharp Criterion for Iterative Gaussian Estimation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.00259",
+      "published": "2026-10-30T18:39:14Z"
+    },
+    "2611.01091": {
+      "title": "Understanding Work/Life Balance Through Mathematical Model",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 14,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-31; gate: extractable",
+      "url": "https://arxiv.org/abs/2611.01091",
+      "published": "2026-10-31T16:26:58Z"
+    },
+    "2611.00772": {
+      "title": "A complete classification for n-species Lotka-Volterra stably dissipative systems based on a generalized AHU algorithm",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.00772",
+      "published": "2026-10-31T09:31:43Z"
+    },
+    "2611.02288": {
+      "title": "Charge-Balanced Control of Linear Systems: Controllability, Stabilizability, and Periodic Regulation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": -3,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.02288",
+      "published": "2026-11-01T23:31:03Z"
+    },
+    "2611.01790": {
+      "title": "Detection Instead of Inversion: T1-T2 Microstructure Quantification With Detection Transformers",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.01790",
+      "published": "2026-11-01T10:50:34Z"
+    },
+    "2611.02174": {
+      "title": "Beyond Unit-Circle Eigenvalues: Invariant Bases for Stable State Space Dynamics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.02174",
+      "published": "2026-11-01T20:23:07Z"
+    },
+    "2611.01483": {
+      "title": "$TF^2$-Steering: Action Refinement with Tactile Forecasts and Feedback via Velocity-Field Steering",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 12,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-01; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.01483",
+      "published": "2026-11-01T03:15:09Z"
+    },
+    "2611.02246": {
+      "title": "Direct and Indirect Competition in a Two-Prey-One-Predator System : Global Dynamics, Chaos, and the Paine Conjecture",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.02246",
+      "published": "2026-11-01T22:09:29Z"
+    },
+    "2611.02340": {
+      "title": "On Stochastic Continuous-Time Linear System Identification for Adaptive Stabilization",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "native-sd"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.02340",
+      "published": "2026-11-02T00:38:09Z"
+    },
+    "2611.02979": {
+      "title": "eigenkit: A Provider-Neutral Quantum Computing Library",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "cohort"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.02979",
+      "published": "2026-11-02T11:47:18Z"
+    },
+    "2611.04088": {
+      "title": "Time to AC-t: When AC-transmission changes capacity expansion planning",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-02; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.04088",
+      "published": "2026-11-02T23:57:19Z"
+    },
+    "2611.02839": {
+      "title": "CARE: Grounded Recursive Self-Improvement for Production Customer-Service Agents",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-02; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.02839",
+      "published": "2026-11-02T09:39:52Z"
+    },
+    "2611.02489": {
+      "title": "Cross-Domain Joint-Embedding Pretraining For Heterogeneous Industrial Time Series",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.02489",
+      "published": "2026-11-02T04:05:47Z"
+    },
+    "2611.04640": {
+      "title": "TuneBench: Benchmarking AI Agents for Power System Dynamic Model Calibration",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.04640",
+      "published": "2026-11-03T10:29:26Z"
+    },
+    "2611.05232": {
+      "title": "Scalable Bayesian inference for time-discretised Markov jump processes via exchangeable particle Gibbs",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 explicit ODE / recurrence / balance equations; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.05232",
+      "published": "2026-11-03T17:15:43Z"
+    },
+    "2611.04961": {
+      "title": "Distributionally Robust Dynamic Inventory Control: Automatic Recovery under Martingale Demand",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.04961",
+      "published": "2026-11-03T14:19:55Z"
+    },
+    "2611.08525": {
+      "title": "Pósa-type resilience for Hamilton Berge cycles in random hypergraphs",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.08525",
+      "published": "2026-11-03T02:22:33Z"
+    },
+    "2611.04896": {
+      "title": "On the Convexity of Common Resource Adequacy and Capacity Accreditation Metrics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.04896",
+      "published": "2026-11-03T13:43:18Z"
+    },
+    "2611.04205": {
+      "title": "Optimal Subsidy Design for Productive Investment across Markets",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-03; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.04205",
+      "published": "2026-11-03T02:42:14Z"
+    },
+    "2611.06654": {
+      "title": "Compounding Physical RSI: Turning Execution Failure into Inherited Capability",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.06654",
+      "published": "2026-11-04T15:31:04Z"
+    },
+    "2611.06737": {
+      "title": "Data Center Agglomeration and Power Infrastructure Capacity in the United States",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.06737",
+      "published": "2026-11-04T16:20:28Z"
+    },
+    "2611.06573": {
+      "title": "Equivalence of Correlated Catalytic and Marginal Asymptotic Transformations in Quantum Resource Theories",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.06573",
+      "published": "2026-11-04T14:33:47Z"
+    },
+    "2611.07991": {
+      "title": "Parameter-dependent inhomogeneous boundary-value problems in spaces of continuously differentiable functions",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.07991",
+      "published": "2026-11-05T13:16:55Z"
+    },
+    "2611.08732": {
+      "title": "FishSense Lite: A Camera-Based, Single Laser Hardware Framework with Software System for In Situ Fish Length Measurement",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-11-05; gate: needs-review",
+      "url": "https://arxiv.org/abs/2611.08732",
+      "published": "2026-11-05T21:28:58Z"
+    },
+    "2611.08445": {
+      "title": "A Hidden Markov Preference Model for Online Prediction of Adversary Actions",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2611.08445",
+      "published": "2026-11-05T18:37:07Z"
     }
   }
 }
