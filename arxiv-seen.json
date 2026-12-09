@@ -2622,6 +2622,414 @@
       "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
       "url": "https://arxiv.org/abs/2612.12400",
       "published": "2026-12-08T03:30:41Z"
+    },
+    "2610.32535": {
+      "title": "Stochastic predator-prey compartment model with cyclic and non-cyclic transition pathways and mortality",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 13,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-23; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.32535",
+      "published": "2026-10-23T12:12:18Z"
+    },
+    "2612.08041": {
+      "title": "Geometric Suppression of Passive S-shaped Deformation for Stiffness Enhancement in Rod-Driven Continuum Robots",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.08041",
+      "published": "2026-10-23T06:46:56Z"
+    },
+    "2610.32080": {
+      "title": "Continuous-Time Wasserstein Distributionally Robust Control: Limits, Duality, and Stability",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.32080",
+      "published": "2026-10-23T02:32:23Z"
+    },
+    "2610.32759": {
+      "title": "G-ORACLE: A Fast Geometric Method To Explore All Near-Optimal Designs for Energy Systems",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.32759",
+      "published": "2026-10-23T15:02:24Z"
+    },
+    "2610.32603": {
+      "title": "From kinetic activation dynamics to Holling type reaction-diffusion predator-prey systems",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 8,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.32603",
+      "published": "2026-10-23T13:28:27Z"
+    },
+    "2610.32306": {
+      "title": "Dynamics of a Harvested Predator-Prey Model with a Generalized Holling Type~III Response Capturing Group Defense",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-23; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.32306",
+      "published": "2026-10-23T08:05:59Z"
+    },
+    "2610.33642": {
+      "title": "Identification and curvature bias for shared inputs in multichannel dynamical models",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-24; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.33642",
+      "published": "2026-10-24T12:50:07Z"
+    },
+    "2610.34026": {
+      "title": "Designing sustainability under Earth-system rate constraints",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-25; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.34026",
+      "published": "2026-10-25T03:31:51Z"
+    },
+    "2610.34589": {
+      "title": "HARP-LoRA: Hierarchy-Conditioned Rank Projection for Low-Rank Adaptation in Scientific Table Understanding",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-25; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.34589",
+      "published": "2026-10-25T21:40:59Z"
+    },
+    "2610.35967": {
+      "title": "Data-driven Discovery of Lie Symmetries and First Integrals with Latent ODEs",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.35967",
+      "published": "2026-10-25T18:21:35Z"
+    },
+    "2610.35965": {
+      "title": "Generalization in Learning: Eyring Formula and Predator-prey Model",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.35965",
+      "published": "2026-10-25T14:22:21Z"
+    },
+    "2610.34306": {
+      "title": "Constellations for Lyapunov exponents",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.34306",
+      "published": "2026-10-25T14:22:33Z"
+    },
+    "2610.36189": {
+      "title": "QMOMKit: A C++ library for quadrature-based moment methods",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "cohort"
+      ],
+      "score": 9,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-26; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.36189",
+      "published": "2026-10-26T19:23:28Z"
+    },
+    "2610.35865": {
+      "title": "Center-of-Mass Interpretation of Evolution Strategies",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.35865",
+      "published": "2026-10-26T17:59:33Z"
+    },
+    "2610.35618": {
+      "title": "Multiscale MIGHT: Modeling Local and Systemic Particle Transport in the Cardiovascular System",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.35618",
+      "published": "2026-10-26T15:34:54Z"
+    },
+    "2610.35391": {
+      "title": "Autonomous Structural Discovery Of Bioprocess Dynamics And Kinetics Via LLM-Driven Agents",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "process"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.35391",
+      "published": "2026-10-26T13:10:07Z"
+    },
+    "2610.35236": {
+      "title": "Control of the Electronic and Atomic Structure of the Altermagnetic α-MnTe Surface via Substrate-Induced Surfactants",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": -3,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.35236",
+      "published": "2026-10-26T11:21:43Z"
+    },
+    "2610.36623": {
+      "title": "God Does Not Play Dice: Enforcing Batch Invariance in Agentic Kernel Generation",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.36623",
+      "published": "2026-10-27T04:27:11Z"
+    },
+    "2610.37372": {
+      "title": "Stationary Coexistence in Stochastic Gause Systems with General Trophic Responses",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "2",
+      "families": [
+        "cohort",
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-27; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.37372",
+      "published": "2026-10-27T15:03:50Z"
+    },
+    "2610.36439": {
+      "title": "Submerged Immiscible Oil Jet: Breakup Dynamics and Droplet Size Modelling",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.36439",
+      "published": "2026-10-27T00:43:56Z"
+    },
+    "2610.38325": {
+      "title": "Compartment-driven Gaussian processes for uncertainty quantification of pharmacokinetic exposures",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental",
+        "pharmacokinetic"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +2 matches 2 model families; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.38325",
+      "published": "2026-10-28T06:22:04Z"
+    },
+    "2610.38094": {
+      "title": "PyPSA-Libya: An Open-Source Energy System Model for National Decarbonization and Hydrogen Export Pathways",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 13,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-28; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.38094",
+      "published": "2026-10-28T00:26:31Z"
+    },
+    "2610.38374": {
+      "title": "A five-species counterexample to the Hofbauer--Kon--Saito conjecture on qualitative permanence",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "3",
+      "families": [
+        "ecology"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 feedback loops or stock-flow diagram; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.38374",
+      "published": "2026-10-28T07:13:32Z"
+    },
+    "2610.40426": {
+      "title": "Aerodynamic Shape Optimization of unsteady flapping wings",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.40426",
+      "published": "2026-10-29T16:49:21Z"
+    },
+    "2611.23291": {
+      "title": "Structure-Preserving Universal Differential Equations for Epidemic Dynamics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2611.23291",
+      "published": "2026-10-29T01:07:41Z"
+    },
+    "2610.41042": {
+      "title": "A System Dynamics Model for Zero-emission Heavy Vehicle Transition in Australia",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "materials"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-29; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.41042",
+      "published": "2026-10-29T22:32:25Z"
+    },
+    "2610.40644": {
+      "title": "Adaptive Scenario Generation for KL-DRO Around a Learned Density Model",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.40644",
+      "published": "2026-10-29T17:59:01Z"
+    },
+    "2610.40466": {
+      "title": "Mutant invasion in stochastic individual-based models with cyclic resident dynamics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-29; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.40466",
+      "published": "2026-10-29T17:06:10Z"
+    },
+    "2610.40311": {
+      "title": "Tangential center problem for planar Hamiltonian differential equations",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.40311",
+      "published": "2026-10-29T15:49:48Z"
     }
   }
 }
