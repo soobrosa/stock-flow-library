@@ -1,0 +1,103 @@
+{
+  "case": 49,
+  "domain": "3. Ecology & resource management",
+  "name": "Nonlinear predator\u2013prey control system (deterministic drift of Huang et al. Eq. 29)",
+  "source": "Huang, Qu, Varennes, Garbet, Wang, Guet, Niyato, Lim & Grandgirard 2026, 'Learning effective stochastic predator and prey dynamics across physical and biological systems from limited data', arXiv:2611.27405v1 (https://arxiv.org/abs/2611.27405), \u00a7V A Eq. (29) drift f(x) and reported deterministic equilibria, Appendix B sampling/integration settings; diffusion G(x) of Eq. (29) omitted (deterministic skeleton only); initial state inferred, see candidate assessment.md",
+  "slug": "49-nonlinear-predator-prey-drift",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 123,
+    "timeStep": 0.005,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "prey",
+      "formula": "1.1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "predator",
+      "formula": "1.1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "prey_growth",
+      "formula": "prey_growth_rate * prey"
+    },
+    {
+      "type": "FlowRate",
+      "name": "predation_transfer",
+      "formula": "prey * predator / (1 + transfer_saturation * predator ^ 2)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "predator_death",
+      "formula": "predator_death_rate * predator"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "prey_growth_rate",
+      "formula": "1.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "predator_death_rate",
+      "formula": "0.8"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "transfer_saturation",
+      "formula": "0.1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "prey_per_capita_rate",
+      "formula": "prey_growth_rate - predator / (1 + transfer_saturation * predator ^ 2)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "predator_per_capita_rate",
+      "formula": "prey / (1 + transfer_saturation * predator ^ 2) - predator_death_rate"
+    }
+  ],
+  "flows": [
+    [
+      "prey_growth",
+      "prey"
+    ],
+    [
+      "prey",
+      "predation_transfer"
+    ],
+    [
+      "predation_transfer",
+      "predator"
+    ],
+    [
+      "predator",
+      "predator_death"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "prey",
+      "finalMin": 0.94,
+      "finalMax": 1.0,
+      "desc": "deterministic drift settles on the paper-reported stable coexistence equilibrium, prey \u2248 0.969 (\u00a7V A)"
+    },
+    {
+      "variable": "predator",
+      "finalMin": 1.42,
+      "finalMax": 1.49,
+      "desc": "deterministic drift settles on the paper-reported stable coexistence equilibrium, predator \u2248 1.454 (\u00a7V A); the second positive equilibrium (4.587, 6.880) is a saddle and is not approached"
+    }
+  ]
+}

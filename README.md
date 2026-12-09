@@ -18,7 +18,10 @@ or models directly convertible to stocks and flows, curated as build cases for
 - `.github/workflows/arxiv-daily.yml`, `scripts/arxiv_daily.mjs` — daily arXiv discovery:
   14 model-family queries over a rolling 48-hour window, cross-family dedup
   (`arxiv-seen.json`), triage scoring, full-text extraction gate, and a daily report
-  under `reports/arxiv/`.
+  under `reports/arxiv/`. Dispatch the workflow with `backfill_from`/`backfill_to`
+  to walk the archive backward day by day (reports under `reports/arxiv/backfill-*.md`,
+  capped at 30 days per dispatch). Backfill yield so far (Nov 13 – Dec 3, 2026):
+  109 new papers, 10 gate-extractable, 2 promoted into `cases/`.
 - `.github/workflows/arxiv-extract.yml`, `scripts/EXTRACTION_PROMPT.md` — LLM extraction
   in CI: after the daily discovery run (or on manual dispatch with a forced arXiv ID),
   a headless droid agent reads the gate-passing papers and transcribes them into
@@ -28,6 +31,12 @@ or models directly convertible to stocks and flows, curated as build cases for
   promotion into `cases/` remains manual. A local scheduled loop doing the same
   extraction runs as a fallback — see `docs/arxiv-ci-extraction.md` for the
   architecture, provisioning, and rollout state.
+  - Known tuning knob: the triage rubric rejects papers below score 7 before the
+    full-text gate runs. Backfill days average ~1 shortlisted paper per day at that
+    bar; if yield stays thin, `--max-per-day` and the `score >= 7` threshold in
+    `scripts/arxiv_daily.mjs` (plus the rubric in `scorePaper`) can be relaxed for
+    backfill sweeps to let borderline papers reach the extraction gate — at the
+    cost of more needs-review noise in the tracking issue.
 
 | | |
 |---|---|

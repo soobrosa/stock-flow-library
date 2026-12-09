@@ -1,0 +1,162 @@
+{
+  "case": 50,
+  "domain": "8. Chemical & process engineering",
+  "name": "Well-mixed step-growth gelation (Flory's model, sol-to-gel split)",
+  "source": "Srinivasan, Chui & Goldstein 2026, 'Self-assembly of a compartmentalized extracellular matrix through polymerization-induced phase separation', arXiv:2612.00149v1 (https://arxiv.org/abs/2612.00149); zero-spatial-flux reduction of the PolyB chemical state: Eqs. (36), (59)/(108), (70)/(227), (111), (119)-(122), (126)-(130), (202), (209), Appendix L (L22)-(L25) and Fig. 9 benchmark (f = 3, gamma = 1, nu = 1, phi0 = 1); kB T = 1 and max timestep 1e-3 from the global solver parameter table. The gel-site trace is the f = 3 closed-form characteristic root (inferred; see assessment.md)",
+  "slug": "50-flory-gelation-kinetics",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 1,
+    "timeStep": 0.001,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "reactive_sites",
+      "formula": "3",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "u_integral",
+      "formula": "0.5",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "shear_modulus",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "crosslinking",
+      "formula": "gamma * reactive_sites * reactive_sites"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gel_site_outflux",
+      "formula": "gamma * gel_sites * gel_sites / 2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "modulus_birth",
+      "formula": "kT / 2 * gamma * gel_sites * gel_sites"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "functionality",
+      "formula": "3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "nu",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "phi0",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "kT",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "monomer_concentration",
+      "formula": "phi0 / nu"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "reaction_extent",
+      "formula": "1 - nu * reactive_sites / (functionality * phi0)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "critical_extent",
+      "formula": "1 / (functionality - 1)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "finite_branch_root",
+      "formula": "(1 - reaction_extent) / max(reaction_extent, critical_extent)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gel_sites",
+      "formula": "max(0, functionality * monomer_concentration * (finite_branch_root - finite_branch_root * finite_branch_root))"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "sol_sites",
+      "formula": "reactive_sites - gel_sites"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "sol_volume_fraction",
+      "formula": "nu * (2 * u_integral - gel_sites) / (functionality - 2)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gel_volume_fraction",
+      "formula": "phi0 - sol_volume_fraction"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "sol_cluster_count",
+      "formula": "reactive_sites / 2 - u_integral"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "sol_number_average_degree",
+      "formula": "(sol_volume_fraction / nu) / sol_cluster_count"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gel_time",
+      "formula": "nu / (functionality * (functionality - 2) * gamma * phi0)"
+    }
+  ],
+  "flows": [
+    [
+      "reactive_sites",
+      "crosslinking"
+    ],
+    [
+      "u_integral",
+      "gel_site_outflux"
+    ],
+    [
+      "modulus_birth",
+      "shear_modulus"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "sol_volume_fraction",
+      "finalMin": 0.02,
+      "finalMax": 0.06,
+      "desc": "Fig. 9 (left): phi_sol has decayed to about 0.04 at t = 1 after gelation at tau_gel = 1/3"
+    },
+    {
+      "variable": "gel_volume_fraction",
+      "finalMin": 0.94,
+      "finalMax": 0.98,
+      "desc": "Fig. 9 (left): phi_gel has risen to about 0.96 at t = 1"
+    }
+  ]
+}

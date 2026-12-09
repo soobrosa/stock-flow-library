@@ -44,6 +44,13 @@ optional forced arXiv ID) after these instructions.
   every inferred value and state which paper-reported ratio anchors it.
 - Derive behavioral checks from the paper's reported results, never from your
   own generated model's output.
+- **Set `extra: {allows_negative: true}` on every Stock unless the paper's model
+  explicitly clamps the stock at zero.** The engine's non-negativity guard
+  rescales a stock's outflows to the stock value whenever the outflow *rate*
+  exceeds the stock level, which silently distorts any stock that turns over
+  faster than once per time unit (e.g. second-order kinetics, predation).
+  Papers' ODEs do not clamp; a transcription that clamps will fail its checks
+  or, worse, pass wrong ones.
 - If the model cannot be transcribed faithfully (missing parameters, unclear
   equations), do not write a recipe; classify the candidate **needs-review** in
   `assessment.md` with the recorded reasons.
