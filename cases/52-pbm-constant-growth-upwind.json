@@ -1,0 +1,4310 @@
+{
+  "case": 52,
+  "domain": "8. Chemical & process engineering",
+  "name": "Constant-growth population balance, first-order upwind at CFL = 1 (200-bin conveyor)",
+  "source": "Inguva 2026, 'PopulationBalanceModels.jl: An Extensible Framework for Deploying Population Balance Models', arXiv:2611.19445v1 (https://arxiv.org/abs/2611.19445), \u00a73.1 Eq. (11) and Fig. 2a(ii): dn/dt + 0.1 dn/da = 0 on a in [0, 1], Gaussian n0 (amplitude 100, centre 0.2, sd 0.03), zero inflow flux at a = 0, free outflow at a = 1, 200 uniform bins, upwind growth flux with forward Euler at CFL = 1, t_final = 4 s; state = bin-integrated number concentrations (\u00a72.3). Initial bin values use midpoint projection of n0 (inferred; see candidate assessment.md); time step 0.05 s derived from CFL = G dt / da = 1",
+  "slug": "52-pbm-constant-growth-upwind",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 4,
+    "timeStep": 0.05,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "bin_000",
+      "formula": "0.000000000193976",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_001",
+      "formula": "0.000000000573105",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_002",
+      "formula": "0.000000001646857",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_003",
+      "formula": "0.000000004602715",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_004",
+      "formula": "0.000000012511478",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_005",
+      "formula": "0.000000033078008",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_006",
+      "formula": "0.000000085056275",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_007",
+      "formula": "0.000000212720643",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_008",
+      "formula": "0.000000517427106",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_009",
+      "formula": "0.000001224122779",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_010",
+      "formula": "0.000002816677001",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_011",
+      "formula": "0.000006303552589",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_012",
+      "formula": "0.00001372050124",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_013",
+      "formula": "0.000029046301354",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_014",
+      "formula": "0.000059806441791",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_015",
+      "formula": "0.000119768153746",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_016",
+      "formula": "0.000233276510086",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_017",
+      "formula": "0.000441913153468",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_018",
+      "formula": "0.000814215024121",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_019",
+      "formula": "0.0014590748097",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_020",
+      "formula": "0.002543034615506",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_021",
+      "formula": "0.00431085334415",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_022",
+      "formula": "0.007107395603368",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_023",
+      "formula": "0.011397090441806",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_024",
+      "formula": "0.017775170057391",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_025",
+      "formula": "0.026963098515311",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_026",
+      "formula": "0.039779754359114",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_027",
+      "formula": "0.057080880004843",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_028",
+      "formula": "0.079662785369608",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_029",
+      "formula": "0.108132583414944",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_030",
+      "formula": "0.142755856819159",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_031",
+      "formula": "0.183302148536837",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_032",
+      "formula": "0.228916680885807",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_033",
+      "formula": "0.278050441886604",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_034",
+      "formula": "0.328477784824634",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_035",
+      "formula": "0.377419800994503",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_036",
+      "formula": "0.421773824532117",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_037",
+      "formula": "0.458427677866014",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_038",
+      "formula": "0.484616617238172",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_039",
+      "formula": "0.498266899485185",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_040",
+      "formula": "0.498266899485185",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_041",
+      "formula": "0.484616617238172",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_042",
+      "formula": "0.458427677866015",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_043",
+      "formula": "0.421773824532117",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_044",
+      "formula": "0.377419800994504",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_045",
+      "formula": "0.328477784824634",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_046",
+      "formula": "0.278050441886604",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_047",
+      "formula": "0.228916680885807",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_048",
+      "formula": "0.183302148536837",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_049",
+      "formula": "0.14275585681916",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_050",
+      "formula": "0.108132583414944",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_051",
+      "formula": "0.079662785369608",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_052",
+      "formula": "0.057080880004843",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_053",
+      "formula": "0.039779754359114",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_054",
+      "formula": "0.026963098515311",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_055",
+      "formula": "0.017775170057391",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_056",
+      "formula": "0.011397090441806",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_057",
+      "formula": "0.007107395603368",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_058",
+      "formula": "0.00431085334415",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_059",
+      "formula": "0.002543034615506",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_060",
+      "formula": "0.0014590748097",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_061",
+      "formula": "0.000814215024121",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_062",
+      "formula": "0.000441913153468",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_063",
+      "formula": "0.000233276510086",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_064",
+      "formula": "0.000119768153746",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_065",
+      "formula": "0.000059806441791",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_066",
+      "formula": "0.000029046301354",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_067",
+      "formula": "0.00001372050124",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_068",
+      "formula": "0.000006303552589",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_069",
+      "formula": "0.000002816677001",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_070",
+      "formula": "0.000001224122779",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_071",
+      "formula": "0.000000517427106",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_072",
+      "formula": "0.000000212720643",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_073",
+      "formula": "0.000000085056275",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_074",
+      "formula": "0.000000033078008",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_075",
+      "formula": "0.000000012511478",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_076",
+      "formula": "0.000000004602715",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_077",
+      "formula": "0.000000001646857",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_078",
+      "formula": "0.000000000573105",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_079",
+      "formula": "0.000000000193976",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_080",
+      "formula": "0.000000000063856",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_081",
+      "formula": "0.000000000020445",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_082",
+      "formula": "0.000000000006367",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_083",
+      "formula": "0.000000000001928",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_084",
+      "formula": "0.000000000000568",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_085",
+      "formula": "0.000000000000163",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_086",
+      "formula": "0.000000000000045",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_087",
+      "formula": "0.000000000000012",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_088",
+      "formula": "0.000000000000003",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_089",
+      "formula": "0.000000000000001",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_090",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_091",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_092",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_093",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_094",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_095",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_096",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_097",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_098",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_099",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_100",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_101",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_102",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_103",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_104",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_105",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_106",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_107",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_108",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_109",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_110",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_111",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_112",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_113",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_114",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_115",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_116",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_117",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_118",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_119",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_120",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_121",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_122",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_123",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_124",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_125",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_126",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_127",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_128",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_129",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_130",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_131",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_132",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_133",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_134",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_135",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_136",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_137",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_138",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_139",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_140",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_141",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_142",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_143",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_144",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_145",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_146",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_147",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_148",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_149",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_150",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_151",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_152",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_153",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_154",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_155",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_156",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_157",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_158",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_159",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_160",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_161",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_162",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_163",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_164",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_165",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_166",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_167",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_168",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_169",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_170",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_171",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_172",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_173",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_174",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_175",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_176",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_177",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_178",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_179",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_180",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_181",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_182",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_183",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_184",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_185",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_186",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_187",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_188",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_189",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_190",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_191",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_192",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_193",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_194",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_195",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_196",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_197",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_198",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "bin_199",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_000",
+      "formula": "growth_rate * bin_000 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_001",
+      "formula": "growth_rate * bin_001 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_002",
+      "formula": "growth_rate * bin_002 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_003",
+      "formula": "growth_rate * bin_003 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_004",
+      "formula": "growth_rate * bin_004 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_005",
+      "formula": "growth_rate * bin_005 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_006",
+      "formula": "growth_rate * bin_006 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_007",
+      "formula": "growth_rate * bin_007 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_008",
+      "formula": "growth_rate * bin_008 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_009",
+      "formula": "growth_rate * bin_009 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_010",
+      "formula": "growth_rate * bin_010 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_011",
+      "formula": "growth_rate * bin_011 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_012",
+      "formula": "growth_rate * bin_012 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_013",
+      "formula": "growth_rate * bin_013 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_014",
+      "formula": "growth_rate * bin_014 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_015",
+      "formula": "growth_rate * bin_015 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_016",
+      "formula": "growth_rate * bin_016 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_017",
+      "formula": "growth_rate * bin_017 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_018",
+      "formula": "growth_rate * bin_018 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_019",
+      "formula": "growth_rate * bin_019 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_020",
+      "formula": "growth_rate * bin_020 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_021",
+      "formula": "growth_rate * bin_021 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_022",
+      "formula": "growth_rate * bin_022 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_023",
+      "formula": "growth_rate * bin_023 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_024",
+      "formula": "growth_rate * bin_024 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_025",
+      "formula": "growth_rate * bin_025 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_026",
+      "formula": "growth_rate * bin_026 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_027",
+      "formula": "growth_rate * bin_027 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_028",
+      "formula": "growth_rate * bin_028 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_029",
+      "formula": "growth_rate * bin_029 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_030",
+      "formula": "growth_rate * bin_030 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_031",
+      "formula": "growth_rate * bin_031 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_032",
+      "formula": "growth_rate * bin_032 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_033",
+      "formula": "growth_rate * bin_033 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_034",
+      "formula": "growth_rate * bin_034 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_035",
+      "formula": "growth_rate * bin_035 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_036",
+      "formula": "growth_rate * bin_036 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_037",
+      "formula": "growth_rate * bin_037 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_038",
+      "formula": "growth_rate * bin_038 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_039",
+      "formula": "growth_rate * bin_039 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_040",
+      "formula": "growth_rate * bin_040 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_041",
+      "formula": "growth_rate * bin_041 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_042",
+      "formula": "growth_rate * bin_042 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_043",
+      "formula": "growth_rate * bin_043 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_044",
+      "formula": "growth_rate * bin_044 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_045",
+      "formula": "growth_rate * bin_045 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_046",
+      "formula": "growth_rate * bin_046 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_047",
+      "formula": "growth_rate * bin_047 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_048",
+      "formula": "growth_rate * bin_048 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_049",
+      "formula": "growth_rate * bin_049 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_050",
+      "formula": "growth_rate * bin_050 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_051",
+      "formula": "growth_rate * bin_051 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_052",
+      "formula": "growth_rate * bin_052 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_053",
+      "formula": "growth_rate * bin_053 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_054",
+      "formula": "growth_rate * bin_054 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_055",
+      "formula": "growth_rate * bin_055 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_056",
+      "formula": "growth_rate * bin_056 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_057",
+      "formula": "growth_rate * bin_057 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_058",
+      "formula": "growth_rate * bin_058 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_059",
+      "formula": "growth_rate * bin_059 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_060",
+      "formula": "growth_rate * bin_060 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_061",
+      "formula": "growth_rate * bin_061 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_062",
+      "formula": "growth_rate * bin_062 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_063",
+      "formula": "growth_rate * bin_063 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_064",
+      "formula": "growth_rate * bin_064 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_065",
+      "formula": "growth_rate * bin_065 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_066",
+      "formula": "growth_rate * bin_066 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_067",
+      "formula": "growth_rate * bin_067 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_068",
+      "formula": "growth_rate * bin_068 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_069",
+      "formula": "growth_rate * bin_069 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_070",
+      "formula": "growth_rate * bin_070 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_071",
+      "formula": "growth_rate * bin_071 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_072",
+      "formula": "growth_rate * bin_072 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_073",
+      "formula": "growth_rate * bin_073 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_074",
+      "formula": "growth_rate * bin_074 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_075",
+      "formula": "growth_rate * bin_075 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_076",
+      "formula": "growth_rate * bin_076 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_077",
+      "formula": "growth_rate * bin_077 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_078",
+      "formula": "growth_rate * bin_078 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_079",
+      "formula": "growth_rate * bin_079 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_080",
+      "formula": "growth_rate * bin_080 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_081",
+      "formula": "growth_rate * bin_081 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_082",
+      "formula": "growth_rate * bin_082 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_083",
+      "formula": "growth_rate * bin_083 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_084",
+      "formula": "growth_rate * bin_084 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_085",
+      "formula": "growth_rate * bin_085 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_086",
+      "formula": "growth_rate * bin_086 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_087",
+      "formula": "growth_rate * bin_087 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_088",
+      "formula": "growth_rate * bin_088 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_089",
+      "formula": "growth_rate * bin_089 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_090",
+      "formula": "growth_rate * bin_090 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_091",
+      "formula": "growth_rate * bin_091 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_092",
+      "formula": "growth_rate * bin_092 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_093",
+      "formula": "growth_rate * bin_093 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_094",
+      "formula": "growth_rate * bin_094 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_095",
+      "formula": "growth_rate * bin_095 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_096",
+      "formula": "growth_rate * bin_096 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_097",
+      "formula": "growth_rate * bin_097 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_098",
+      "formula": "growth_rate * bin_098 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_099",
+      "formula": "growth_rate * bin_099 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_100",
+      "formula": "growth_rate * bin_100 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_101",
+      "formula": "growth_rate * bin_101 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_102",
+      "formula": "growth_rate * bin_102 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_103",
+      "formula": "growth_rate * bin_103 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_104",
+      "formula": "growth_rate * bin_104 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_105",
+      "formula": "growth_rate * bin_105 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_106",
+      "formula": "growth_rate * bin_106 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_107",
+      "formula": "growth_rate * bin_107 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_108",
+      "formula": "growth_rate * bin_108 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_109",
+      "formula": "growth_rate * bin_109 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_110",
+      "formula": "growth_rate * bin_110 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_111",
+      "formula": "growth_rate * bin_111 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_112",
+      "formula": "growth_rate * bin_112 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_113",
+      "formula": "growth_rate * bin_113 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_114",
+      "formula": "growth_rate * bin_114 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_115",
+      "formula": "growth_rate * bin_115 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_116",
+      "formula": "growth_rate * bin_116 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_117",
+      "formula": "growth_rate * bin_117 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_118",
+      "formula": "growth_rate * bin_118 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_119",
+      "formula": "growth_rate * bin_119 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_120",
+      "formula": "growth_rate * bin_120 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_121",
+      "formula": "growth_rate * bin_121 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_122",
+      "formula": "growth_rate * bin_122 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_123",
+      "formula": "growth_rate * bin_123 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_124",
+      "formula": "growth_rate * bin_124 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_125",
+      "formula": "growth_rate * bin_125 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_126",
+      "formula": "growth_rate * bin_126 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_127",
+      "formula": "growth_rate * bin_127 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_128",
+      "formula": "growth_rate * bin_128 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_129",
+      "formula": "growth_rate * bin_129 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_130",
+      "formula": "growth_rate * bin_130 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_131",
+      "formula": "growth_rate * bin_131 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_132",
+      "formula": "growth_rate * bin_132 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_133",
+      "formula": "growth_rate * bin_133 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_134",
+      "formula": "growth_rate * bin_134 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_135",
+      "formula": "growth_rate * bin_135 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_136",
+      "formula": "growth_rate * bin_136 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_137",
+      "formula": "growth_rate * bin_137 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_138",
+      "formula": "growth_rate * bin_138 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_139",
+      "formula": "growth_rate * bin_139 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_140",
+      "formula": "growth_rate * bin_140 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_141",
+      "formula": "growth_rate * bin_141 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_142",
+      "formula": "growth_rate * bin_142 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_143",
+      "formula": "growth_rate * bin_143 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_144",
+      "formula": "growth_rate * bin_144 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_145",
+      "formula": "growth_rate * bin_145 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_146",
+      "formula": "growth_rate * bin_146 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_147",
+      "formula": "growth_rate * bin_147 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_148",
+      "formula": "growth_rate * bin_148 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_149",
+      "formula": "growth_rate * bin_149 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_150",
+      "formula": "growth_rate * bin_150 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_151",
+      "formula": "growth_rate * bin_151 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_152",
+      "formula": "growth_rate * bin_152 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_153",
+      "formula": "growth_rate * bin_153 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_154",
+      "formula": "growth_rate * bin_154 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_155",
+      "formula": "growth_rate * bin_155 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_156",
+      "formula": "growth_rate * bin_156 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_157",
+      "formula": "growth_rate * bin_157 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_158",
+      "formula": "growth_rate * bin_158 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_159",
+      "formula": "growth_rate * bin_159 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_160",
+      "formula": "growth_rate * bin_160 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_161",
+      "formula": "growth_rate * bin_161 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_162",
+      "formula": "growth_rate * bin_162 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_163",
+      "formula": "growth_rate * bin_163 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_164",
+      "formula": "growth_rate * bin_164 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_165",
+      "formula": "growth_rate * bin_165 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_166",
+      "formula": "growth_rate * bin_166 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_167",
+      "formula": "growth_rate * bin_167 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_168",
+      "formula": "growth_rate * bin_168 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_169",
+      "formula": "growth_rate * bin_169 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_170",
+      "formula": "growth_rate * bin_170 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_171",
+      "formula": "growth_rate * bin_171 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_172",
+      "formula": "growth_rate * bin_172 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_173",
+      "formula": "growth_rate * bin_173 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_174",
+      "formula": "growth_rate * bin_174 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_175",
+      "formula": "growth_rate * bin_175 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_176",
+      "formula": "growth_rate * bin_176 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_177",
+      "formula": "growth_rate * bin_177 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_178",
+      "formula": "growth_rate * bin_178 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_179",
+      "formula": "growth_rate * bin_179 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_180",
+      "formula": "growth_rate * bin_180 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_181",
+      "formula": "growth_rate * bin_181 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_182",
+      "formula": "growth_rate * bin_182 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_183",
+      "formula": "growth_rate * bin_183 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_184",
+      "formula": "growth_rate * bin_184 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_185",
+      "formula": "growth_rate * bin_185 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_186",
+      "formula": "growth_rate * bin_186 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_187",
+      "formula": "growth_rate * bin_187 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_188",
+      "formula": "growth_rate * bin_188 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_189",
+      "formula": "growth_rate * bin_189 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_190",
+      "formula": "growth_rate * bin_190 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_191",
+      "formula": "growth_rate * bin_191 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_192",
+      "formula": "growth_rate * bin_192 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_193",
+      "formula": "growth_rate * bin_193 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_194",
+      "formula": "growth_rate * bin_194 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_195",
+      "formula": "growth_rate * bin_195 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_196",
+      "formula": "growth_rate * bin_196 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_197",
+      "formula": "growth_rate * bin_197 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "transfer_198",
+      "formula": "growth_rate * bin_198 / bin_width"
+    },
+    {
+      "type": "FlowRate",
+      "name": "outflow_199",
+      "formula": "growth_rate * bin_199 / bin_width"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "growth_rate",
+      "formula": "0.1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "domain_length",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bin_count",
+      "formula": "200"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bin_width",
+      "formula": "domain_length / bin_count"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "time_step",
+      "formula": "0.05"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "courant_number",
+      "formula": "growth_rate * time_step / bin_width"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_number",
+      "formula": "bin_000 + bin_001 + bin_002 + bin_003 + bin_004 + bin_005 + bin_006 + bin_007 + bin_008 + bin_009 + bin_010 + bin_011 + bin_012 + bin_013 + bin_014 + bin_015 + bin_016 + bin_017 + bin_018 + bin_019 + bin_020 + bin_021 + bin_022 + bin_023 + bin_024 + bin_025 + bin_026 + bin_027 + bin_028 + bin_029 + bin_030 + bin_031 + bin_032 + bin_033 + bin_034 + bin_035 + bin_036 + bin_037 + bin_038 + bin_039 + bin_040 + bin_041 + bin_042 + bin_043 + bin_044 + bin_045 + bin_046 + bin_047 + bin_048 + bin_049 + bin_050 + bin_051 + bin_052 + bin_053 + bin_054 + bin_055 + bin_056 + bin_057 + bin_058 + bin_059 + bin_060 + bin_061 + bin_062 + bin_063 + bin_064 + bin_065 + bin_066 + bin_067 + bin_068 + bin_069 + bin_070 + bin_071 + bin_072 + bin_073 + bin_074 + bin_075 + bin_076 + bin_077 + bin_078 + bin_079 + bin_080 + bin_081 + bin_082 + bin_083 + bin_084 + bin_085 + bin_086 + bin_087 + bin_088 + bin_089 + bin_090 + bin_091 + bin_092 + bin_093 + bin_094 + bin_095 + bin_096 + bin_097 + bin_098 + bin_099 + bin_100 + bin_101 + bin_102 + bin_103 + bin_104 + bin_105 + bin_106 + bin_107 + bin_108 + bin_109 + bin_110 + bin_111 + bin_112 + bin_113 + bin_114 + bin_115 + bin_116 + bin_117 + bin_118 + bin_119 + bin_120 + bin_121 + bin_122 + bin_123 + bin_124 + bin_125 + bin_126 + bin_127 + bin_128 + bin_129 + bin_130 + bin_131 + bin_132 + bin_133 + bin_134 + bin_135 + bin_136 + bin_137 + bin_138 + bin_139 + bin_140 + bin_141 + bin_142 + bin_143 + bin_144 + bin_145 + bin_146 + bin_147 + bin_148 + bin_149 + bin_150 + bin_151 + bin_152 + bin_153 + bin_154 + bin_155 + bin_156 + bin_157 + bin_158 + bin_159 + bin_160 + bin_161 + bin_162 + bin_163 + bin_164 + bin_165 + bin_166 + bin_167 + bin_168 + bin_169 + bin_170 + bin_171 + bin_172 + bin_173 + bin_174 + bin_175 + bin_176 + bin_177 + bin_178 + bin_179 + bin_180 + bin_181 + bin_182 + bin_183 + bin_184 + bin_185 + bin_186 + bin_187 + bin_188 + bin_189 + bin_190 + bin_191 + bin_192 + bin_193 + bin_194 + bin_195 + bin_196 + bin_197 + bin_198 + bin_199"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "first_moment",
+      "formula": "0.0025 * bin_000 + 0.0075 * bin_001 + 0.0125 * bin_002 + 0.0175 * bin_003 + 0.0225 * bin_004 + 0.0275 * bin_005 + 0.0325 * bin_006 + 0.0375 * bin_007 + 0.0425 * bin_008 + 0.0475 * bin_009 + 0.0525 * bin_010 + 0.0575 * bin_011 + 0.0625 * bin_012 + 0.0675 * bin_013 + 0.0725 * bin_014 + 0.0775 * bin_015 + 0.0825 * bin_016 + 0.0875 * bin_017 + 0.0925 * bin_018 + 0.0975 * bin_019 + 0.1025 * bin_020 + 0.1075 * bin_021 + 0.1125 * bin_022 + 0.1175 * bin_023 + 0.1225 * bin_024 + 0.1275 * bin_025 + 0.1325 * bin_026 + 0.1375 * bin_027 + 0.1425 * bin_028 + 0.1475 * bin_029 + 0.1525 * bin_030 + 0.1575 * bin_031 + 0.1625 * bin_032 + 0.1675 * bin_033 + 0.1725 * bin_034 + 0.1775 * bin_035 + 0.1825 * bin_036 + 0.1875 * bin_037 + 0.1925 * bin_038 + 0.1975 * bin_039 + 0.2025 * bin_040 + 0.2075 * bin_041 + 0.2125 * bin_042 + 0.2175 * bin_043 + 0.2225 * bin_044 + 0.2275 * bin_045 + 0.2325 * bin_046 + 0.2375 * bin_047 + 0.2425 * bin_048 + 0.2475 * bin_049 + 0.2525 * bin_050 + 0.2575 * bin_051 + 0.2625 * bin_052 + 0.2675 * bin_053 + 0.2725 * bin_054 + 0.2775 * bin_055 + 0.2825 * bin_056 + 0.2875 * bin_057 + 0.2925 * bin_058 + 0.2975 * bin_059 + 0.3025 * bin_060 + 0.3075 * bin_061 + 0.3125 * bin_062 + 0.3175 * bin_063 + 0.3225 * bin_064 + 0.3275 * bin_065 + 0.3325 * bin_066 + 0.3375 * bin_067 + 0.3425 * bin_068 + 0.3475 * bin_069 + 0.3525 * bin_070 + 0.3575 * bin_071 + 0.3625 * bin_072 + 0.3675 * bin_073 + 0.3725 * bin_074 + 0.3775 * bin_075 + 0.3825 * bin_076 + 0.3875 * bin_077 + 0.3925 * bin_078 + 0.3975 * bin_079 + 0.4025 * bin_080 + 0.4075 * bin_081 + 0.4125 * bin_082 + 0.4175 * bin_083 + 0.4225 * bin_084 + 0.4275 * bin_085 + 0.4325 * bin_086 + 0.4375 * bin_087 + 0.4425 * bin_088 + 0.4475 * bin_089 + 0.4525 * bin_090 + 0.4575 * bin_091 + 0.4625 * bin_092 + 0.4675 * bin_093 + 0.4725 * bin_094 + 0.4775 * bin_095 + 0.4825 * bin_096 + 0.4875 * bin_097 + 0.4925 * bin_098 + 0.4975 * bin_099 + 0.5025 * bin_100 + 0.5075 * bin_101 + 0.5125 * bin_102 + 0.5175 * bin_103 + 0.5225 * bin_104 + 0.5275 * bin_105 + 0.5325 * bin_106 + 0.5375 * bin_107 + 0.5425 * bin_108 + 0.5475 * bin_109 + 0.5525 * bin_110 + 0.5575 * bin_111 + 0.5625 * bin_112 + 0.5675 * bin_113 + 0.5725 * bin_114 + 0.5775 * bin_115 + 0.5825 * bin_116 + 0.5875 * bin_117 + 0.5925 * bin_118 + 0.5975 * bin_119 + 0.6025 * bin_120 + 0.6075 * bin_121 + 0.6125 * bin_122 + 0.6175 * bin_123 + 0.6225 * bin_124 + 0.6275 * bin_125 + 0.6325 * bin_126 + 0.6375 * bin_127 + 0.6425 * bin_128 + 0.6475 * bin_129 + 0.6525 * bin_130 + 0.6575 * bin_131 + 0.6625 * bin_132 + 0.6675 * bin_133 + 0.6725 * bin_134 + 0.6775 * bin_135 + 0.6825 * bin_136 + 0.6875 * bin_137 + 0.6925 * bin_138 + 0.6975 * bin_139 + 0.7025 * bin_140 + 0.7075 * bin_141 + 0.7125 * bin_142 + 0.7175 * bin_143 + 0.7225 * bin_144 + 0.7275 * bin_145 + 0.7325 * bin_146 + 0.7375 * bin_147 + 0.7425 * bin_148 + 0.7475 * bin_149 + 0.7525 * bin_150 + 0.7575 * bin_151 + 0.7625 * bin_152 + 0.7675 * bin_153 + 0.7725 * bin_154 + 0.7775 * bin_155 + 0.7825 * bin_156 + 0.7875 * bin_157 + 0.7925 * bin_158 + 0.7975 * bin_159 + 0.8025 * bin_160 + 0.8075 * bin_161 + 0.8125 * bin_162 + 0.8175 * bin_163 + 0.8225 * bin_164 + 0.8275 * bin_165 + 0.8325 * bin_166 + 0.8375 * bin_167 + 0.8425 * bin_168 + 0.8475 * bin_169 + 0.8525 * bin_170 + 0.8575 * bin_171 + 0.8625 * bin_172 + 0.8675 * bin_173 + 0.8725 * bin_174 + 0.8775 * bin_175 + 0.8825 * bin_176 + 0.8875 * bin_177 + 0.8925 * bin_178 + 0.8975 * bin_179 + 0.9025 * bin_180 + 0.9075 * bin_181 + 0.9125 * bin_182 + 0.9175 * bin_183 + 0.9225 * bin_184 + 0.9275 * bin_185 + 0.9325 * bin_186 + 0.9375 * bin_187 + 0.9425 * bin_188 + 0.9475 * bin_189 + 0.9525 * bin_190 + 0.9575 * bin_191 + 0.9625 * bin_192 + 0.9675 * bin_193 + 0.9725 * bin_194 + 0.9775 * bin_195 + 0.9825 * bin_196 + 0.9875 * bin_197 + 0.9925 * bin_198 + 0.9975 * bin_199"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "second_moment",
+      "formula": "0.00000625 * bin_000 + 0.00005625 * bin_001 + 0.00015625 * bin_002 + 0.00030625 * bin_003 + 0.00050625 * bin_004 + 0.00075625 * bin_005 + 0.00105625 * bin_006 + 0.00140625 * bin_007 + 0.00180625 * bin_008 + 0.00225625 * bin_009 + 0.00275625 * bin_010 + 0.00330625 * bin_011 + 0.00390625 * bin_012 + 0.00455625 * bin_013 + 0.00525625 * bin_014 + 0.00600625 * bin_015 + 0.00680625 * bin_016 + 0.00765625 * bin_017 + 0.00855625 * bin_018 + 0.00950625 * bin_019 + 0.01050625 * bin_020 + 0.01155625 * bin_021 + 0.01265625 * bin_022 + 0.01380625 * bin_023 + 0.01500625 * bin_024 + 0.01625625 * bin_025 + 0.01755625 * bin_026 + 0.01890625 * bin_027 + 0.02030625 * bin_028 + 0.02175625 * bin_029 + 0.02325625 * bin_030 + 0.02480625 * bin_031 + 0.02640625 * bin_032 + 0.02805625 * bin_033 + 0.02975625 * bin_034 + 0.03150625 * bin_035 + 0.03330625 * bin_036 + 0.03515625 * bin_037 + 0.03705625 * bin_038 + 0.03900625 * bin_039 + 0.04100625 * bin_040 + 0.04305625 * bin_041 + 0.04515625 * bin_042 + 0.04730625 * bin_043 + 0.04950625 * bin_044 + 0.05175625 * bin_045 + 0.05405625 * bin_046 + 0.05640625 * bin_047 + 0.05880625 * bin_048 + 0.06125625 * bin_049 + 0.06375625 * bin_050 + 0.06630625 * bin_051 + 0.06890625 * bin_052 + 0.07155625 * bin_053 + 0.07425625 * bin_054 + 0.07700625 * bin_055 + 0.07980625 * bin_056 + 0.08265625 * bin_057 + 0.08555625 * bin_058 + 0.08850625 * bin_059 + 0.09150625 * bin_060 + 0.09455625 * bin_061 + 0.09765625 * bin_062 + 0.10080625 * bin_063 + 0.10400625 * bin_064 + 0.10725625 * bin_065 + 0.11055625 * bin_066 + 0.11390625 * bin_067 + 0.11730625 * bin_068 + 0.12075625 * bin_069 + 0.12425625 * bin_070 + 0.12780625 * bin_071 + 0.13140625 * bin_072 + 0.13505625 * bin_073 + 0.13875625 * bin_074 + 0.14250625 * bin_075 + 0.14630625 * bin_076 + 0.15015625 * bin_077 + 0.15405625 * bin_078 + 0.15800625 * bin_079 + 0.16200625 * bin_080 + 0.16605625 * bin_081 + 0.17015625 * bin_082 + 0.17430625 * bin_083 + 0.17850625 * bin_084 + 0.18275625 * bin_085 + 0.18705625 * bin_086 + 0.19140625 * bin_087 + 0.19580625 * bin_088 + 0.20025625 * bin_089 + 0.20475625 * bin_090 + 0.20930625 * bin_091 + 0.21390625 * bin_092 + 0.21855625 * bin_093 + 0.22325625 * bin_094 + 0.22800625 * bin_095 + 0.23280625 * bin_096 + 0.23765625 * bin_097 + 0.24255625 * bin_098 + 0.24750625 * bin_099 + 0.25250625 * bin_100 + 0.25755625 * bin_101 + 0.26265625 * bin_102 + 0.26780625 * bin_103 + 0.27300625 * bin_104 + 0.27825625 * bin_105 + 0.28355625 * bin_106 + 0.28890625 * bin_107 + 0.29430625 * bin_108 + 0.29975625 * bin_109 + 0.30525625 * bin_110 + 0.31080625 * bin_111 + 0.31640625 * bin_112 + 0.32205625 * bin_113 + 0.32775625 * bin_114 + 0.33350625 * bin_115 + 0.33930625 * bin_116 + 0.34515625 * bin_117 + 0.35105625 * bin_118 + 0.35700625 * bin_119 + 0.36300625 * bin_120 + 0.36905625 * bin_121 + 0.37515625 * bin_122 + 0.38130625 * bin_123 + 0.38750625 * bin_124 + 0.39375625 * bin_125 + 0.40005625 * bin_126 + 0.40640625 * bin_127 + 0.41280625 * bin_128 + 0.41925625 * bin_129 + 0.42575625 * bin_130 + 0.43230625 * bin_131 + 0.43890625 * bin_132 + 0.44555625 * bin_133 + 0.45225625 * bin_134 + 0.45900625 * bin_135 + 0.46580625 * bin_136 + 0.47265625 * bin_137 + 0.47955625 * bin_138 + 0.48650625 * bin_139 + 0.49350625 * bin_140 + 0.50055625 * bin_141 + 0.50765625 * bin_142 + 0.51480625 * bin_143 + 0.52200625 * bin_144 + 0.52925625 * bin_145 + 0.53655625 * bin_146 + 0.54390625 * bin_147 + 0.55130625 * bin_148 + 0.55875625 * bin_149 + 0.56625625 * bin_150 + 0.57380625 * bin_151 + 0.58140625 * bin_152 + 0.58905625 * bin_153 + 0.59675625 * bin_154 + 0.60450625 * bin_155 + 0.61230625 * bin_156 + 0.62015625 * bin_157 + 0.62805625 * bin_158 + 0.63600625 * bin_159 + 0.64400625 * bin_160 + 0.65205625 * bin_161 + 0.66015625 * bin_162 + 0.66830625 * bin_163 + 0.67650625 * bin_164 + 0.68475625 * bin_165 + 0.69305625 * bin_166 + 0.70140625 * bin_167 + 0.70980625 * bin_168 + 0.71825625 * bin_169 + 0.72675625 * bin_170 + 0.73530625 * bin_171 + 0.74390625 * bin_172 + 0.75255625 * bin_173 + 0.76125625 * bin_174 + 0.77000625 * bin_175 + 0.77880625 * bin_176 + 0.78765625 * bin_177 + 0.79655625 * bin_178 + 0.80550625 * bin_179 + 0.81450625 * bin_180 + 0.82355625 * bin_181 + 0.83265625 * bin_182 + 0.84180625 * bin_183 + 0.85100625 * bin_184 + 0.86025625 * bin_185 + 0.86955625 * bin_186 + 0.87890625 * bin_187 + 0.88830625 * bin_188 + 0.89775625 * bin_189 + 0.90725625 * bin_190 + 0.91680625 * bin_191 + 0.92640625 * bin_192 + 0.93605625 * bin_193 + 0.94575625 * bin_194 + 0.95550625 * bin_195 + 0.96530625 * bin_196 + 0.97515625 * bin_197 + 0.98505625 * bin_198 + 0.99500625 * bin_199"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mean_position",
+      "formula": "first_moment / total_number"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "std_position",
+      "formula": "(second_moment / total_number - mean_position ^ 2) ^ 0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "density_bin_040",
+      "formula": "bin_040 / bin_width"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "density_bin_120",
+      "formula": "bin_120 / bin_width"
+    }
+  ],
+  "flows": [
+    [
+      "bin_000",
+      "transfer_000"
+    ],
+    [
+      "transfer_000",
+      "bin_001"
+    ],
+    [
+      "bin_001",
+      "transfer_001"
+    ],
+    [
+      "transfer_001",
+      "bin_002"
+    ],
+    [
+      "bin_002",
+      "transfer_002"
+    ],
+    [
+      "transfer_002",
+      "bin_003"
+    ],
+    [
+      "bin_003",
+      "transfer_003"
+    ],
+    [
+      "transfer_003",
+      "bin_004"
+    ],
+    [
+      "bin_004",
+      "transfer_004"
+    ],
+    [
+      "transfer_004",
+      "bin_005"
+    ],
+    [
+      "bin_005",
+      "transfer_005"
+    ],
+    [
+      "transfer_005",
+      "bin_006"
+    ],
+    [
+      "bin_006",
+      "transfer_006"
+    ],
+    [
+      "transfer_006",
+      "bin_007"
+    ],
+    [
+      "bin_007",
+      "transfer_007"
+    ],
+    [
+      "transfer_007",
+      "bin_008"
+    ],
+    [
+      "bin_008",
+      "transfer_008"
+    ],
+    [
+      "transfer_008",
+      "bin_009"
+    ],
+    [
+      "bin_009",
+      "transfer_009"
+    ],
+    [
+      "transfer_009",
+      "bin_010"
+    ],
+    [
+      "bin_010",
+      "transfer_010"
+    ],
+    [
+      "transfer_010",
+      "bin_011"
+    ],
+    [
+      "bin_011",
+      "transfer_011"
+    ],
+    [
+      "transfer_011",
+      "bin_012"
+    ],
+    [
+      "bin_012",
+      "transfer_012"
+    ],
+    [
+      "transfer_012",
+      "bin_013"
+    ],
+    [
+      "bin_013",
+      "transfer_013"
+    ],
+    [
+      "transfer_013",
+      "bin_014"
+    ],
+    [
+      "bin_014",
+      "transfer_014"
+    ],
+    [
+      "transfer_014",
+      "bin_015"
+    ],
+    [
+      "bin_015",
+      "transfer_015"
+    ],
+    [
+      "transfer_015",
+      "bin_016"
+    ],
+    [
+      "bin_016",
+      "transfer_016"
+    ],
+    [
+      "transfer_016",
+      "bin_017"
+    ],
+    [
+      "bin_017",
+      "transfer_017"
+    ],
+    [
+      "transfer_017",
+      "bin_018"
+    ],
+    [
+      "bin_018",
+      "transfer_018"
+    ],
+    [
+      "transfer_018",
+      "bin_019"
+    ],
+    [
+      "bin_019",
+      "transfer_019"
+    ],
+    [
+      "transfer_019",
+      "bin_020"
+    ],
+    [
+      "bin_020",
+      "transfer_020"
+    ],
+    [
+      "transfer_020",
+      "bin_021"
+    ],
+    [
+      "bin_021",
+      "transfer_021"
+    ],
+    [
+      "transfer_021",
+      "bin_022"
+    ],
+    [
+      "bin_022",
+      "transfer_022"
+    ],
+    [
+      "transfer_022",
+      "bin_023"
+    ],
+    [
+      "bin_023",
+      "transfer_023"
+    ],
+    [
+      "transfer_023",
+      "bin_024"
+    ],
+    [
+      "bin_024",
+      "transfer_024"
+    ],
+    [
+      "transfer_024",
+      "bin_025"
+    ],
+    [
+      "bin_025",
+      "transfer_025"
+    ],
+    [
+      "transfer_025",
+      "bin_026"
+    ],
+    [
+      "bin_026",
+      "transfer_026"
+    ],
+    [
+      "transfer_026",
+      "bin_027"
+    ],
+    [
+      "bin_027",
+      "transfer_027"
+    ],
+    [
+      "transfer_027",
+      "bin_028"
+    ],
+    [
+      "bin_028",
+      "transfer_028"
+    ],
+    [
+      "transfer_028",
+      "bin_029"
+    ],
+    [
+      "bin_029",
+      "transfer_029"
+    ],
+    [
+      "transfer_029",
+      "bin_030"
+    ],
+    [
+      "bin_030",
+      "transfer_030"
+    ],
+    [
+      "transfer_030",
+      "bin_031"
+    ],
+    [
+      "bin_031",
+      "transfer_031"
+    ],
+    [
+      "transfer_031",
+      "bin_032"
+    ],
+    [
+      "bin_032",
+      "transfer_032"
+    ],
+    [
+      "transfer_032",
+      "bin_033"
+    ],
+    [
+      "bin_033",
+      "transfer_033"
+    ],
+    [
+      "transfer_033",
+      "bin_034"
+    ],
+    [
+      "bin_034",
+      "transfer_034"
+    ],
+    [
+      "transfer_034",
+      "bin_035"
+    ],
+    [
+      "bin_035",
+      "transfer_035"
+    ],
+    [
+      "transfer_035",
+      "bin_036"
+    ],
+    [
+      "bin_036",
+      "transfer_036"
+    ],
+    [
+      "transfer_036",
+      "bin_037"
+    ],
+    [
+      "bin_037",
+      "transfer_037"
+    ],
+    [
+      "transfer_037",
+      "bin_038"
+    ],
+    [
+      "bin_038",
+      "transfer_038"
+    ],
+    [
+      "transfer_038",
+      "bin_039"
+    ],
+    [
+      "bin_039",
+      "transfer_039"
+    ],
+    [
+      "transfer_039",
+      "bin_040"
+    ],
+    [
+      "bin_040",
+      "transfer_040"
+    ],
+    [
+      "transfer_040",
+      "bin_041"
+    ],
+    [
+      "bin_041",
+      "transfer_041"
+    ],
+    [
+      "transfer_041",
+      "bin_042"
+    ],
+    [
+      "bin_042",
+      "transfer_042"
+    ],
+    [
+      "transfer_042",
+      "bin_043"
+    ],
+    [
+      "bin_043",
+      "transfer_043"
+    ],
+    [
+      "transfer_043",
+      "bin_044"
+    ],
+    [
+      "bin_044",
+      "transfer_044"
+    ],
+    [
+      "transfer_044",
+      "bin_045"
+    ],
+    [
+      "bin_045",
+      "transfer_045"
+    ],
+    [
+      "transfer_045",
+      "bin_046"
+    ],
+    [
+      "bin_046",
+      "transfer_046"
+    ],
+    [
+      "transfer_046",
+      "bin_047"
+    ],
+    [
+      "bin_047",
+      "transfer_047"
+    ],
+    [
+      "transfer_047",
+      "bin_048"
+    ],
+    [
+      "bin_048",
+      "transfer_048"
+    ],
+    [
+      "transfer_048",
+      "bin_049"
+    ],
+    [
+      "bin_049",
+      "transfer_049"
+    ],
+    [
+      "transfer_049",
+      "bin_050"
+    ],
+    [
+      "bin_050",
+      "transfer_050"
+    ],
+    [
+      "transfer_050",
+      "bin_051"
+    ],
+    [
+      "bin_051",
+      "transfer_051"
+    ],
+    [
+      "transfer_051",
+      "bin_052"
+    ],
+    [
+      "bin_052",
+      "transfer_052"
+    ],
+    [
+      "transfer_052",
+      "bin_053"
+    ],
+    [
+      "bin_053",
+      "transfer_053"
+    ],
+    [
+      "transfer_053",
+      "bin_054"
+    ],
+    [
+      "bin_054",
+      "transfer_054"
+    ],
+    [
+      "transfer_054",
+      "bin_055"
+    ],
+    [
+      "bin_055",
+      "transfer_055"
+    ],
+    [
+      "transfer_055",
+      "bin_056"
+    ],
+    [
+      "bin_056",
+      "transfer_056"
+    ],
+    [
+      "transfer_056",
+      "bin_057"
+    ],
+    [
+      "bin_057",
+      "transfer_057"
+    ],
+    [
+      "transfer_057",
+      "bin_058"
+    ],
+    [
+      "bin_058",
+      "transfer_058"
+    ],
+    [
+      "transfer_058",
+      "bin_059"
+    ],
+    [
+      "bin_059",
+      "transfer_059"
+    ],
+    [
+      "transfer_059",
+      "bin_060"
+    ],
+    [
+      "bin_060",
+      "transfer_060"
+    ],
+    [
+      "transfer_060",
+      "bin_061"
+    ],
+    [
+      "bin_061",
+      "transfer_061"
+    ],
+    [
+      "transfer_061",
+      "bin_062"
+    ],
+    [
+      "bin_062",
+      "transfer_062"
+    ],
+    [
+      "transfer_062",
+      "bin_063"
+    ],
+    [
+      "bin_063",
+      "transfer_063"
+    ],
+    [
+      "transfer_063",
+      "bin_064"
+    ],
+    [
+      "bin_064",
+      "transfer_064"
+    ],
+    [
+      "transfer_064",
+      "bin_065"
+    ],
+    [
+      "bin_065",
+      "transfer_065"
+    ],
+    [
+      "transfer_065",
+      "bin_066"
+    ],
+    [
+      "bin_066",
+      "transfer_066"
+    ],
+    [
+      "transfer_066",
+      "bin_067"
+    ],
+    [
+      "bin_067",
+      "transfer_067"
+    ],
+    [
+      "transfer_067",
+      "bin_068"
+    ],
+    [
+      "bin_068",
+      "transfer_068"
+    ],
+    [
+      "transfer_068",
+      "bin_069"
+    ],
+    [
+      "bin_069",
+      "transfer_069"
+    ],
+    [
+      "transfer_069",
+      "bin_070"
+    ],
+    [
+      "bin_070",
+      "transfer_070"
+    ],
+    [
+      "transfer_070",
+      "bin_071"
+    ],
+    [
+      "bin_071",
+      "transfer_071"
+    ],
+    [
+      "transfer_071",
+      "bin_072"
+    ],
+    [
+      "bin_072",
+      "transfer_072"
+    ],
+    [
+      "transfer_072",
+      "bin_073"
+    ],
+    [
+      "bin_073",
+      "transfer_073"
+    ],
+    [
+      "transfer_073",
+      "bin_074"
+    ],
+    [
+      "bin_074",
+      "transfer_074"
+    ],
+    [
+      "transfer_074",
+      "bin_075"
+    ],
+    [
+      "bin_075",
+      "transfer_075"
+    ],
+    [
+      "transfer_075",
+      "bin_076"
+    ],
+    [
+      "bin_076",
+      "transfer_076"
+    ],
+    [
+      "transfer_076",
+      "bin_077"
+    ],
+    [
+      "bin_077",
+      "transfer_077"
+    ],
+    [
+      "transfer_077",
+      "bin_078"
+    ],
+    [
+      "bin_078",
+      "transfer_078"
+    ],
+    [
+      "transfer_078",
+      "bin_079"
+    ],
+    [
+      "bin_079",
+      "transfer_079"
+    ],
+    [
+      "transfer_079",
+      "bin_080"
+    ],
+    [
+      "bin_080",
+      "transfer_080"
+    ],
+    [
+      "transfer_080",
+      "bin_081"
+    ],
+    [
+      "bin_081",
+      "transfer_081"
+    ],
+    [
+      "transfer_081",
+      "bin_082"
+    ],
+    [
+      "bin_082",
+      "transfer_082"
+    ],
+    [
+      "transfer_082",
+      "bin_083"
+    ],
+    [
+      "bin_083",
+      "transfer_083"
+    ],
+    [
+      "transfer_083",
+      "bin_084"
+    ],
+    [
+      "bin_084",
+      "transfer_084"
+    ],
+    [
+      "transfer_084",
+      "bin_085"
+    ],
+    [
+      "bin_085",
+      "transfer_085"
+    ],
+    [
+      "transfer_085",
+      "bin_086"
+    ],
+    [
+      "bin_086",
+      "transfer_086"
+    ],
+    [
+      "transfer_086",
+      "bin_087"
+    ],
+    [
+      "bin_087",
+      "transfer_087"
+    ],
+    [
+      "transfer_087",
+      "bin_088"
+    ],
+    [
+      "bin_088",
+      "transfer_088"
+    ],
+    [
+      "transfer_088",
+      "bin_089"
+    ],
+    [
+      "bin_089",
+      "transfer_089"
+    ],
+    [
+      "transfer_089",
+      "bin_090"
+    ],
+    [
+      "bin_090",
+      "transfer_090"
+    ],
+    [
+      "transfer_090",
+      "bin_091"
+    ],
+    [
+      "bin_091",
+      "transfer_091"
+    ],
+    [
+      "transfer_091",
+      "bin_092"
+    ],
+    [
+      "bin_092",
+      "transfer_092"
+    ],
+    [
+      "transfer_092",
+      "bin_093"
+    ],
+    [
+      "bin_093",
+      "transfer_093"
+    ],
+    [
+      "transfer_093",
+      "bin_094"
+    ],
+    [
+      "bin_094",
+      "transfer_094"
+    ],
+    [
+      "transfer_094",
+      "bin_095"
+    ],
+    [
+      "bin_095",
+      "transfer_095"
+    ],
+    [
+      "transfer_095",
+      "bin_096"
+    ],
+    [
+      "bin_096",
+      "transfer_096"
+    ],
+    [
+      "transfer_096",
+      "bin_097"
+    ],
+    [
+      "bin_097",
+      "transfer_097"
+    ],
+    [
+      "transfer_097",
+      "bin_098"
+    ],
+    [
+      "bin_098",
+      "transfer_098"
+    ],
+    [
+      "transfer_098",
+      "bin_099"
+    ],
+    [
+      "bin_099",
+      "transfer_099"
+    ],
+    [
+      "transfer_099",
+      "bin_100"
+    ],
+    [
+      "bin_100",
+      "transfer_100"
+    ],
+    [
+      "transfer_100",
+      "bin_101"
+    ],
+    [
+      "bin_101",
+      "transfer_101"
+    ],
+    [
+      "transfer_101",
+      "bin_102"
+    ],
+    [
+      "bin_102",
+      "transfer_102"
+    ],
+    [
+      "transfer_102",
+      "bin_103"
+    ],
+    [
+      "bin_103",
+      "transfer_103"
+    ],
+    [
+      "transfer_103",
+      "bin_104"
+    ],
+    [
+      "bin_104",
+      "transfer_104"
+    ],
+    [
+      "transfer_104",
+      "bin_105"
+    ],
+    [
+      "bin_105",
+      "transfer_105"
+    ],
+    [
+      "transfer_105",
+      "bin_106"
+    ],
+    [
+      "bin_106",
+      "transfer_106"
+    ],
+    [
+      "transfer_106",
+      "bin_107"
+    ],
+    [
+      "bin_107",
+      "transfer_107"
+    ],
+    [
+      "transfer_107",
+      "bin_108"
+    ],
+    [
+      "bin_108",
+      "transfer_108"
+    ],
+    [
+      "transfer_108",
+      "bin_109"
+    ],
+    [
+      "bin_109",
+      "transfer_109"
+    ],
+    [
+      "transfer_109",
+      "bin_110"
+    ],
+    [
+      "bin_110",
+      "transfer_110"
+    ],
+    [
+      "transfer_110",
+      "bin_111"
+    ],
+    [
+      "bin_111",
+      "transfer_111"
+    ],
+    [
+      "transfer_111",
+      "bin_112"
+    ],
+    [
+      "bin_112",
+      "transfer_112"
+    ],
+    [
+      "transfer_112",
+      "bin_113"
+    ],
+    [
+      "bin_113",
+      "transfer_113"
+    ],
+    [
+      "transfer_113",
+      "bin_114"
+    ],
+    [
+      "bin_114",
+      "transfer_114"
+    ],
+    [
+      "transfer_114",
+      "bin_115"
+    ],
+    [
+      "bin_115",
+      "transfer_115"
+    ],
+    [
+      "transfer_115",
+      "bin_116"
+    ],
+    [
+      "bin_116",
+      "transfer_116"
+    ],
+    [
+      "transfer_116",
+      "bin_117"
+    ],
+    [
+      "bin_117",
+      "transfer_117"
+    ],
+    [
+      "transfer_117",
+      "bin_118"
+    ],
+    [
+      "bin_118",
+      "transfer_118"
+    ],
+    [
+      "transfer_118",
+      "bin_119"
+    ],
+    [
+      "bin_119",
+      "transfer_119"
+    ],
+    [
+      "transfer_119",
+      "bin_120"
+    ],
+    [
+      "bin_120",
+      "transfer_120"
+    ],
+    [
+      "transfer_120",
+      "bin_121"
+    ],
+    [
+      "bin_121",
+      "transfer_121"
+    ],
+    [
+      "transfer_121",
+      "bin_122"
+    ],
+    [
+      "bin_122",
+      "transfer_122"
+    ],
+    [
+      "transfer_122",
+      "bin_123"
+    ],
+    [
+      "bin_123",
+      "transfer_123"
+    ],
+    [
+      "transfer_123",
+      "bin_124"
+    ],
+    [
+      "bin_124",
+      "transfer_124"
+    ],
+    [
+      "transfer_124",
+      "bin_125"
+    ],
+    [
+      "bin_125",
+      "transfer_125"
+    ],
+    [
+      "transfer_125",
+      "bin_126"
+    ],
+    [
+      "bin_126",
+      "transfer_126"
+    ],
+    [
+      "transfer_126",
+      "bin_127"
+    ],
+    [
+      "bin_127",
+      "transfer_127"
+    ],
+    [
+      "transfer_127",
+      "bin_128"
+    ],
+    [
+      "bin_128",
+      "transfer_128"
+    ],
+    [
+      "transfer_128",
+      "bin_129"
+    ],
+    [
+      "bin_129",
+      "transfer_129"
+    ],
+    [
+      "transfer_129",
+      "bin_130"
+    ],
+    [
+      "bin_130",
+      "transfer_130"
+    ],
+    [
+      "transfer_130",
+      "bin_131"
+    ],
+    [
+      "bin_131",
+      "transfer_131"
+    ],
+    [
+      "transfer_131",
+      "bin_132"
+    ],
+    [
+      "bin_132",
+      "transfer_132"
+    ],
+    [
+      "transfer_132",
+      "bin_133"
+    ],
+    [
+      "bin_133",
+      "transfer_133"
+    ],
+    [
+      "transfer_133",
+      "bin_134"
+    ],
+    [
+      "bin_134",
+      "transfer_134"
+    ],
+    [
+      "transfer_134",
+      "bin_135"
+    ],
+    [
+      "bin_135",
+      "transfer_135"
+    ],
+    [
+      "transfer_135",
+      "bin_136"
+    ],
+    [
+      "bin_136",
+      "transfer_136"
+    ],
+    [
+      "transfer_136",
+      "bin_137"
+    ],
+    [
+      "bin_137",
+      "transfer_137"
+    ],
+    [
+      "transfer_137",
+      "bin_138"
+    ],
+    [
+      "bin_138",
+      "transfer_138"
+    ],
+    [
+      "transfer_138",
+      "bin_139"
+    ],
+    [
+      "bin_139",
+      "transfer_139"
+    ],
+    [
+      "transfer_139",
+      "bin_140"
+    ],
+    [
+      "bin_140",
+      "transfer_140"
+    ],
+    [
+      "transfer_140",
+      "bin_141"
+    ],
+    [
+      "bin_141",
+      "transfer_141"
+    ],
+    [
+      "transfer_141",
+      "bin_142"
+    ],
+    [
+      "bin_142",
+      "transfer_142"
+    ],
+    [
+      "transfer_142",
+      "bin_143"
+    ],
+    [
+      "bin_143",
+      "transfer_143"
+    ],
+    [
+      "transfer_143",
+      "bin_144"
+    ],
+    [
+      "bin_144",
+      "transfer_144"
+    ],
+    [
+      "transfer_144",
+      "bin_145"
+    ],
+    [
+      "bin_145",
+      "transfer_145"
+    ],
+    [
+      "transfer_145",
+      "bin_146"
+    ],
+    [
+      "bin_146",
+      "transfer_146"
+    ],
+    [
+      "transfer_146",
+      "bin_147"
+    ],
+    [
+      "bin_147",
+      "transfer_147"
+    ],
+    [
+      "transfer_147",
+      "bin_148"
+    ],
+    [
+      "bin_148",
+      "transfer_148"
+    ],
+    [
+      "transfer_148",
+      "bin_149"
+    ],
+    [
+      "bin_149",
+      "transfer_149"
+    ],
+    [
+      "transfer_149",
+      "bin_150"
+    ],
+    [
+      "bin_150",
+      "transfer_150"
+    ],
+    [
+      "transfer_150",
+      "bin_151"
+    ],
+    [
+      "bin_151",
+      "transfer_151"
+    ],
+    [
+      "transfer_151",
+      "bin_152"
+    ],
+    [
+      "bin_152",
+      "transfer_152"
+    ],
+    [
+      "transfer_152",
+      "bin_153"
+    ],
+    [
+      "bin_153",
+      "transfer_153"
+    ],
+    [
+      "transfer_153",
+      "bin_154"
+    ],
+    [
+      "bin_154",
+      "transfer_154"
+    ],
+    [
+      "transfer_154",
+      "bin_155"
+    ],
+    [
+      "bin_155",
+      "transfer_155"
+    ],
+    [
+      "transfer_155",
+      "bin_156"
+    ],
+    [
+      "bin_156",
+      "transfer_156"
+    ],
+    [
+      "transfer_156",
+      "bin_157"
+    ],
+    [
+      "bin_157",
+      "transfer_157"
+    ],
+    [
+      "transfer_157",
+      "bin_158"
+    ],
+    [
+      "bin_158",
+      "transfer_158"
+    ],
+    [
+      "transfer_158",
+      "bin_159"
+    ],
+    [
+      "bin_159",
+      "transfer_159"
+    ],
+    [
+      "transfer_159",
+      "bin_160"
+    ],
+    [
+      "bin_160",
+      "transfer_160"
+    ],
+    [
+      "transfer_160",
+      "bin_161"
+    ],
+    [
+      "bin_161",
+      "transfer_161"
+    ],
+    [
+      "transfer_161",
+      "bin_162"
+    ],
+    [
+      "bin_162",
+      "transfer_162"
+    ],
+    [
+      "transfer_162",
+      "bin_163"
+    ],
+    [
+      "bin_163",
+      "transfer_163"
+    ],
+    [
+      "transfer_163",
+      "bin_164"
+    ],
+    [
+      "bin_164",
+      "transfer_164"
+    ],
+    [
+      "transfer_164",
+      "bin_165"
+    ],
+    [
+      "bin_165",
+      "transfer_165"
+    ],
+    [
+      "transfer_165",
+      "bin_166"
+    ],
+    [
+      "bin_166",
+      "transfer_166"
+    ],
+    [
+      "transfer_166",
+      "bin_167"
+    ],
+    [
+      "bin_167",
+      "transfer_167"
+    ],
+    [
+      "transfer_167",
+      "bin_168"
+    ],
+    [
+      "bin_168",
+      "transfer_168"
+    ],
+    [
+      "transfer_168",
+      "bin_169"
+    ],
+    [
+      "bin_169",
+      "transfer_169"
+    ],
+    [
+      "transfer_169",
+      "bin_170"
+    ],
+    [
+      "bin_170",
+      "transfer_170"
+    ],
+    [
+      "transfer_170",
+      "bin_171"
+    ],
+    [
+      "bin_171",
+      "transfer_171"
+    ],
+    [
+      "transfer_171",
+      "bin_172"
+    ],
+    [
+      "bin_172",
+      "transfer_172"
+    ],
+    [
+      "transfer_172",
+      "bin_173"
+    ],
+    [
+      "bin_173",
+      "transfer_173"
+    ],
+    [
+      "transfer_173",
+      "bin_174"
+    ],
+    [
+      "bin_174",
+      "transfer_174"
+    ],
+    [
+      "transfer_174",
+      "bin_175"
+    ],
+    [
+      "bin_175",
+      "transfer_175"
+    ],
+    [
+      "transfer_175",
+      "bin_176"
+    ],
+    [
+      "bin_176",
+      "transfer_176"
+    ],
+    [
+      "transfer_176",
+      "bin_177"
+    ],
+    [
+      "bin_177",
+      "transfer_177"
+    ],
+    [
+      "transfer_177",
+      "bin_178"
+    ],
+    [
+      "bin_178",
+      "transfer_178"
+    ],
+    [
+      "transfer_178",
+      "bin_179"
+    ],
+    [
+      "bin_179",
+      "transfer_179"
+    ],
+    [
+      "transfer_179",
+      "bin_180"
+    ],
+    [
+      "bin_180",
+      "transfer_180"
+    ],
+    [
+      "transfer_180",
+      "bin_181"
+    ],
+    [
+      "bin_181",
+      "transfer_181"
+    ],
+    [
+      "transfer_181",
+      "bin_182"
+    ],
+    [
+      "bin_182",
+      "transfer_182"
+    ],
+    [
+      "transfer_182",
+      "bin_183"
+    ],
+    [
+      "bin_183",
+      "transfer_183"
+    ],
+    [
+      "transfer_183",
+      "bin_184"
+    ],
+    [
+      "bin_184",
+      "transfer_184"
+    ],
+    [
+      "transfer_184",
+      "bin_185"
+    ],
+    [
+      "bin_185",
+      "transfer_185"
+    ],
+    [
+      "transfer_185",
+      "bin_186"
+    ],
+    [
+      "bin_186",
+      "transfer_186"
+    ],
+    [
+      "transfer_186",
+      "bin_187"
+    ],
+    [
+      "bin_187",
+      "transfer_187"
+    ],
+    [
+      "transfer_187",
+      "bin_188"
+    ],
+    [
+      "bin_188",
+      "transfer_188"
+    ],
+    [
+      "transfer_188",
+      "bin_189"
+    ],
+    [
+      "bin_189",
+      "transfer_189"
+    ],
+    [
+      "transfer_189",
+      "bin_190"
+    ],
+    [
+      "bin_190",
+      "transfer_190"
+    ],
+    [
+      "transfer_190",
+      "bin_191"
+    ],
+    [
+      "bin_191",
+      "transfer_191"
+    ],
+    [
+      "transfer_191",
+      "bin_192"
+    ],
+    [
+      "bin_192",
+      "transfer_192"
+    ],
+    [
+      "transfer_192",
+      "bin_193"
+    ],
+    [
+      "bin_193",
+      "transfer_193"
+    ],
+    [
+      "transfer_193",
+      "bin_194"
+    ],
+    [
+      "bin_194",
+      "transfer_194"
+    ],
+    [
+      "transfer_194",
+      "bin_195"
+    ],
+    [
+      "bin_195",
+      "transfer_195"
+    ],
+    [
+      "transfer_195",
+      "bin_196"
+    ],
+    [
+      "bin_196",
+      "transfer_196"
+    ],
+    [
+      "transfer_196",
+      "bin_197"
+    ],
+    [
+      "bin_197",
+      "transfer_197"
+    ],
+    [
+      "transfer_197",
+      "bin_198"
+    ],
+    [
+      "bin_198",
+      "transfer_198"
+    ],
+    [
+      "transfer_198",
+      "bin_199"
+    ],
+    [
+      "bin_199",
+      "outflow_199"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "total_number",
+      "finalMin": 7.45,
+      "finalMax": 7.59,
+      "desc": "number is conserved: the analytical solution n0(a - 0.1t) keeps the whole pulse inside [0, 1] at t = 4 s, integral = 100 * 0.03 * sqrt(2 pi) = 7.52 (\u00a73.1 Eq. 11)"
+    },
+    {
+      "variable": "mean_position",
+      "finalMin": 0.59,
+      "finalMax": 0.61,
+      "desc": "pulse centre translated from 0.2 to 0.2 + 0.1 * 4 = 0.6 (analytical solution, \u00a73.1)"
+    },
+    {
+      "variable": "std_position",
+      "finalMin": 0.0295,
+      "finalMax": 0.0305,
+      "desc": "no numerical diffusion: upwind + forward Euler at CFL = 1 shifts the profile exactly one bin per step and solves the PBM to machine precision (\u00a73.1, Fig. 2a(ii)), so the width stays at the initial sd 0.03 (upwind at CFL = 0.5, the diffusive Fig. 2a(i) case, would broaden it to about 0.044)"
+    },
+    {
+      "variable": "density_bin_120",
+      "finalMin": 98.5,
+      "finalMax": 100.5,
+      "desc": "peak density about 100 at a = 0.6 matches the analytical profile (bin [0.600, 0.605] average of n0(a - 0.4) is 99.5-99.7)"
+    },
+    {
+      "variable": "density_bin_040",
+      "finalMin": -1e-06,
+      "finalMax": 1e-06,
+      "desc": "the initial peak location a = 0.2 is empty at t = 4 s (analytical density there is about 1e-36)"
+    }
+  ]
+}

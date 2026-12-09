@@ -6,3 +6,6 @@
 2026-12-09: 2612.00149 (Flory gelation benchmark, Appendix L) -> cases/50-flory-gelation-kinetics.json. Checks pass (sol 0.037, gel 0.963 vs paper Fig. 9 ~0.04/0.96). Same root cause: crosslinking outflow gamma*S^2 = 9/unit vs stock 3 at t=0, clamped through the whole gelation phase (gel time 1/3).
 2026-12-09: 2611.38222 (linear compartmental identifiability) and 2611.33383 (thermohaline circulation) — needs-review, correctly refused (no numeric parameters / not lumpable). Assessments in candidates/2026-12-09/.
 2026-12-09: CI validate job failed twice on macOS runner shortage (not acquired); local validation used instead (poietic 0.10, bit-identical path).
+2026-12-09: 2612.06343 (voluntary social confinement SIRC, Maresca Urioste et al.) -> cases/51-sirc-confinement-campaign.json. CI + local validation pass (recovered 0.505, susceptible 0.495, total conserved). Extracted after the allows_negative rule landed (4/4 stocks flagged).
+2026-12-09: 2611.19445 (PopulationBalanceModels.jl constant-growth upwind, §3.1) -> cases/52-pbm-constant-growth-upwind.json. 200-bin discretization, 413 nodes; CI + local validation pass (mean position 0.6, std 0.03 conserved). 200/200 stocks flagged allows_negative.
+2026-12-09: 2611.20057 (LES + 35-bin PSD) and 2611.24620 (no time-derivative equations) — needs-review, correctly refused.

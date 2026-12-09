@@ -1,0 +1,197 @@
+{
+  "case": 51,
+  "domain": "1. Epidemiology / public health",
+  "name": "SIRC voluntary confinement with a finite-duration spontaneous-confinement campaign",
+  "source": "Maresca Urioste, Romero & Vazquez 2026, 'Voluntary social confinement in disease spreading: multiple waves and optimal timing of non-pharmaceutical interventions', arXiv:2612.06343v1 (https://arxiv.org/abs/2612.06343); SIRC equations Eqs. (1a)-(1d) with the time-dependent spontaneous confinement rate of Eq. (17) (Sec. 4.1); parameters beta = 0.2, gamma = 0.1, omega = 0.025, tau = 50, T = 250 from Figs. 4-5 captions; alpha = 0.5 and optimal start t_ini* = 134.5 from Sec. 4.1 text and Supplementary Fig. S3; R_eff = rho_s beta / gamma from Sec. 3.2; initial condition rho_i0 = 1e-6, rho_s0 = 1 - 1e-6 from the Fig. 2 caption (confirmed for Sec. 4 by the authors' code: I0 = 1e-6, t_end = 3000). Fixed rk4 timestep is inferred (paper integrates adaptively); see candidate assessment.md",
+  "slug": "51-sirc-confinement-campaign",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 3000,
+    "timeStep": 0.125,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "confined",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "susceptible",
+      "formula": "1 - 0.000001",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "infected",
+      "formula": "0.000001",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "recovered",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "confinement",
+      "formula": "confinement_rate * susceptible"
+    },
+    {
+      "type": "FlowRate",
+      "name": "release",
+      "formula": "omega * confined"
+    },
+    {
+      "type": "FlowRate",
+      "name": "infection",
+      "formula": "beta * susceptible * infected"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "gamma * infected"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta",
+      "formula": "0.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "omega",
+      "formula": "0.025"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha",
+      "formula": "0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "t_ini",
+      "formula": "134.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "tau",
+      "formula": "50"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "intervention_window",
+      "formula": "250"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "campaign_end",
+      "formula": "min(t_ini + tau, intervention_window)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "confinement_rate",
+      "formula": "if(and(time >= t_ini, time <= campaign_end), alpha, 0)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "effective_reproduction_number",
+      "formula": "susceptible * beta / gamma"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "healthy",
+      "formula": "susceptible + confined"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "confined + susceptible + infected + recovered"
+    }
+  ],
+  "flows": [
+    [
+      "susceptible",
+      "confinement"
+    ],
+    [
+      "confinement",
+      "confined"
+    ],
+    [
+      "confined",
+      "release"
+    ],
+    [
+      "release",
+      "susceptible"
+    ],
+    [
+      "susceptible",
+      "infection"
+    ],
+    [
+      "infection",
+      "infected"
+    ],
+    [
+      "infected",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "recovered"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "recovered",
+      "finalMin": 0.48,
+      "finalMax": 0.56,
+      "desc": "Sec. 4.1 / Fig. 4(a): an alpha = 0.5 campaign started at its optimal time t_ini* = 134.5 cuts the final epidemic size from about 0.8 (no intervention) to about 0.5"
+    },
+    {
+      "variable": "susceptible",
+      "finalMin": 0.44,
+      "finalMax": 0.52,
+      "desc": "conservation (rho_c + rho_s + rho_i + rho_r = 1, Sec. 2) with confined and infected emptied at the end: rho_s ends at about 1 - 0.5"
+    },
+    {
+      "variable": "effective_reproduction_number",
+      "finalMin": 0.88,
+      "finalMax": 1.0,
+      "desc": "Sec. 4.1 / Fig. 4(b), Supp. Fig. S3: at the optimal start time R_eff rises after the campaign is lifted but never exceeds 1, so no second wave; lower bound follows from rho_r_inf <= 0.56"
+    },
+    {
+      "variable": "infected",
+      "finalMax": 0.001,
+      "desc": "rho_i_inf = 0 in the long-time limit (Sec. 3.1)"
+    },
+    {
+      "variable": "confined",
+      "finalMax": 0.001,
+      "desc": "Eq. (17): confinement switches off at t = 184.5, after which Eq. (1a) drains the confined compartment at rate omega"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 0.9999,
+      "finalMax": 1.0001,
+      "desc": "rho_c + rho_s + rho_i + rho_r = 1 for all t (Sec. 3.1)"
+    }
+  ]
+}
