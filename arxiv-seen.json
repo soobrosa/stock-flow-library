@@ -2552,6 +2552,76 @@
       "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2611.08445",
       "published": "2026-11-05T18:37:07Z"
+    },
+    "2612.13515": {
+      "title": "Fast Detection of Abrupt Changes in Epidemiological Models",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.13515",
+      "published": "2026-12-08T17:05:58Z"
+    },
+    "2612.12771": {
+      "title": "Existence, regularity, and asymptotic stability in a hybrid SIR model with viral load dynamics",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 10,
+      "decision": "extractable",
+      "reason": "shortlisted 2026-12-09; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.12771",
+      "published": "2026-12-08T09:06:40Z"
+    },
+    "2612.12658": {
+      "title": "Skew and symmetric Hadamard matrices",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.12658",
+      "published": "2026-12-08T07:44:13Z"
+    },
+    "2612.13487": {
+      "title": "Universality of Support Transitions and Counting Laws for Sibson Mutual Information over the Peak-Constrained Scalar Gaussian Channel",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-09; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.13487",
+      "published": "2026-12-08T16:46:42Z"
+    },
+    "2612.12400": {
+      "title": "Data Center Flexibility Mitigates Costs and Emissions Across Coal Policy Pathways: Evidence from the U.S. Midwest",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.12400",
+      "published": "2026-12-08T03:30:41Z"
     }
   }
 }
