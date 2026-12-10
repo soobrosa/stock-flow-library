@@ -3958,6 +3958,133 @@
       "reason": "shortlisted backfill 2026-10-15; gate: extractable",
       "url": "https://arxiv.org/abs/2610.21079",
       "published": "2026-10-15T01:33:02Z"
+    },
+    "2612.14817": {
+      "title": "SRNLJSCC: Adaptive Deep Joint Source-Channel Coding with Self-Referential Nested Learning",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.14817",
+      "published": "2026-12-09T11:36:33Z"
+    },
+    "2612.15358": {
+      "title": "Capacity, Optimal Inputs, and Support Transitions for the Peak-Constrained Discrete-Time Poisson Channel",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-10; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.15358",
+      "published": "2026-12-09T17:41:41Z"
+    },
+    "2612.15343": {
+      "title": "The impact of technology nonlinearities on capacity expansion models and a tractable linear formulation",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.15343",
+      "published": "2026-12-09T17:28:34Z"
+    },
+    "2612.14479": {
+      "title": "Stability, Bifurcation, and Existence of Nonconstant Steady States in a Predator-Prey Model with Volume-Filling Prey-Taxis, Group Defense, and Predator Interference",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.14479",
+      "published": "2026-12-09T07:18:04Z"
+    },
+    "2610.14091": {
+      "title": "Pristine Models",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "compartmental"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-08; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.14091",
+      "published": "2026-10-08T17:58:41Z"
+    },
+    "2610.11253": {
+      "title": "LLM-IDEA: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "pharmacokinetic",
+        "ecology"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-08; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.11253",
+      "published": "2026-10-08T05:01:30Z"
+    },
+    "2610.11059": {
+      "title": "A Latent Space Optimization Approach for Symbolic Discovery of Dynamical Models",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "process"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.11059",
+      "published": "2026-10-08T01:16:15Z"
+    },
+    "2610.12319": {
+      "title": "A minimal model for rate-induced tipping to extinction",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-08; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.12319",
+      "published": "2026-10-08T17:02:26Z"
+    },
+    "2610.12267": {
+      "title": "Gen-EBM: an energy balance model for terrestrial planets. Climate multistability from snowball to post-runaway greenhouse climates",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 7,
+      "decision": "deferred",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.12267",
+      "published": "2026-10-08T16:32:57Z"
     }
   }
 }
