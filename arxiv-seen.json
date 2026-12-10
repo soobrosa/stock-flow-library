@@ -3466,6 +3466,498 @@
       "reason": "shortlisted backfill 2026-10-22; gate: needs-review",
       "url": "https://arxiv.org/abs/2610.31097",
       "published": "2026-10-22T11:12:17Z"
+    },
+    "2610.13480": {
+      "title": "A Scalable Learned Iterative Solver for Nonlinear MPC via Temporal Decomposition",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "process"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.13480",
+      "published": "2026-10-09T12:13:21Z"
+    },
+    "2610.14234": {
+      "title": "UGME: A python package for non-Markovian protein folding dynamics",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.14234",
+      "published": "2026-10-09T18:50:46Z"
+    },
+    "2610.14549": {
+      "title": "Active Neural Matter: A Finite-Window Response Framework for Physical Systems and Distributed AI Workflows",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.14549",
+      "published": "2026-10-10T04:15:06Z"
+    },
+    "2610.14719": {
+      "title": "Amortised Global Sensitivity Analysis of Pharmacokinetic models for Simulated Clinical Trials",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-10; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.14719",
+      "published": "2026-10-10T08:40:08Z"
+    },
+    "2610.14493": {
+      "title": "A Gated Catchment Hydrology Model (GCHM) for Physically-Interpretable Rainfall-Evapotranspiration-Runoff Simulation Across Diverse Hydroclimatic Regimes",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "hydrology"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-10; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.14493",
+      "published": "2026-10-10T02:39:58Z"
+    },
+    "2610.14449": {
+      "title": "Jevolution: A Framework for Studying Communication and Collective Dynamics in AI Agents",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-10; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.14449",
+      "published": "2026-10-10T01:26:29Z"
+    },
+    "2610.15944": {
+      "title": "Self-Adaptive Model-Order Reduction for Shock-Dominated Problems",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "native-sd"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.15944",
+      "published": "2026-10-11T22:05:09Z"
+    },
+    "2610.15414": {
+      "title": "OmniRSI: Taming Latent Diffusion for Unified Multimodal Remote Sensing Image Generation",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.15414",
+      "published": "2026-10-11T07:32:15Z"
+    },
+    "2610.15352": {
+      "title": "Invariant Measures for Interacting Continuous-State Population Models",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-11; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.15352",
+      "published": "2026-10-11T05:23:38Z"
+    },
+    "2610.17340": {
+      "title": "Frequentist and Bayesian population pharmacometrics: similarities, differences, and practical implications",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental",
+        "pharmacokinetic"
+      ],
+      "score": 11,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-12; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.17340",
+      "published": "2026-10-12T19:49:13Z"
+    },
+    "2610.16965": {
+      "title": "Optimal Monte Carlo integration on matrix manifolds",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.16965",
+      "published": "2026-10-12T15:32:42Z"
+    },
+    "2610.16641": {
+      "title": "What Limits Cross-Task Generalization in World Action Models?",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.16641",
+      "published": "2026-10-12T12:02:51Z"
+    },
+    "2610.16140": {
+      "title": "Large Language Model Assisted Transportation Planning through a Differentiable User Equilibrium Layer",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.16140",
+      "published": "2026-10-12T03:59:40Z"
+    },
+    "2610.16748": {
+      "title": "Sharp Thresholds for Linear Determinacy and Zero Wave Speed in Lotka-Volterra Competition-Diffusion Systems",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.16748",
+      "published": "2026-10-12T13:16:40Z"
+    },
+    "2610.16714": {
+      "title": "Forecasting carbon-risk hotspots ahead of the extreme 2026 El Niño",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "climate"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.16714",
+      "published": "2026-10-12T12:48:36Z"
+    },
+    "2610.17354": {
+      "title": "MID: Mask-Image Distributional Divergence for Evaluating Medical Image Segmentation",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.17354",
+      "published": "2026-10-12T20:12:33Z"
+    },
+    "2610.18563": {
+      "title": "Shadow Pricing in Transient Stability-Constrained Optimal Power Flow",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-13; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.18563",
+      "published": "2026-10-13T15:33:00Z"
+    },
+    "2610.18237": {
+      "title": "Autonomous optomechanical Maxwell Demon engine",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "native-sd"
+      ],
+      "score": 8,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.18237",
+      "published": "2026-10-13T12:06:22Z"
+    },
+    "2610.19058": {
+      "title": "Conformalized Physics-Informed Weak Regression for Parameter Estimation in Epidemic Models",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.19058",
+      "published": "2026-10-13T18:55:22Z"
+    },
+    "2610.18244": {
+      "title": "An efficient and flexible generalization of transit compartment models for delayed biological processes",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental",
+        "pharmacokinetic"
+      ],
+      "score": 14,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-13; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.18244",
+      "published": "2026-10-13T12:09:51Z"
+    },
+    "2610.19279": {
+      "title": "Dimension-Free Scaling Laws for Size Generalization: An Exponential Separation",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.19279",
+      "published": "2026-10-13T22:55:32Z"
+    },
+    "2610.18948": {
+      "title": "Limits of Statistical Assurance for Embodied and Agentic AI under Adaptive Adversaries",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.18948",
+      "published": "2026-10-13T15:49:55Z"
+    },
+    "2610.18502": {
+      "title": "Two-level additive Schwarz preconditioners with GDSW coarse spaces for high-order discretizations in 2D",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.18502",
+      "published": "2026-10-13T14:56:22Z"
+    },
+    "2610.18290": {
+      "title": "On Over-Conservatism Under Low-Probability Extreme Events: A KL-Regularized Wasserstein Distributionally Robust Planning Method",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-13; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.18290",
+      "published": "2026-10-13T12:39:04Z"
+    },
+    "2610.18087": {
+      "title": "Computational framework NetBiF predicts and classifies steady-state bifurcations in biochemical systems via reaction network structure",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.18087",
+      "published": "2026-10-13T10:08:35Z"
+    },
+    "2610.18014": {
+      "title": "LatentRemedy: Efficient Remedy For Non-Prefix KV Cache Reuse in Multi-Agent Systems",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.18014",
+      "published": "2026-10-13T09:12:45Z"
+    },
+    "2610.20408": {
+      "title": "Two Perfect One-Factorizations of $K_{92}$",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.20408",
+      "published": "2026-10-14T16:08:12Z"
+    },
+    "2610.20371": {
+      "title": "Continued fractions and passive ladder networks for acoustic impedances: the baffled piston and the horn",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.20371",
+      "published": "2026-10-14T15:42:16Z"
+    },
+    "2610.20098": {
+      "title": "Predicting future insurance markets: Simulation of technology adoption paths with a Bayesian Bass model",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "diffusion"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.20098",
+      "published": "2026-10-14T12:34:18Z"
+    },
+    "2610.19389": {
+      "title": "Physical Processes Driving Year-to-Year Surface Temperature Variability Changes in a Warming Climate",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "climate"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-14; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.19389",
+      "published": "2026-10-14T01:33:45Z"
+    },
+    "2611.14538": {
+      "title": "A Hidden Markov Analysis of Wet-Weather Tyre Crossover in Formula One",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2611.14538",
+      "published": "2026-10-14T04:27:42Z"
+    },
+    "2610.22044": {
+      "title": "Interaction of Sustained Vortex Shedding with a Phononic Subsurface: Effect of Positioning and Resonant Characteristics",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-15; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.22044",
+      "published": "2026-10-15T15:14:23Z"
+    },
+    "2610.22022": {
+      "title": "Evaluating Proposed Spatiotemporal Matching for Scope 2 Market-based Accounting: emissions, cost, and policy tradeoffs for hourly matching and tighter geographic constraints",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.22022",
+      "published": "2026-10-15T15:02:52Z"
+    },
+    "2610.22183": {
+      "title": "Fixed-Point Abundances and the Onset of Extinctions in Multispecies Lotka-Volterra Ecosystems",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.22183",
+      "published": "2026-10-15T16:36:46Z"
+    },
+    "2610.21079": {
+      "title": "Reliability and Preventive Maintenance for Multivariate Gamma Degradation with Shared Random Effects and Cumulative Environmental Shock Damage",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 10,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-15; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.21079",
+      "published": "2026-10-15T01:33:02Z"
     }
   }
 }
