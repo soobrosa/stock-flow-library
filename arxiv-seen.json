@@ -3030,6 +3030,442 @@
       "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
       "url": "https://arxiv.org/abs/2610.40311",
       "published": "2026-10-29T15:49:48Z"
+    },
+    "2610.23095": {
+      "title": "Time-optimal vaccination in state-dependent SIR models: a single switch criterion and numerical examples outside its regime",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-16; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.23095",
+      "published": "2026-10-16T08:07:07Z"
+    },
+    "2610.23557": {
+      "title": "Heterogeneity among and competition between life stages together extend the stability boundary of complex ecological communities",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "cohort",
+        "ecology"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-16; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.23557",
+      "published": "2026-10-16T14:45:38Z"
+    },
+    "2610.23846": {
+      "title": "Identifiability from Moments in Independent Component Analysis Mixture Models",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.23846",
+      "published": "2026-10-16T17:58:07Z"
+    },
+    "2610.23253": {
+      "title": "Critical-state algorithms for lot sizing with all-units discounts and variable inventory bounds",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-16; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.23253",
+      "published": "2026-10-16T10:26:16Z"
+    },
+    "2610.23265": {
+      "title": "ADT: All-Atom Diffusion Tokenizer for 3D Molecular Structures",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.23265",
+      "published": "2026-10-16T10:36:06Z"
+    },
+    "2610.22894": {
+      "title": "Competence-Based Evaluation of Logical Reasoning in Large Language Models",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.22894",
+      "published": "2026-10-16T03:52:17Z"
+    },
+    "2610.22787": {
+      "title": "Filter-Augmented Reinforcement Learning for Battery Fast Charging with State of Health and Plating-Aware Reward Design",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.22787",
+      "published": "2026-10-16T00:55:27Z"
+    },
+    "2610.25499": {
+      "title": "Assessing the AI Readiness of Construction Datasets: A Multidimensional Operational Framework",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.25499",
+      "published": "2026-10-18T19:38:18Z"
+    },
+    "2610.26195": {
+      "title": "Geographic spread of vector borne diseases in periodic heterogeneous environments",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.26195",
+      "published": "2026-10-19T11:24:24Z"
+    },
+    "2610.26054": {
+      "title": "Blame-aware Recomposition for Secure Compilation Proofs of Low-Level Compartment Isolation",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.26054",
+      "published": "2026-10-19T09:16:37Z"
+    },
+    "2610.25971": {
+      "title": "When vector abundance constrains vector-borne transmission: inside epidemic dynamics within a prescribed population",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.25971",
+      "published": "2026-10-19T08:01:50Z"
+    },
+    "2610.26591": {
+      "title": "Coupling Evaporation, Chemical Reactions, and Crystallization: A Population-Balance Framework Applied to Two-Step Perovskite Crystallization",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-19; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.26591",
+      "published": "2026-10-19T15:37:42Z"
+    },
+    "2610.27175": {
+      "title": "Recent progress in the construction of Hadamard matrices",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.27175",
+      "published": "2026-10-19T19:09:58Z"
+    },
+    "2610.26314": {
+      "title": "Reassessing Clean Power 2030 Pathway Using Real Time Records",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.26314",
+      "published": "2026-10-19T12:57:18Z"
+    },
+    "2610.25806": {
+      "title": "Sector-Ring Linear Reservoirs: Sector-Wise Decay-Timescale Allocation With State Reuse Across Candidate Settings",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "hydrology"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.25806",
+      "published": "2026-10-19T05:17:36Z"
+    },
+    "2610.26702": {
+      "title": "Logarithmic corrections and interacting fronts in shifting environments and competition systems",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-19; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.26702",
+      "published": "2026-10-19T16:39:02Z"
+    },
+    "2610.26348": {
+      "title": "Generating integrable systems from an autonomous ordinary differential equation",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.26348",
+      "published": "2026-10-19T13:14:17Z"
+    },
+    "2610.28697": {
+      "title": "System-evolutionary view of RNA presence in living cells",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-20; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.28697",
+      "published": "2026-10-20T11:01:07Z"
+    },
+    "2610.28804": {
+      "title": "Robust Procurement Planning for Community Choice Aggregators: Managing Market Price Uncertainty",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-20; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.28804",
+      "published": "2026-10-20T18:26:28Z"
+    },
+    "2610.28501": {
+      "title": "Improved Approximation for Unsplittable Capacitated Vehicle Routing Using Quota Trees",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.28501",
+      "published": "2026-10-20T16:43:00Z"
+    },
+    "2610.28174": {
+      "title": "Coexistence and extinction in stochastic Lotka--Volterra systems with Volterra--Lyapunov stable interactions",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.28174",
+      "published": "2026-10-20T13:15:27Z"
+    },
+    "2610.27793": {
+      "title": "TerraNostra-Bench: Benchmarking Spatial Downscaling and Temporal Rollout for Global 1-km Land-Use Reconstruction",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.27793",
+      "published": "2026-10-20T07:55:23Z"
+    },
+    "2610.29714": {
+      "title": "Condensation and optimal targeting of repeated forcing in heterogeneous networks",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 10,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-21; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.29714",
+      "published": "2026-10-21T13:26:49Z"
+    },
+    "2610.30135": {
+      "title": "When to retire: the cultural evolution of post-reproductive oblique teaching",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-21; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.30135",
+      "published": "2026-10-21T17:59:47Z"
+    },
+    "2610.30431": {
+      "title": "Modelling Toxin-Induced Intraspecific Personality Variation in Predator-Prey Dynamics",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 12,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-21; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.30431",
+      "published": "2026-10-21T20:38:07Z"
+    },
+    "2610.29888": {
+      "title": "Competitive Lotka-Volterra systems with random catastrophes: invasion fitnesses and reversal of the competitive hierarchy",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 10,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.29888",
+      "published": "2026-10-21T15:31:05Z"
+    },
+    "2610.31706": {
+      "title": "Where the Data End and the Mechanism Begins: Doubly Robust Causal Digital Twins for Treatment Strategies",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.31706",
+      "published": "2026-10-21T21:11:02Z"
+    },
+    "2610.31163": {
+      "title": "Prediction Uncertainty Controlled Computer Model Calibration",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "compartmental",
+        "cohort"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-22; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.31163",
+      "published": "2026-10-22T12:22:01Z"
+    },
+    "2610.31154": {
+      "title": "Generalized modeling reveals stabilizing mechanisms in cross-feeding microbial communities",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-22; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.31154",
+      "published": "2026-10-22T12:11:58Z"
+    },
+    "2610.31113": {
+      "title": "Can AI Co-Design Structures? An AI Agent for Early-Stage Structural Design",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.31113",
+      "published": "2026-10-22T11:27:22Z"
+    },
+    "2610.31097": {
+      "title": "Co-Recursive Semantic Self-Extension: A Mathematical Foundation for Open-Ended Intelligence",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-22; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.31097",
+      "published": "2026-10-22T11:12:17Z"
     }
   }
 }
