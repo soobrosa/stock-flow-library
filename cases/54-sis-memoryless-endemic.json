@@ -1,0 +1,115 @@
+{
+  "case": 54,
+  "domain": "1. Epidemiology / public health",
+  "name": "Memoryless SIS above threshold (Michelitsch et al. Eq. 77, Fig. 6, R0 = 5)",
+  "source": "Michelitsch, Baher, Bestehorn, Nowakowski, Riascos & Collet 2026, 'Stochastic predator-prey compartment model with cyclic and non-cyclic transition pathways and mortality', arXiv:2610.32535v1 (https://arxiv.org/abs/2610.32535); memoryless cyclic SIS special case of system (2): Eq. (74) with exponential t_I reducing to Eq. (77) (Sec. 5.1), S(t) + J(t) = 1, R0 = beta * t0 and S_e = 1/R0 from Eqs. (60), (78) and the Fig. 6 caption; beta = 0.5 (R0 = 5) from the Fig. 6 caption; Weibull alpha = 1, t0 = 10 (exponential t_I, xi_I = 1/t0) from the Fig. 6 caption; initial condition S(0) = 0.6, J(0) = 0.4 read from the Fig. 6 SVG (not stated in text; confirmed by Eq. (78) overlay); RK4 per Sec. 5.1, timestep 0.01 inferred from the plotted sample spacing; see candidate assessment.md",
+  "slug": "54-sis-memoryless-endemic",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 60,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "susceptible",
+      "formula": "0.6",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "infected",
+      "formula": "0.4",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "infection",
+      "formula": "beta * susceptible * infected"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "xi_i * infected"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta",
+      "formula": "0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "t0",
+      "formula": "10"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "xi_i",
+      "formula": "1 / t0"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "basic_reproduction_number",
+      "formula": "beta / xi_i"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "endemic_susceptible",
+      "formula": "1 / basic_reproduction_number"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "susceptible + infected"
+    }
+  ],
+  "flows": [
+    [
+      "susceptible",
+      "infection"
+    ],
+    [
+      "infection",
+      "infected"
+    ],
+    [
+      "infected",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "susceptible"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "susceptible",
+      "finalMin": 0.195,
+      "finalMax": 0.205,
+      "desc": "Fig. 6 / Eq. (78): above threshold the stable endemic state S_e = 1/R0 = 0.2 is approached; digitized S(60) = 0.2000 (analytical) and 0.2015 (Monte Carlo-RK4)"
+    },
+    {
+      "variable": "infected",
+      "finalMin": 0.795,
+      "finalMax": 0.805,
+      "desc": "J(inf) = J_e = 1 - 1/R0 = 0.8 for R0 > 1 (Sec. 5.1, after Eq. (78))"
+    },
+    {
+      "variable": "basic_reproduction_number",
+      "finalMin": 4.99,
+      "finalMax": 5.01,
+      "desc": "Fig. 6 caption: R0 = beta * t0 = 5 for beta = 0.5"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 0.9999,
+      "finalMax": 1.0001,
+      "desc": "S(t) + J(t) = 1 for all t (Sec. 5.1, below Eq. (74))"
+    }
+  ]
+}
