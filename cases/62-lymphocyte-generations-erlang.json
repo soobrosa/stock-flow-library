@@ -1,0 +1,1518 @@
+{
+  "case": 62,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "Lymphocyte generation dynamics, OT-I cells, Erlang transit-compartment generation times (Belluccini et al. Eq. 6 Erlang case, Table 2, Fig. 3B)",
+  "source": "Belluccini, van Dorp, Huang, Cochrane, Hamis & Cassidy 2026, arXiv:2610.18244v1 (https://arxiv.org/abs/2610.18244); Section 2.3.2 lymphocyte generation model, Erlang (transit compartment) special case of Eq. (6) (a_G,i = lambda_G for all i, Belluccini et al. 2022 model), M_G from Eq. (7), death mu_G = alpha*G (Sec. 2.4.2), all cells initially in T_0,1; OT-I Erlang best fit from Table 2: C0 = 10^4.7 cells, alpha = 10^-3.1 /hr, tau_G=0 = 52.9 h (sigma^2 = 1.4e3 h^2), tau_G>0 = 46.8 h (sigma^2 = 729 h^2); horizon 0..168 h = OT-I data to day 7 (Sec. 2.2.2). INFERRED: integer stage counts N0 = 2 and N = 3 recovered as tau^2/sigma^2 = 1.999 and 3.004 (Table 2 reports tau, sigma^2 but not N0, N); lambda_0 = N0/tau_G=0, lambda = N/tau_G>0 per the Table 2 caption; generations truncated at G = 12; Fig. 3B '5+' panel = sum of generations 5..12; solver/step not stated (MATLAB), fixed-step rk4 at dt = 0.05 h inferred. Checks read from Fig. 3B blue curves at t = 168 h; see candidate assessment.md",
+  "slug": "62-lymphocyte-generations-erlang",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 168,
+    "timeStep": 0.05,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "gen0_stage1",
+      "formula": "10 ^ 4.7",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen0_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen1_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen1_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen1_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen2_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen2_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen2_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen3_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen3_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen3_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen4_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen4_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen4_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen5_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen5_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen5_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen6_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen6_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen6_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen7_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen7_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen7_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen8_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen8_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen8_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen9_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen9_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen9_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen10_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen10_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen10_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen11_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen11_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen11_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen12_stage1",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen12_stage2",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "gen12_stage3",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen0_progress1",
+      "formula": "lambda_0 * gen0_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen0_death1",
+      "formula": "mu_g0 * gen0_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen0_death2",
+      "formula": "mu_g0 * gen0_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen0_division",
+      "formula": "lambda_0 * gen0_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen0_second_daughter",
+      "formula": "lambda_0 * gen0_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen1_progress1",
+      "formula": "lambda_g * gen1_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen1_death1",
+      "formula": "mu_g1 * gen1_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen1_progress2",
+      "formula": "lambda_g * gen1_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen1_death2",
+      "formula": "mu_g1 * gen1_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen1_death3",
+      "formula": "mu_g1 * gen1_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen1_division",
+      "formula": "lambda_g * gen1_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen1_second_daughter",
+      "formula": "lambda_g * gen1_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen2_progress1",
+      "formula": "lambda_g * gen2_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen2_death1",
+      "formula": "mu_g2 * gen2_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen2_progress2",
+      "formula": "lambda_g * gen2_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen2_death2",
+      "formula": "mu_g2 * gen2_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen2_death3",
+      "formula": "mu_g2 * gen2_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen2_division",
+      "formula": "lambda_g * gen2_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen2_second_daughter",
+      "formula": "lambda_g * gen2_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen3_progress1",
+      "formula": "lambda_g * gen3_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen3_death1",
+      "formula": "mu_g3 * gen3_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen3_progress2",
+      "formula": "lambda_g * gen3_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen3_death2",
+      "formula": "mu_g3 * gen3_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen3_death3",
+      "formula": "mu_g3 * gen3_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen3_division",
+      "formula": "lambda_g * gen3_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen3_second_daughter",
+      "formula": "lambda_g * gen3_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen4_progress1",
+      "formula": "lambda_g * gen4_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen4_death1",
+      "formula": "mu_g4 * gen4_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen4_progress2",
+      "formula": "lambda_g * gen4_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen4_death2",
+      "formula": "mu_g4 * gen4_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen4_death3",
+      "formula": "mu_g4 * gen4_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen4_division",
+      "formula": "lambda_g * gen4_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen4_second_daughter",
+      "formula": "lambda_g * gen4_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen5_progress1",
+      "formula": "lambda_g * gen5_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen5_death1",
+      "formula": "mu_g5 * gen5_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen5_progress2",
+      "formula": "lambda_g * gen5_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen5_death2",
+      "formula": "mu_g5 * gen5_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen5_death3",
+      "formula": "mu_g5 * gen5_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen5_division",
+      "formula": "lambda_g * gen5_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen5_second_daughter",
+      "formula": "lambda_g * gen5_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen6_progress1",
+      "formula": "lambda_g * gen6_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen6_death1",
+      "formula": "mu_g6 * gen6_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen6_progress2",
+      "formula": "lambda_g * gen6_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen6_death2",
+      "formula": "mu_g6 * gen6_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen6_death3",
+      "formula": "mu_g6 * gen6_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen6_division",
+      "formula": "lambda_g * gen6_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen6_second_daughter",
+      "formula": "lambda_g * gen6_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen7_progress1",
+      "formula": "lambda_g * gen7_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen7_death1",
+      "formula": "mu_g7 * gen7_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen7_progress2",
+      "formula": "lambda_g * gen7_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen7_death2",
+      "formula": "mu_g7 * gen7_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen7_death3",
+      "formula": "mu_g7 * gen7_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen7_division",
+      "formula": "lambda_g * gen7_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen7_second_daughter",
+      "formula": "lambda_g * gen7_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen8_progress1",
+      "formula": "lambda_g * gen8_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen8_death1",
+      "formula": "mu_g8 * gen8_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen8_progress2",
+      "formula": "lambda_g * gen8_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen8_death2",
+      "formula": "mu_g8 * gen8_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen8_death3",
+      "formula": "mu_g8 * gen8_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen8_division",
+      "formula": "lambda_g * gen8_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen8_second_daughter",
+      "formula": "lambda_g * gen8_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen9_progress1",
+      "formula": "lambda_g * gen9_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen9_death1",
+      "formula": "mu_g9 * gen9_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen9_progress2",
+      "formula": "lambda_g * gen9_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen9_death2",
+      "formula": "mu_g9 * gen9_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen9_death3",
+      "formula": "mu_g9 * gen9_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen9_division",
+      "formula": "lambda_g * gen9_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen9_second_daughter",
+      "formula": "lambda_g * gen9_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen10_progress1",
+      "formula": "lambda_g * gen10_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen10_death1",
+      "formula": "mu_g10 * gen10_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen10_progress2",
+      "formula": "lambda_g * gen10_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen10_death2",
+      "formula": "mu_g10 * gen10_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen10_death3",
+      "formula": "mu_g10 * gen10_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen10_division",
+      "formula": "lambda_g * gen10_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen10_second_daughter",
+      "formula": "lambda_g * gen10_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen11_progress1",
+      "formula": "lambda_g * gen11_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen11_death1",
+      "formula": "mu_g11 * gen11_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen11_progress2",
+      "formula": "lambda_g * gen11_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen11_death2",
+      "formula": "mu_g11 * gen11_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen11_death3",
+      "formula": "mu_g11 * gen11_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen11_division",
+      "formula": "lambda_g * gen11_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen11_second_daughter",
+      "formula": "lambda_g * gen11_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen12_progress1",
+      "formula": "lambda_g * gen12_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen12_death1",
+      "formula": "mu_g12 * gen12_stage1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen12_progress2",
+      "formula": "lambda_g * gen12_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen12_death2",
+      "formula": "mu_g12 * gen12_stage2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen12_death3",
+      "formula": "mu_g12 * gen12_stage3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "gen12_division",
+      "formula": "lambda_g * gen12_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha",
+      "formula": "10 ^ (-3.1)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g0",
+      "formula": "alpha * 0"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g1",
+      "formula": "alpha * 1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g2",
+      "formula": "alpha * 2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g3",
+      "formula": "alpha * 3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g4",
+      "formula": "alpha * 4"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g5",
+      "formula": "alpha * 5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g6",
+      "formula": "alpha * 6"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g7",
+      "formula": "alpha * 7"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g8",
+      "formula": "alpha * 8"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g9",
+      "formula": "alpha * 9"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g10",
+      "formula": "alpha * 10"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g11",
+      "formula": "alpha * 11"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu_g12",
+      "formula": "alpha * 12"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "n_stages_g0",
+      "formula": "2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "tau_g0",
+      "formula": "52.9"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "lambda_0",
+      "formula": "n_stages_g0 / tau_g0"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "n_stages_g",
+      "formula": "3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "tau_g",
+      "formula": "46.8"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "lambda_g",
+      "formula": "n_stages_g / tau_g"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen0_mean_duration",
+      "formula": "n_stages_g0 / lambda_0"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen0_duration_variance",
+      "formula": "n_stages_g0 / lambda_0 ^ 2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "later_mean_duration",
+      "formula": "n_stages_g / lambda_g"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "later_duration_variance",
+      "formula": "n_stages_g / lambda_g ^ 2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen0_cells",
+      "formula": "gen0_stage1 + gen0_stage2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen1_cells",
+      "formula": "gen1_stage1 + gen1_stage2 + gen1_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen2_cells",
+      "formula": "gen2_stage1 + gen2_stage2 + gen2_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen3_cells",
+      "formula": "gen3_stage1 + gen3_stage2 + gen3_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen4_cells",
+      "formula": "gen4_stage1 + gen4_stage2 + gen4_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen5_cells",
+      "formula": "gen5_stage1 + gen5_stage2 + gen5_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen6_cells",
+      "formula": "gen6_stage1 + gen6_stage2 + gen6_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen7_cells",
+      "formula": "gen7_stage1 + gen7_stage2 + gen7_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen8_cells",
+      "formula": "gen8_stage1 + gen8_stage2 + gen8_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen9_cells",
+      "formula": "gen9_stage1 + gen9_stage2 + gen9_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen10_cells",
+      "formula": "gen10_stage1 + gen10_stage2 + gen10_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen11_cells",
+      "formula": "gen11_stage1 + gen11_stage2 + gen11_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen12_cells",
+      "formula": "gen12_stage1 + gen12_stage2 + gen12_stage3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gen5plus_cells",
+      "formula": "gen5_cells + gen6_cells + gen7_cells + gen8_cells + gen9_cells + gen10_cells + gen11_cells + gen12_cells"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_cells",
+      "formula": "gen0_cells + gen1_cells + gen2_cells + gen3_cells + gen4_cells + gen5_cells + gen6_cells + gen7_cells + gen8_cells + gen9_cells + gen10_cells + gen11_cells + gen12_cells"
+    }
+  ],
+  "flows": [
+    [
+      "gen0_stage1",
+      "gen0_progress1"
+    ],
+    [
+      "gen0_progress1",
+      "gen0_stage2"
+    ],
+    [
+      "gen0_stage1",
+      "gen0_death1"
+    ],
+    [
+      "gen0_stage2",
+      "gen0_death2"
+    ],
+    [
+      "gen0_stage2",
+      "gen0_division"
+    ],
+    [
+      "gen0_division",
+      "gen1_stage1"
+    ],
+    [
+      "gen0_second_daughter",
+      "gen1_stage1"
+    ],
+    [
+      "gen1_stage1",
+      "gen1_progress1"
+    ],
+    [
+      "gen1_progress1",
+      "gen1_stage2"
+    ],
+    [
+      "gen1_stage1",
+      "gen1_death1"
+    ],
+    [
+      "gen1_stage2",
+      "gen1_progress2"
+    ],
+    [
+      "gen1_progress2",
+      "gen1_stage3"
+    ],
+    [
+      "gen1_stage2",
+      "gen1_death2"
+    ],
+    [
+      "gen1_stage3",
+      "gen1_death3"
+    ],
+    [
+      "gen1_stage3",
+      "gen1_division"
+    ],
+    [
+      "gen1_division",
+      "gen2_stage1"
+    ],
+    [
+      "gen1_second_daughter",
+      "gen2_stage1"
+    ],
+    [
+      "gen2_stage1",
+      "gen2_progress1"
+    ],
+    [
+      "gen2_progress1",
+      "gen2_stage2"
+    ],
+    [
+      "gen2_stage1",
+      "gen2_death1"
+    ],
+    [
+      "gen2_stage2",
+      "gen2_progress2"
+    ],
+    [
+      "gen2_progress2",
+      "gen2_stage3"
+    ],
+    [
+      "gen2_stage2",
+      "gen2_death2"
+    ],
+    [
+      "gen2_stage3",
+      "gen2_death3"
+    ],
+    [
+      "gen2_stage3",
+      "gen2_division"
+    ],
+    [
+      "gen2_division",
+      "gen3_stage1"
+    ],
+    [
+      "gen2_second_daughter",
+      "gen3_stage1"
+    ],
+    [
+      "gen3_stage1",
+      "gen3_progress1"
+    ],
+    [
+      "gen3_progress1",
+      "gen3_stage2"
+    ],
+    [
+      "gen3_stage1",
+      "gen3_death1"
+    ],
+    [
+      "gen3_stage2",
+      "gen3_progress2"
+    ],
+    [
+      "gen3_progress2",
+      "gen3_stage3"
+    ],
+    [
+      "gen3_stage2",
+      "gen3_death2"
+    ],
+    [
+      "gen3_stage3",
+      "gen3_death3"
+    ],
+    [
+      "gen3_stage3",
+      "gen3_division"
+    ],
+    [
+      "gen3_division",
+      "gen4_stage1"
+    ],
+    [
+      "gen3_second_daughter",
+      "gen4_stage1"
+    ],
+    [
+      "gen4_stage1",
+      "gen4_progress1"
+    ],
+    [
+      "gen4_progress1",
+      "gen4_stage2"
+    ],
+    [
+      "gen4_stage1",
+      "gen4_death1"
+    ],
+    [
+      "gen4_stage2",
+      "gen4_progress2"
+    ],
+    [
+      "gen4_progress2",
+      "gen4_stage3"
+    ],
+    [
+      "gen4_stage2",
+      "gen4_death2"
+    ],
+    [
+      "gen4_stage3",
+      "gen4_death3"
+    ],
+    [
+      "gen4_stage3",
+      "gen4_division"
+    ],
+    [
+      "gen4_division",
+      "gen5_stage1"
+    ],
+    [
+      "gen4_second_daughter",
+      "gen5_stage1"
+    ],
+    [
+      "gen5_stage1",
+      "gen5_progress1"
+    ],
+    [
+      "gen5_progress1",
+      "gen5_stage2"
+    ],
+    [
+      "gen5_stage1",
+      "gen5_death1"
+    ],
+    [
+      "gen5_stage2",
+      "gen5_progress2"
+    ],
+    [
+      "gen5_progress2",
+      "gen5_stage3"
+    ],
+    [
+      "gen5_stage2",
+      "gen5_death2"
+    ],
+    [
+      "gen5_stage3",
+      "gen5_death3"
+    ],
+    [
+      "gen5_stage3",
+      "gen5_division"
+    ],
+    [
+      "gen5_division",
+      "gen6_stage1"
+    ],
+    [
+      "gen5_second_daughter",
+      "gen6_stage1"
+    ],
+    [
+      "gen6_stage1",
+      "gen6_progress1"
+    ],
+    [
+      "gen6_progress1",
+      "gen6_stage2"
+    ],
+    [
+      "gen6_stage1",
+      "gen6_death1"
+    ],
+    [
+      "gen6_stage2",
+      "gen6_progress2"
+    ],
+    [
+      "gen6_progress2",
+      "gen6_stage3"
+    ],
+    [
+      "gen6_stage2",
+      "gen6_death2"
+    ],
+    [
+      "gen6_stage3",
+      "gen6_death3"
+    ],
+    [
+      "gen6_stage3",
+      "gen6_division"
+    ],
+    [
+      "gen6_division",
+      "gen7_stage1"
+    ],
+    [
+      "gen6_second_daughter",
+      "gen7_stage1"
+    ],
+    [
+      "gen7_stage1",
+      "gen7_progress1"
+    ],
+    [
+      "gen7_progress1",
+      "gen7_stage2"
+    ],
+    [
+      "gen7_stage1",
+      "gen7_death1"
+    ],
+    [
+      "gen7_stage2",
+      "gen7_progress2"
+    ],
+    [
+      "gen7_progress2",
+      "gen7_stage3"
+    ],
+    [
+      "gen7_stage2",
+      "gen7_death2"
+    ],
+    [
+      "gen7_stage3",
+      "gen7_death3"
+    ],
+    [
+      "gen7_stage3",
+      "gen7_division"
+    ],
+    [
+      "gen7_division",
+      "gen8_stage1"
+    ],
+    [
+      "gen7_second_daughter",
+      "gen8_stage1"
+    ],
+    [
+      "gen8_stage1",
+      "gen8_progress1"
+    ],
+    [
+      "gen8_progress1",
+      "gen8_stage2"
+    ],
+    [
+      "gen8_stage1",
+      "gen8_death1"
+    ],
+    [
+      "gen8_stage2",
+      "gen8_progress2"
+    ],
+    [
+      "gen8_progress2",
+      "gen8_stage3"
+    ],
+    [
+      "gen8_stage2",
+      "gen8_death2"
+    ],
+    [
+      "gen8_stage3",
+      "gen8_death3"
+    ],
+    [
+      "gen8_stage3",
+      "gen8_division"
+    ],
+    [
+      "gen8_division",
+      "gen9_stage1"
+    ],
+    [
+      "gen8_second_daughter",
+      "gen9_stage1"
+    ],
+    [
+      "gen9_stage1",
+      "gen9_progress1"
+    ],
+    [
+      "gen9_progress1",
+      "gen9_stage2"
+    ],
+    [
+      "gen9_stage1",
+      "gen9_death1"
+    ],
+    [
+      "gen9_stage2",
+      "gen9_progress2"
+    ],
+    [
+      "gen9_progress2",
+      "gen9_stage3"
+    ],
+    [
+      "gen9_stage2",
+      "gen9_death2"
+    ],
+    [
+      "gen9_stage3",
+      "gen9_death3"
+    ],
+    [
+      "gen9_stage3",
+      "gen9_division"
+    ],
+    [
+      "gen9_division",
+      "gen10_stage1"
+    ],
+    [
+      "gen9_second_daughter",
+      "gen10_stage1"
+    ],
+    [
+      "gen10_stage1",
+      "gen10_progress1"
+    ],
+    [
+      "gen10_progress1",
+      "gen10_stage2"
+    ],
+    [
+      "gen10_stage1",
+      "gen10_death1"
+    ],
+    [
+      "gen10_stage2",
+      "gen10_progress2"
+    ],
+    [
+      "gen10_progress2",
+      "gen10_stage3"
+    ],
+    [
+      "gen10_stage2",
+      "gen10_death2"
+    ],
+    [
+      "gen10_stage3",
+      "gen10_death3"
+    ],
+    [
+      "gen10_stage3",
+      "gen10_division"
+    ],
+    [
+      "gen10_division",
+      "gen11_stage1"
+    ],
+    [
+      "gen10_second_daughter",
+      "gen11_stage1"
+    ],
+    [
+      "gen11_stage1",
+      "gen11_progress1"
+    ],
+    [
+      "gen11_progress1",
+      "gen11_stage2"
+    ],
+    [
+      "gen11_stage1",
+      "gen11_death1"
+    ],
+    [
+      "gen11_stage2",
+      "gen11_progress2"
+    ],
+    [
+      "gen11_progress2",
+      "gen11_stage3"
+    ],
+    [
+      "gen11_stage2",
+      "gen11_death2"
+    ],
+    [
+      "gen11_stage3",
+      "gen11_death3"
+    ],
+    [
+      "gen11_stage3",
+      "gen11_division"
+    ],
+    [
+      "gen11_division",
+      "gen12_stage1"
+    ],
+    [
+      "gen11_second_daughter",
+      "gen12_stage1"
+    ],
+    [
+      "gen12_stage1",
+      "gen12_progress1"
+    ],
+    [
+      "gen12_progress1",
+      "gen12_stage2"
+    ],
+    [
+      "gen12_stage1",
+      "gen12_death1"
+    ],
+    [
+      "gen12_stage2",
+      "gen12_progress2"
+    ],
+    [
+      "gen12_progress2",
+      "gen12_stage3"
+    ],
+    [
+      "gen12_stage2",
+      "gen12_death2"
+    ],
+    [
+      "gen12_stage3",
+      "gen12_death3"
+    ],
+    [
+      "gen12_stage3",
+      "gen12_division"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "gen0_cells",
+      "finalMin": 0,
+      "finalMax": 3800.0,
+      "desc": "Fig. 3B OT-I generation 0 panel, blue (Erlang) model fit at t = 168 h: about 1.1e3, at the one-pixel axis floor (1 px = 840 cells); range = digitized value +/- read error, times [0.80, 1.23] for the Table 2 rounding of C0 = 10^4.7 (+/-0.05 dex, enters linearly) and alpha = 10^-3.1 (+/-0.05 dex)"
+    },
+    {
+      "variable": "gen1_cells",
+      "finalMin": 4700.0,
+      "finalMax": 12200.0,
+      "desc": "Fig. 3B OT-I generation 1 panel, blue (Erlang) model fit at t = 168 h: 7.9e3; range = digitized value +/- read error, times [0.80, 1.23] for the Table 2 rounding of C0 = 10^4.7 (+/-0.05 dex, enters linearly) and alpha = 10^-3.1 (+/-0.05 dex)"
+    },
+    {
+      "variable": "gen2_cells",
+      "finalMin": 33800.0,
+      "finalMax": 56900.0,
+      "desc": "Fig. 3B OT-I generation 2 panel, blue (Erlang) model fit at t = 168 h: 4.43e4; range = digitized value +/- read error, times [0.80, 1.23] for the Table 2 rounding of C0 = 10^4.7 (+/-0.05 dex, enters linearly) and alpha = 10^-3.1 (+/-0.05 dex)"
+    },
+    {
+      "variable": "gen3_cells",
+      "finalMin": 93700.0,
+      "finalMax": 149000.0,
+      "desc": "Fig. 3B OT-I generation 3 panel, blue (Erlang) model fit at t = 168 h: 1.191e5; range = digitized value +/- read error, times [0.80, 1.23] for the Table 2 rounding of C0 = 10^4.7 (+/-0.05 dex, enters linearly) and alpha = 10^-3.1 (+/-0.05 dex)"
+    },
+    {
+      "variable": "gen4_cells",
+      "finalMin": 129000.0,
+      "finalMax": 203300.0,
+      "desc": "Fig. 3B OT-I generation 4 panel, blue (Erlang) model fit at t = 168 h: 1.633e5; range = digitized value +/- read error, times [0.80, 1.23] for the Table 2 rounding of C0 = 10^4.7 (+/-0.05 dex, enters linearly) and alpha = 10^-3.1 (+/-0.05 dex)"
+    },
+    {
+      "variable": "gen5plus_cells",
+      "finalMin": 148800.0,
+      "finalMax": 246000.0,
+      "desc": "Fig. 3B OT-I generation 5+ panel, blue (Erlang) model fit at t = 168 h: 1.91e5-1.95e5 (steep end of curve); range = digitized value +/- read error, times [0.80, 1.23] for the Table 2 rounding of C0 = 10^4.7 (+/-0.05 dex, enters linearly) and alpha = 10^-3.1 (+/-0.05 dex)"
+    },
+    {
+      "variable": "gen0_mean_duration",
+      "finalMin": 52.89,
+      "finalMax": 52.91,
+      "desc": "Table 2: tau_G=0 = 52.9 h (Erlang mean N0/lambda_0)"
+    },
+    {
+      "variable": "gen0_duration_variance",
+      "finalMin": 1350,
+      "finalMax": 1450,
+      "desc": "Table 2: sigma^2_G=0 = 1.4e3 h^2 (Erlang variance N0/lambda_0^2 = 1399.2 with N0 = 2; 2-significant-figure rounding)"
+    },
+    {
+      "variable": "later_mean_duration",
+      "finalMin": 46.79,
+      "finalMax": 46.81,
+      "desc": "Table 2: tau_G>0 = 46.8 h (Erlang mean N/lambda)"
+    },
+    {
+      "variable": "later_duration_variance",
+      "finalMin": 725,
+      "finalMax": 735,
+      "desc": "Table 2: sigma^2_G>0 = 729 h^2 (Erlang variance N/lambda^2 = 730.1 with N = 3; rounding of tau)"
+    }
+  ]
+}

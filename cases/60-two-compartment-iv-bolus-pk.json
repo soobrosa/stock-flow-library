@@ -1,0 +1,183 @@
+{
+  "case": 60,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "Two-compartment IV bolus pharmacokinetics, population-typical subject (Cochrane et al. Eq. 13, simulation study)",
+  "slug": "60-two-compartment-iv-bolus-pk",
+  "source": "Cochrane, Wen, Yang, Cassidy & Hamis 2026, 'Frequentist and Bayesian population pharmacometrics: similarities, differences, and practical implications', arXiv:2610.17340v1 (https://arxiv.org/abs/2610.17340). Structure: two-compartment ODEs Eq. (13a,b) with rate constants from Appendix A (k10 = CL/VC, k12 = Q1/VC, k21 = Q1/VP1), concentration output Eq. (20) y = Ac/VC. Values from Methods, 'Simulated data': single IV bolus Ac(0) = 100 mg, A1(0) = 0 mg, Rin(t) = 0; typical population values (theta_CL, theta_VC, theta_Q1, theta_VP1) = (2.5 L/min, 5.5 L, 1.5 L/min, 9.5 L). The recipe is the population-typical subject (all random effects eta = 0, Eq. 19); IIV, residual error (Eq. 21) and inference are out of scope. NOT IN THE PAPER: the 0..24 min horizon is the last sampling time of the authors' published N = 10 schedule (0.25, 0.5, 1, 2, 4, 6, 8, 12, 18, 24 min; github.com/jodie-c/freq-bayes-poppk, simulation-study/R/01_model_defs.R); the paper solves the bolus in closed form (biexponential), so the fixed-step rk4 at dt = 0.01 min is inferred; the drug_eliminated stock is an added accounting stock (the paper's elimination k10*Ac leaves the system) used only for the mass-balance check. See candidate assessment.md",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 24,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "drug_in_central",
+      "formula": "100",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "drug_in_peripheral",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "drug_eliminated",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "dosing_input",
+      "formula": "input_rate"
+    },
+    {
+      "type": "FlowRate",
+      "name": "distribution",
+      "formula": "k12 * drug_in_central"
+    },
+    {
+      "type": "FlowRate",
+      "name": "redistribution",
+      "formula": "k21 * drug_in_peripheral"
+    },
+    {
+      "type": "FlowRate",
+      "name": "elimination",
+      "formula": "k10 * drug_in_central"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "input_rate",
+      "formula": "0"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "clearance",
+      "formula": "2.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "central_volume",
+      "formula": "5.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "intercompartmental_clearance",
+      "formula": "1.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "peripheral_volume",
+      "formula": "9.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "k10",
+      "formula": "clearance / central_volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "k12",
+      "formula": "intercompartmental_clearance / central_volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "k21",
+      "formula": "intercompartmental_clearance / peripheral_volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "central_concentration",
+      "formula": "drug_in_central / central_volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_drug_accounted",
+      "formula": "drug_in_central + drug_in_peripheral + drug_eliminated"
+    }
+  ],
+  "flows": [
+    [
+      "dosing_input",
+      "drug_in_central"
+    ],
+    [
+      "drug_in_central",
+      "distribution"
+    ],
+    [
+      "distribution",
+      "drug_in_peripheral"
+    ],
+    [
+      "drug_in_peripheral",
+      "redistribution"
+    ],
+    [
+      "redistribution",
+      "drug_in_central"
+    ],
+    [
+      "drug_in_central",
+      "elimination"
+    ],
+    [
+      "elimination",
+      "drug_eliminated"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "central_concentration",
+      "finalMin": 0.19,
+      "finalMax": 0.21,
+      "desc": "Closed-form biexponential solution of Eq. (13) for a single bolus, as stated in Methods 'Simulated data' (also the authors' conc_2cpt): C(t) = A e^(-alpha t) + B e^(-beta t) with alpha = 0.7949/min, beta = 0.0903/min, A = 16.437 mg/L, B = 1.7445 mg/L, so C(24 min) = 0.1998 mg/L, in the terminal phase (t1/2,beta = 7.68 min)"
+    },
+    {
+      "variable": "drug_in_central",
+      "finalMin": 1.05,
+      "finalMax": 1.15,
+      "desc": "Eq. (20) inverted: Ac(24) = VC * C(24) = 5.5 L * 0.1998 mg/L = 1.099 mg (closed form of Eq. 13)"
+    },
+    {
+      "variable": "drug_in_peripheral",
+      "finalMin": 4.3,
+      "finalMax": 4.56,
+      "desc": "Closed form of Eq. (13b): A1(t) = Dose k12/(alpha - beta) (e^(-beta t) - e^(-alpha t)) = 4.433 mg at t = 24 min; the peripheral compartment holds most of the remaining drug in the terminal phase"
+    },
+    {
+      "variable": "drug_eliminated",
+      "finalMin": 94.2,
+      "finalMax": 94.7,
+      "desc": "Mass balance of Eq. (13) with Rin = 0: Dose - Ac(24) - A1(24) = 100 - 1.099 - 4.433 = 94.47 mg eliminated by 24 min"
+    },
+    {
+      "variable": "total_drug_accounted",
+      "finalMin": 99.99,
+      "finalMax": 100.01,
+      "desc": "Eq. (13) is closed apart from the k10*Ac elimination; with the accounting stock the 100 mg bolus is conserved"
+    },
+    {
+      "variable": "k10",
+      "finalMin": 0.4545,
+      "finalMax": 0.4546,
+      "desc": "Appendix A: k10 = CL/VC = 2.5/5.5 = 0.45455 per min"
+    },
+    {
+      "variable": "k21",
+      "finalMin": 0.1578,
+      "finalMax": 0.158,
+      "desc": "Appendix A: k21 = Q1/VP1 = 1.5/9.5 = 0.15789 per min"
+    }
+  ]
+}
