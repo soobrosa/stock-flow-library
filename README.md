@@ -18,10 +18,14 @@ or models directly convertible to stocks and flows, curated as build cases for
 - `.github/workflows/arxiv-daily.yml`, `scripts/arxiv_daily.mjs` — daily arXiv discovery:
   14 model-family queries over a rolling 48-hour window, cross-family dedup
   (`arxiv-seen.json`), triage scoring, full-text extraction gate, and a daily report
-  under `reports/arxiv/`. Dispatch the workflow with `backfill_from`/`backfill_to`
-  to walk the archive backward day by day (reports under `reports/arxiv/backfill-*.md`,
-  capped at 30 days per dispatch). Backfill yield so far (Nov 13 – Dec 3, 2026):
-  109 new papers, 10 gate-extractable, 2 promoted into `cases/`.
+  under `reports/arxiv/`. The scheduled run also walks the archive backward one
+  day per day (`--backfill-auto`: next uncovered day before the earliest
+  backfilled date; one sweep per day, capped at ≤3 shortlisted papers, so
+  promoted models stay single-digit daily). Dispatch the workflow with
+  `backfill_from`/`backfill_to` for manual multi-day ranges (capped at 30);
+  reports land in `reports/arxiv/backfill-<day>.md`. Backfill yield so far
+  (Oct 9 – Dec 3, 2026): ~270 new papers, 17 gate-extractable, 11 promoted
+  into `cases/`.
 - `.github/workflows/arxiv-extract.yml`, `scripts/EXTRACTION_PROMPT.md` — LLM extraction
   in CI: after the daily discovery run (or on manual dispatch with a forced arXiv ID),
   a headless droid agent reads the gate-passing papers and transcribes them into

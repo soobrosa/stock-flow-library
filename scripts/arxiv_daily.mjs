@@ -16,11 +16,14 @@
 //   node scripts/arxiv_daily.mjs --dry-run     report to stdout, write nothing
 //   node scripts/arxiv_daily.mjs --from 2026-06-01 --to 2026-12-04   probe
 //   node scripts/arxiv_daily.mjs --backfill 2026-11-20   scan one past day
+//   node scripts/arxiv_daily.mjs --backfill-auto         scan next past day
 //
 // Backfill walks the archive backward day by day: the window is that single
 // day (00:00–23:59 UTC), the report lands in backfill-<day>.md so it never
 // clobbers the rolling daily report, and arxiv-seen.json dedup keeps re-runs
-// idempotent (already-decided papers are never reprocessed).
+// idempotent (already-decided papers are never reprocessed). --backfill-auto
+// picks the day before the earliest backfilled date in index.json — one sweep
+// per day when chained onto the scheduled daily run.
 //
 // Model extraction into cases/ recipes is deliberately NOT automated here:
 // per the plan, candidates stay in candidates/ until a human reviews them,
@@ -427,13 +430,14 @@ function renderReport(ctx) {
 // ---------------------------------------------------------------------------
 
 function parseArgs(argv) {
-  const args = { extract: false, dryRun: false, maxPerDay: 3, from: null, to: null, backfill: null, maxPerFamily: 100, check: [] };
+  const args = { extract: false, dryRun: false, maxPerDay: 3, from: null, to: null, backfill: null, backfillAuto: false, maxPerFamily: 100, check: [] };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--extract') args.extract = true;
     else if (argv[i] === '--dry-run') args.dryRun = true;
     else if (argv[i] === '--from') args.from = argv[++i];
     else if (argv[i] === '--to') args.to = argv[++i];
     else if (argv[i] === '--backfill') args.backfill = argv[++i];
+    else if (argv[i] === '--backfill-auto') args.backfillAuto = true;
     else if (argv[i] === '--max-per-day') args.maxPerDay = Number(argv[++i]);
     else if (argv[i] === '--max-per-family') args.maxPerFamily = Number(argv[++i]);
     else if (argv[i] === '--check') args.check = argv[++i].split(',');
@@ -442,6 +446,9 @@ function parseArgs(argv) {
   if (args.backfill && !/^\d{4}-\d{2}-\d{2}$/.test(args.backfill)) {
     throw new Error(`--backfill expects YYYY-MM-DD, got: ${args.backfill}`);
   }
+  if (args.backfill && args.backfillAuto) {
+    throw new Error('--backfill and --backfill-auto are mutually exclusive');
+  }
   return args;
 }
 
@@ -449,7 +456,25 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const now = new Date();
   const runDate = now.toISOString().slice(0, 10);
-  const backfillDate = args.backfill;
+  let backfillDate = args.backfill;
+  if (args.backfillAuto) {
+    // One sweep per day: walk one day before the earliest backfilled date
+    // recorded in the index (self-tracking; dedup keeps re-runs idempotent,
+    // so a re-picked day simply produces an empty report).
+    let index = null;
+    try {
+      index = JSON.parse(await readFile(path.join(REPORTS_DIR, 'index.json'), 'utf8'));
+    } catch { /* first run: no index yet */ }
+    const backfillDays = (index?.days ?? [])
+      .filter((d) => typeof d.mode === 'string' && d.mode.startsWith('backfill'))
+      .map((d) => d.date)
+      .sort();
+    const anchor = backfillDays[0] ?? runDate;
+    const next = new Date(`${anchor}T00:00:00Z`);
+    next.setUTCDate(next.getUTCDate() - 1);
+    backfillDate = next.toISOString().slice(0, 10);
+    console.error(`backfill-auto: next day ${backfillDate} (earliest backfilled: ${anchor})`);
+  }
   const date = backfillDate ?? runDate;
   const windowTo = backfillDate
     ? new Date(`${backfillDate}T23:59:00Z`)

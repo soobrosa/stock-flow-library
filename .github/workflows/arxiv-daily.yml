@@ -86,6 +86,12 @@ jobs:
             done
           else
             node scripts/arxiv_daily.mjs
+            # One sweep per day: the scheduled run also walks the archive
+            # backward one day (--backfill-auto picks the day before the
+            # earliest backfilled date in index.json). Non-fatal: a failed
+            # backfill retries the same day on the next run (dedup keeps
+            # re-runs idempotent), and the daily report still commits.
+            node scripts/arxiv_daily.mjs --backfill-auto || echo "backfill-auto failed; will retry tomorrow"
           fi
 
       - name: Upload candidates (when extraction is enabled)
