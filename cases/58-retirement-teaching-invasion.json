@@ -1,0 +1,281 @@
+{
+  "case": 58,
+  "domain": "6. Demography & population",
+  "name": "Retirement into teaching: mutant with higher retirement rate invades and fixes (Goto & Plotkin Eq. 4, Fig. 2a / Fig. S5a)",
+  "source": "Goto & Plotkin 2026, 'When to retire: the cultural evolution of post-reproductive oblique teaching', arXiv:2610.30135v1 (https://arxiv.org/abs/2610.30135); two-type resident/mutant system Eq. (4) with shared logistic factor 1 - N/K, per-type quasi-steady hunting returns F = F(tau; n), F~ = F(tau~; n~) from Eq. (2), b(F) = b0 F / h0 (Table 1); parameters K = 1000, d_H = 0.05, d_T = 0.2, b0 = 1, eta = 0.02, nu = 0.2, h0 = 1, h1 = 3, r = 0.001, r~ = 0.005 from the Fig. S1 caption and Fig. 2 caption; time horizon 0..2000 from Fig. S5a (\"ODE w/o food sharing, invasion\", same settings as Fig. 2a); mutant introduction at t = 0 replaces 400 resident hunters, (n_H, n_T, n~_H, n~_T) -> (n_H - 400, n_T, 400, 0) (Fig. 2 / Fig. S1 captions). INFERRED: the pre-introduction resident state is taken as the monomorphic equilibrium of Eq. (S7)/Table S1 for r = 0.001 (n* = 974.3044, n_H* = 969.4571, n_T* = 4.8473), anchored by the captions' statement that the resident-only run from (2, 0, 0, 0) at t = -100 equilibrates before t = 0; so (n_H, n_T)(0) = (569.457129, 4.847286). ODE solver and step not stated, fixed-step rk4 at dt = 0.05 is inferred; see candidate assessment.md",
+  "slug": "58-retirement-teaching-invasion",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 2000,
+    "timeStep": 0.05,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "hunters",
+      "formula": "569.457129",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "teachers",
+      "formula": "4.847286",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "births",
+      "formula": "b0 * hunting_return_rate / h0 * hunters * (1 - total_population / carrying_capacity)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "retirement",
+      "formula": "r * hunters"
+    },
+    {
+      "type": "FlowRate",
+      "name": "hunter_deaths",
+      "formula": "d_h * hunters"
+    },
+    {
+      "type": "FlowRate",
+      "name": "teacher_deaths",
+      "formula": "d_t * teachers"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "population",
+      "formula": "hunters + teachers"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "teacher_proportion",
+      "formula": "teachers / population"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "hunting_return_rate",
+      "formula": "(1 - teacher_proportion) * (h0 + h1 * (eta + nu * teacher_proportion * population)) / (1 + eta + nu * teacher_proportion * population)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "lifetime_hunting_return",
+      "formula": "hunting_return_rate / (r + d_h)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "equilibrium_teacher_proportion",
+      "formula": "r / (r + d_t)"
+    },
+    {
+      "type": "Stock",
+      "name": "mutant_hunters",
+      "formula": "400",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "mutant_teachers",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "mutant_births",
+      "formula": "b0 * mutant_hunting_return_rate / h0 * mutant_hunters * (1 - total_population / carrying_capacity)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "mutant_retirement",
+      "formula": "r_mut * mutant_hunters"
+    },
+    {
+      "type": "FlowRate",
+      "name": "mutant_hunter_deaths",
+      "formula": "d_h * mutant_hunters"
+    },
+    {
+      "type": "FlowRate",
+      "name": "mutant_teacher_deaths",
+      "formula": "d_t * mutant_teachers"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mutant_population",
+      "formula": "mutant_hunters + mutant_teachers"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mutant_teacher_proportion",
+      "formula": "mutant_teachers / mutant_population"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mutant_hunting_return_rate",
+      "formula": "(1 - mutant_teacher_proportion) * (h0 + h1 * (eta + nu * mutant_teacher_proportion * mutant_population)) / (1 + eta + nu * mutant_teacher_proportion * mutant_population)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mutant_lifetime_hunting_return",
+      "formula": "mutant_hunting_return_rate / (r_mut + d_h)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mutant_equilibrium_teacher_proportion",
+      "formula": "r_mut / (r_mut + d_t)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "population + mutant_population"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "carrying_capacity",
+      "formula": "1000"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "d_h",
+      "formula": "0.05"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "d_t",
+      "formula": "0.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "b0",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "eta",
+      "formula": "0.02"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "nu",
+      "formula": "0.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "h0",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "h1",
+      "formula": "3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "r",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "r_mut",
+      "formula": "0.005"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "threshold_size_teaching",
+      "formula": "(h0 + h1 * eta) * (1 + eta) / ((h1 - h0) * nu)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "critical_population_size",
+      "formula": "(1 + d_t / d_h) * threshold_size_teaching"
+    }
+  ],
+  "flows": [
+    [
+      "births",
+      "hunters"
+    ],
+    [
+      "hunters",
+      "retirement"
+    ],
+    [
+      "retirement",
+      "teachers"
+    ],
+    [
+      "hunters",
+      "hunter_deaths"
+    ],
+    [
+      "teachers",
+      "teacher_deaths"
+    ],
+    [
+      "mutant_births",
+      "mutant_hunters"
+    ],
+    [
+      "mutant_hunters",
+      "mutant_retirement"
+    ],
+    [
+      "mutant_retirement",
+      "mutant_teachers"
+    ],
+    [
+      "mutant_hunters",
+      "mutant_hunter_deaths"
+    ],
+    [
+      "mutant_teachers",
+      "mutant_teacher_deaths"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "population",
+      "finalMax": 1,
+      "desc": "Fig. 2a / Fig. S5a: deterministic successful invasion, the resident goes extinct (theta_mut = theta(0.005; 400) = 41.27 > theta_res = theta(0.001; 574.30) = 34.01, Eqs. 6-8); Eq. (S28)/(S36) logistic predictor with Lambda = -0.0103 (t_inv about 97) gives resident frequency of order 1e-9 by t = 2000"
+    },
+    {
+      "variable": "mutant_population",
+      "finalMin": 976,
+      "finalMax": 981.5,
+      "desc": "after fixation the mutant sits at its monomorphic equilibrium, Eq. (S7) with r~ = 0.005: n* = 978.77 (Fig. S6b, alpha = 0, \"mutant only\")"
+    },
+    {
+      "variable": "mutant_teacher_proportion",
+      "finalMin": 0.0243,
+      "finalMax": 0.0245,
+      "desc": "Eq. (5) / Fig. 2a lower inset: tau~* = r~/(r~ + d_T) = 0.005/0.205 = 0.02439"
+    },
+    {
+      "variable": "mutant_teachers",
+      "finalMin": 23.6,
+      "finalMax": 24.1,
+      "desc": "Table S1: n~_T* = tau~* n* = 23.87 (Fig. S6b inset, alpha = 0, mutant teacher population near 24)"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 976,
+      "finalMax": 981.5,
+      "desc": "Fig. 2a: total population N stays near carrying capacity; after fixation N = n~* = 978.77 (Eq. S7)"
+    },
+    {
+      "variable": "critical_population_size",
+      "finalMin": 13.51,
+      "finalMax": 13.52,
+      "desc": "Eq. (11)/(S40): n_crit = (1 + d_T/d_H) n_c with n_c = (h0 + h1 eta)(1 + eta)/((h1 - h0) nu) = 2.703, so n_crit = 5 x 2.703 = 13.515 for the Fig. 2 parameters"
+    }
+  ]
+}

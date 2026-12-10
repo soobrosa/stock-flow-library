@@ -1,0 +1,191 @@
+{
+  "case": 57,
+  "domain": "6. Demography & population",
+  "name": "Retirement into teaching: one-type hunter/teacher equilibration (Goto & Plotkin Eq. 3, Fig. 2 pre-introduction phase)",
+  "source": "Goto & Plotkin 2026, 'When to retire: the cultural evolution of post-reproductive oblique teaching', arXiv:2610.30135v1 (https://arxiv.org/abs/2610.30135); one-type stage-structured system Eq. (3) with the quasi-steady per-capita hunting return F(tau; n) of Eq. (2) and b(F) = b0 F / h0 (Table 1); parameters K = 1000, d_H = 0.05, d_T = 0.2, b0 = 1, eta = 0.02, nu = 0.2, h0 = 1, h1 = 3, r = 0.001 from the Fig. 2 / Fig. S1 captions; initial condition (n_H, n_T) = (2, 0) at t = -100 from the Fig. 2 caption, run to the mutant-introduction time t = 0 (time axis shifted by +100 here, so 0..100 corresponds to the paper's -100..0); equilibrium checks from Eq. (5), Eq. (S2)/(S7) and Table S1; ODE solver and step not stated in the paper, fixed-step rk4 at dt = 0.01 is inferred; see candidate assessment.md",
+  "slug": "57-retirement-teaching-monomorphic",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 100,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "hunters",
+      "formula": "2",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "teachers",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "births",
+      "formula": "b0 * hunting_return_rate / h0 * hunters * (1 - population / carrying_capacity)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "retirement",
+      "formula": "r * hunters"
+    },
+    {
+      "type": "FlowRate",
+      "name": "hunter_deaths",
+      "formula": "d_h * hunters"
+    },
+    {
+      "type": "FlowRate",
+      "name": "teacher_deaths",
+      "formula": "d_t * teachers"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "population",
+      "formula": "hunters + teachers"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "teacher_proportion",
+      "formula": "teachers / population"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "hunting_return_rate",
+      "formula": "(1 - teacher_proportion) * (h0 + h1 * (eta + nu * teacher_proportion * population)) / (1 + eta + nu * teacher_proportion * population)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "lifetime_hunting_return",
+      "formula": "hunting_return_rate / (r + d_h)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "equilibrium_teacher_proportion",
+      "formula": "r / (r + d_t)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "carrying_capacity",
+      "formula": "1000"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "d_h",
+      "formula": "0.05"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "d_t",
+      "formula": "0.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "b0",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "eta",
+      "formula": "0.02"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "nu",
+      "formula": "0.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "h0",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "h1",
+      "formula": "3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "r",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "threshold_size_teaching",
+      "formula": "(h0 + h1 * eta) * (1 + eta) / ((h1 - h0) * nu)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "critical_population_size",
+      "formula": "(1 + d_t / d_h) * threshold_size_teaching"
+    }
+  ],
+  "flows": [
+    [
+      "births",
+      "hunters"
+    ],
+    [
+      "hunters",
+      "retirement"
+    ],
+    [
+      "retirement",
+      "teachers"
+    ],
+    [
+      "hunters",
+      "hunter_deaths"
+    ],
+    [
+      "teachers",
+      "teacher_deaths"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "population",
+      "finalMin": 973.5,
+      "finalMax": 975.1,
+      "desc": "Eq. (S7) (larger root of the quadratic S3-S6) gives the monomorphic equilibrium n* = 974.30 for r = 0.001; the Fig. 2 caption states the resident-only system \"quickly equilibrates\" over the 100 time units before t = 0"
+    },
+    {
+      "variable": "teacher_proportion",
+      "finalMin": 0.00495,
+      "finalMax": 0.005,
+      "desc": "Eq. (5): tau*(r) = r/(r + d_T) = 0.001/0.201 = 0.004975"
+    },
+    {
+      "variable": "teachers",
+      "finalMin": 4.8,
+      "finalMax": 4.9,
+      "desc": "Table S1: n_T* = r/(r + d_T) n* = 4.847"
+    },
+    {
+      "variable": "hunters",
+      "finalMin": 968.6,
+      "finalMax": 970.3,
+      "desc": "Table S1: n_H* = d_T/(r + d_T) n* = 969.46"
+    },
+    {
+      "variable": "lifetime_hunting_return",
+      "finalMin": 38.7,
+      "finalMax": 39.2,
+      "desc": "Stationarity Eq. (S2): 1 - n*/K = (r + d_H) h0/(b0 F*) = h0/(b0 theta), so theta(r; n*) = 1/(1 - 0.97430) = 38.92; consistent with the Fig. 2a inset (Theta_res near 40 before introduction)"
+    },
+    {
+      "variable": "critical_population_size",
+      "finalMin": 13.51,
+      "finalMax": 13.52,
+      "desc": "Eq. (11)/(S40): n_crit = (1 + d_T/d_H) n_c with n_c = (h0 + h1 eta)(1 + eta)/((h1 - h0) nu) = 2.703, so n_crit = 5 x 2.703 = 13.515 for the Fig. 2 parameters"
+    }
+  ]
+}
