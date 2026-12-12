@@ -4253,6 +4253,118 @@
       "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
       "url": "https://arxiv.org/abs/2610.10658",
       "published": "2026-10-07T16:59:06Z"
+    },
+    "2610.09066": {
+      "title": "Local Reproduction Numbers for Analysis and Optimal Mitigation of Epidemic Processes",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.09066",
+      "published": "2026-10-06T20:14:58Z"
+    },
+    "2610.07917": {
+      "title": "PACE: Stage-Consistent Long-Horizon Robot Manipulation via Progress-Aligned Context for Execution",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.07917",
+      "published": "2026-10-06T07:58:47Z"
+    },
+    "2610.08493": {
+      "title": "Learning to Explain Solutions of Optimal Control Problems",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "1",
+      "families": [
+        "process"
+      ],
+      "score": -3,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.08493",
+      "published": "2026-10-06T15:04:06Z"
+    },
+    "2610.07876": {
+      "title": "A very short proof of the subgaussian convex-order comparison theorem",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.07876",
+      "published": "2026-10-06T07:25:48Z"
+    },
+    "2610.09221": {
+      "title": "Consistent Distribution Matching for Data-Free Diffusion Distillation",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-06; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.09221",
+      "published": "2026-10-06T23:34:13Z"
+    },
+    "2610.07962": {
+      "title": "ReGraph: A Computational Account of Emergent Generalization in the \"what\" and \"where\" Dual Visual Streams",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.07962",
+      "published": "2026-10-06T08:30:45Z"
+    },
+    "2610.08987": {
+      "title": "The internal model principle in reservoir computing",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "1",
+      "families": [
+        "hydrology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.08987",
+      "published": "2026-10-06T18:46:00Z"
+    },
+    "2610.08093": {
+      "title": "SAGE: Semantic Anchor-Guided Evolution for Grounded Medical QA Data Synthesis",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.08093",
+      "published": "2026-10-06T10:23:16Z"
     }
   }
 }
