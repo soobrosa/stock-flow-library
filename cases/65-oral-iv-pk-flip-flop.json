@@ -1,0 +1,235 @@
+{
+  "case": 65,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "Oral one-compartment pharmacokinetics at the flip-flop point (ka and ke swapped, F rescaled by ka/ke), with an intravenous arm (Shetty & Braga-Neto Section 5.2)",
+  "slug": "65-oral-iv-pk-flip-flop",
+  "source": "Shetty & Braga-Neto 2026, 'LLM-IDEA: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models', arXiv:2610.11253v1 (https://arxiv.org/abs/2610.11253), Section 5.2 'A published non-identifiability (exploratory)'. Transcribed: the oral one-compartment closed form y(t) = F D ka / (V (ka - ke)) (e^(-ke t) - e^(-ka t)) with theta = (ka, ke, V, F) = (1.2, 0.25, 30, 0.6), 24 samples over 24 h, and the added intravenous arm 'where F = 1 by definition'. INFERRED: the stock-flow ODEs (gut amount dA_g/dt = -ka A_g with A_g(0) = F D; central amount dA_c/dt = ka A_g - ke A_c with A_c(0) = 0; y = A_c / V) are the standard linear first-order absorption model whose exact solution is the displayed closed form; the IV arm (dA_iv/dt = -ke A_iv, A_iv(0) = D, y_iv = A_iv / V) is the one-compartment model with F = 1 and instantaneous input. NOT IN THE PAPER: the dose D = 100 mg and units (ka, ke in 1/h, V in L, F dimensionless) come from the authors' release github.com/Suraskey/llm-idea tag v1.0, scripts/diagnostic_pk_bioavailability.py (DOSE = 100.0 mg; sampling linspace(0.25, 24, 24)); the paper's own reported IV-arm maximum difference of 1.7 between the nominal and flip-flop points anchors D/V = 100/30 mg/L (recomputed: 1.704 on that grid). The paper uses the closed form (no solver), so rk4 at dt = 0.01 h is inferred. The eliminated and AUC stocks are added accounting stocks used only for checks. See candidate assessment.md. This recipe is the flip-flop point stated in Section 5.2: 'swapping ka and ke with F rescaled by ka/ke gives identical oral observations (maximum difference 0.0)', i.e. (ka, ke, V, F) = (0.25, 1.2, 30, 0.6*1.2/0.25 = 2.88); the rescaled F = 2.88 exceeds 1 and is a mathematical point, not a physical bioavailability. The paper reports that the IV arm 'pins ke and breaks the swap (maximum difference 1.7)'.",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 24,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "oral_drug_in_gut",
+      "formula": "0.6 * (1.2 / 0.25) * 100",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "oral_drug_in_central",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "oral_drug_eliminated",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "oral_concentration_auc",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "iv_drug_in_central",
+      "formula": "100",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "iv_drug_eliminated",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "iv_concentration_auc",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "oral_absorption",
+      "formula": "ka * oral_drug_in_gut"
+    },
+    {
+      "type": "FlowRate",
+      "name": "oral_elimination",
+      "formula": "ke * oral_drug_in_central"
+    },
+    {
+      "type": "FlowRate",
+      "name": "oral_auc_accrual",
+      "formula": "oral_concentration"
+    },
+    {
+      "type": "FlowRate",
+      "name": "iv_elimination",
+      "formula": "ke * iv_drug_in_central"
+    },
+    {
+      "type": "FlowRate",
+      "name": "iv_auc_accrual",
+      "formula": "iv_concentration"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "dose",
+      "formula": "100"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ka",
+      "formula": "0.25"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ke",
+      "formula": "1.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "volume",
+      "formula": "30"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bioavailability",
+      "formula": "0.6 * 1.2 / 0.25"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "oral_bioavailable_dose",
+      "formula": "bioavailability * dose"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "oral_concentration",
+      "formula": "oral_drug_in_central / volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "iv_concentration",
+      "formula": "iv_drug_in_central / volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bioavailability_over_volume",
+      "formula": "bioavailability / volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "oral_total_accounted",
+      "formula": "oral_drug_in_gut + oral_drug_in_central + oral_drug_eliminated"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "iv_total_accounted",
+      "formula": "iv_drug_in_central + iv_drug_eliminated"
+    }
+  ],
+  "flows": [
+    [
+      "oral_drug_in_gut",
+      "oral_absorption"
+    ],
+    [
+      "oral_absorption",
+      "oral_drug_in_central"
+    ],
+    [
+      "oral_drug_in_central",
+      "oral_elimination"
+    ],
+    [
+      "oral_elimination",
+      "oral_drug_eliminated"
+    ],
+    [
+      "oral_auc_accrual",
+      "oral_concentration_auc"
+    ],
+    [
+      "iv_drug_in_central",
+      "iv_elimination"
+    ],
+    [
+      "iv_elimination",
+      "iv_drug_eliminated"
+    ],
+    [
+      "iv_auc_accrual",
+      "iv_concentration_auc"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "oral_concentration",
+      "finalMin": 0.0062,
+      "finalMax": 0.00632,
+      "desc": "Section 5.2: the swapped point gives identical oral observations (maximum difference 0.0); closed form at 24 h is the same 0.006262 mg/L as the nominal point (case 63)"
+    },
+    {
+      "variable": "oral_concentration_auc",
+      "finalMin": 7.96,
+      "finalMax": 7.99,
+      "desc": "Identical oral curves imply identical oral AUC 0-24 h = 7.975 mg h/L, as at the nominal point"
+    },
+    {
+      "variable": "oral_drug_in_central",
+      "finalMin": 0.186,
+      "finalMax": 0.1898,
+      "desc": "V is unchanged, so A_c(24) = 30 * 0.006262 = 0.1879 mg, the same as the nominal point"
+    },
+    {
+      "variable": "oral_drug_in_gut",
+      "finalMin": 0.7068,
+      "finalMax": 0.721,
+      "desc": "Closed form F D e^(-ka t) with F D = 288 mg, ka = 0.25/h: 288 e^-6 = 0.7139 mg; absorption is now rate-limiting (flip-flop), invisible in the oral concentration"
+    },
+    {
+      "variable": "oral_total_accounted",
+      "finalMin": 287.999,
+      "finalMax": 288.001,
+      "desc": "Rescaled bioavailable dose F D = 2.88 * 100 = 288 mg conserved with the accounting stock"
+    },
+    {
+      "variable": "iv_concentration",
+      "finalMin": 0,
+      "finalMax": 1e-06,
+      "desc": "IV arm with ke = 1.2/h: (D/V) e^-28.8 = 1.0e-12 mg/L against 0.00826 mg/L at the nominal point; Section 5.2: the IV arm pins ke and breaks the swap"
+    },
+    {
+      "variable": "iv_concentration_auc",
+      "finalMin": 2.77,
+      "finalMax": 2.79,
+      "desc": "IV AUC 0-24 h = D/(V ke) (1 - e^-28.8) = 2.778 mg h/L against 13.300 at the nominal point: the IV arm distinguishes the two points (paper: maximum difference 1.7, recomputed 1.704 on the 24-point grid)"
+    },
+    {
+      "variable": "bioavailability_over_volume",
+      "finalMin": 0.09599,
+      "finalMax": 0.09601,
+      "desc": "F/V = 2.88/30 = 0.096 per L, rescaled by ka/ke = 4.8 from the nominal 0.02, compensating the swapped rates in the closed-form prefactor F ka/(V(ka-ke))"
+    }
+  ]
+}

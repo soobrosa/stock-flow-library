@@ -1,0 +1,732 @@
+{
+  "case": 63,
+  "domain": "Energy transitions / vehicle fleet turnover",
+  "name": "Zero-emission heavy vehicle transition (articulated trucks, baseline)",
+  "slug": "63-zehv-truck-fleet-transition",
+  "source": {
+    "citation": "Irannezhad, Hosseini & Hensher (2026), Cheaper is not enough: fleet inertia, network confidence and the limits of diesel pricing in Australia.s zero-emission truck transition",
+    "url": "https://arxiv.org/abs/2610.41042",
+    "version": "v1",
+    "equationsUsed": "Eqs. 1-7 (TCO, OPEX, growth rates, attractiveness, relative attractiveness, purchases), Eq. 5 confidence ramp (S = 1-exp(-(t-t0)/tau_S) form confirmed by reported 0.44/0.79/0.92/0.99 values), Appendix Tables B1-B2",
+    "scope": "Articulated-truck (AT) segment only, three fuels (diesel, battery, fuel cell), baseline scenario. New-sales allocation is segment-internal; the paper allocates RTs and ATs from one freight pool. Fleet growth from freight-demand forecasting (F-hat) is replaced by replacement-only purchases because forecast parameters are not reported; cumulative NEW-SALES shares are unaffected by purchase volume, but fleet-composition outcomes are not checked."
+  },
+  "simulation": {
+    "startTime": 2027,
+    "finalTime": 2050,
+    "timeStep": 0.08333333,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "diesel_price",
+      "formula": "2.261910"
+    },
+    {
+      "type": "FlowRate",
+      "name": "diesel_price_growth",
+      "formula": "0.0305 * diesel_price"
+    },
+    {
+      "type": "Stock",
+      "name": "electricity_price",
+      "formula": "0.442027"
+    },
+    {
+      "type": "FlowRate",
+      "name": "electricity_price_decline",
+      "formula": "0.0089 * electricity_price"
+    },
+    {
+      "type": "Stock",
+      "name": "hydrogen_price",
+      "formula": "19.764648"
+    },
+    {
+      "type": "FlowRate",
+      "name": "hydrogen_price_decline",
+      "formula": "0.0059 * hydrogen_price"
+    },
+    {
+      "type": "Stock",
+      "name": "capex_diesel",
+      "formula": "303248.7"
+    },
+    {
+      "type": "FlowRate",
+      "name": "capex_diesel_growth",
+      "formula": "0.0054 * capex_diesel"
+    },
+    {
+      "type": "Stock",
+      "name": "capex_battery",
+      "formula": "389351.8"
+    },
+    {
+      "type": "FlowRate",
+      "name": "capex_battery_decline",
+      "formula": "0.0134 * capex_battery"
+    },
+    {
+      "type": "Stock",
+      "name": "capex_fuelcell",
+      "formula": "486591.1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "capex_fuelcell_decline",
+      "formula": "0.0135 * capex_fuelcell"
+    },
+    {
+      "type": "Stock",
+      "name": "maint_diesel",
+      "formula": "0.010224"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maint_diesel_growth",
+      "formula": "0.0012 * maint_diesel"
+    },
+    {
+      "type": "Stock",
+      "name": "maint_fuelcell",
+      "formula": "0.003549"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maint_fuelcell_decline",
+      "formula": "0.0071 * maint_fuelcell"
+    },
+    {
+      "type": "Stock",
+      "name": "time_counter",
+      "formula": "0"
+    },
+    {
+      "type": "FlowRate",
+      "name": "years_passing",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "fc_available",
+      "formula": "min(1, max(0, (time_counter - 3) * 1000))"
+    },
+    {
+      "type": "Stock",
+      "name": "perceived_adequacy_battery",
+      "formula": "0"
+    },
+    {
+      "type": "FlowRate",
+      "name": "trust_battery_building",
+      "formula": "(1 - perceived_adequacy_battery) / tau_s"
+    },
+    {
+      "type": "Stock",
+      "name": "perceived_adequacy_fuelcell",
+      "formula": "0"
+    },
+    {
+      "type": "FlowRate",
+      "name": "trust_fuelcell_building",
+      "formula": "fc_available * (1 - perceived_adequacy_fuelcell) / tau_s"
+    },
+    {
+      "type": "Stock",
+      "name": "diesel_at_fleet",
+      "formula": "1"
+    },
+    {
+      "type": "Stock",
+      "name": "battery_at_fleet",
+      "formula": "0"
+    },
+    {
+      "type": "Stock",
+      "name": "fc_at_fleet",
+      "formula": "0"
+    },
+    {
+      "type": "FlowRate",
+      "name": "retirement_diesel",
+      "formula": "diesel_at_fleet / vehicle_lifetime"
+    },
+    {
+      "type": "FlowRate",
+      "name": "retirement_battery",
+      "formula": "battery_at_fleet / vehicle_lifetime"
+    },
+    {
+      "type": "FlowRate",
+      "name": "retirement_fuelcell",
+      "formula": "fc_at_fleet / vehicle_lifetime"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_retirements",
+      "formula": "retirement_diesel + retirement_battery + retirement_fuelcell"
+    },
+    {
+      "type": "FlowRate",
+      "name": "purchase_diesel",
+      "formula": "total_retirements * ra_diesel"
+    },
+    {
+      "type": "FlowRate",
+      "name": "purchase_battery",
+      "formula": "total_retirements * ra_battery"
+    },
+    {
+      "type": "FlowRate",
+      "name": "purchase_fuelcell",
+      "formula": "total_retirements * ra_fuelcell"
+    },
+    {
+      "type": "Stock",
+      "name": "cum_zehev_sales",
+      "formula": "0"
+    },
+    {
+      "type": "FlowRate",
+      "name": "zehv_sales",
+      "formula": "purchase_battery + purchase_fuelcell"
+    },
+    {
+      "type": "Stock",
+      "name": "cum_fc_sales",
+      "formula": "0"
+    },
+    {
+      "type": "FlowRate",
+      "name": "fc_sales",
+      "formula": "purchase_fuelcell"
+    },
+    {
+      "type": "Stock",
+      "name": "cum_total_sales",
+      "formula": "0"
+    },
+    {
+      "type": "FlowRate",
+      "name": "total_sales",
+      "formula": "purchase_diesel + purchase_battery + purchase_fuelcell"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "zehv_cum_share",
+      "formula": "cum_zehev_sales / max(cum_total_sales, 0.000000001)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "fc_cum_share",
+      "formula": "cum_fc_sales / max(cum_total_sales, 0.000000001)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "var_tkm_diesel",
+      "formula": "0.023 * diesel_price + maint_diesel + 0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "var_tkm_battery",
+      "formula": "0.078 * electricity_price + 0.0064"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "var_tkm_fuelcell",
+      "formula": "0.005 * hydrogen_price + maint_fuelcell + 0.003"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "freight_task",
+      "formula": "1588979"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "fixed_costs",
+      "formula": "137923"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "opex_diesel",
+      "formula": "freight_task * var_tkm_diesel + fixed_costs"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "opex_battery",
+      "formula": "freight_task * var_tkm_battery + fixed_costs"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "opex_fuelcell",
+      "formula": "freight_task * var_tkm_fuelcell + fixed_costs"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "capex_net_factor",
+      "formula": "0.900606"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "g_factor",
+      "formula": "9.472629"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "net_cost_diesel",
+      "formula": "capex_net_factor * capex_diesel + opex_diesel * g_factor"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "net_cost_battery",
+      "formula": "capex_net_factor * capex_battery + opex_battery * g_factor"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "net_cost_fuelcell",
+      "formula": "capex_net_factor * capex_fuelcell + opex_fuelcell * g_factor"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "net_cost_diesel_2010",
+      "formula": "2191353"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bcr_ratio_diesel",
+      "formula": "net_cost_diesel_2010 / net_cost_diesel"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bcr_ratio_battery",
+      "formula": "net_cost_diesel_2010 / net_cost_battery"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bcr_ratio_fuelcell",
+      "formula": "net_cost_diesel_2010 / net_cost_fuelcell"
+    },
+    {
+      "type": "GraphicalFunction",
+      "name": "u_diesel",
+      "input": "bcr_ratio_diesel",
+      "points": [
+        [
+          0.6,
+          0.08925969824528673
+        ],
+        [
+          0.625,
+          0.10827108328217365
+        ],
+        [
+          0.65,
+          0.13034073837305526
+        ],
+        [
+          0.675,
+          0.1558141322909384
+        ],
+        [
+          0.7,
+          0.185060499168757
+        ],
+        [
+          0.725,
+          0.2184735024345196
+        ],
+        [
+          0.75,
+          0.2564718921346559
+        ],
+        [
+          0.775,
+          0.2995001559444362
+        ],
+        [
+          0.8,
+          0.34802916414100704
+        ],
+        [
+          0.825,
+          0.40255680879378863
+        ],
+        [
+          0.85,
+          0.46360863740838276
+        ],
+        [
+          0.875,
+          0.5317384812434232
+        ],
+        [
+          0.9,
+          0.6075290785047549
+        ],
+        [
+          0.925,
+          0.6915926926077116
+        ],
+        [
+          0.95,
+          0.7845717256859188
+        ],
+        [
+          0.975,
+          0.8871393275138355
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1.025,
+          1.1238901973986068
+        ],
+        [
+          1.05,
+          1.2595789223784615
+        ],
+        [
+          1.075,
+          1.407868318080479
+        ],
+        [
+          1.1,
+          1.5695942562876786
+        ]
+      ]
+    },
+    {
+      "type": "GraphicalFunction",
+      "name": "cost_sensitivity_battery",
+      "input": "bcr_ratio_battery",
+      "points": [
+        [
+          0.6,
+          0.08925969824528673
+        ],
+        [
+          0.625,
+          0.10827108328217365
+        ],
+        [
+          0.65,
+          0.13034073837305526
+        ],
+        [
+          0.675,
+          0.1558141322909384
+        ],
+        [
+          0.7,
+          0.185060499168757
+        ],
+        [
+          0.725,
+          0.2184735024345196
+        ],
+        [
+          0.75,
+          0.2564718921346559
+        ],
+        [
+          0.775,
+          0.2995001559444362
+        ],
+        [
+          0.8,
+          0.34802916414100704
+        ],
+        [
+          0.825,
+          0.40255680879378863
+        ],
+        [
+          0.85,
+          0.46360863740838276
+        ],
+        [
+          0.875,
+          0.5317384812434232
+        ],
+        [
+          0.9,
+          0.6075290785047549
+        ],
+        [
+          0.925,
+          0.6915926926077116
+        ],
+        [
+          0.95,
+          0.7845717256859188
+        ],
+        [
+          0.975,
+          0.8871393275138355
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1.025,
+          1.1238901973986068
+        ],
+        [
+          1.05,
+          1.2595789223784615
+        ],
+        [
+          1.075,
+          1.407868318080479
+        ],
+        [
+          1.1,
+          1.5695942562876786
+        ]
+      ]
+    },
+    {
+      "type": "GraphicalFunction",
+      "name": "cost_sensitivity_fuelcell",
+      "input": "bcr_ratio_fuelcell",
+      "points": [
+        [
+          0.6,
+          0.08925969824528673
+        ],
+        [
+          0.625,
+          0.10827108328217365
+        ],
+        [
+          0.65,
+          0.13034073837305526
+        ],
+        [
+          0.675,
+          0.1558141322909384
+        ],
+        [
+          0.7,
+          0.185060499168757
+        ],
+        [
+          0.725,
+          0.2184735024345196
+        ],
+        [
+          0.75,
+          0.2564718921346559
+        ],
+        [
+          0.775,
+          0.2995001559444362
+        ],
+        [
+          0.8,
+          0.34802916414100704
+        ],
+        [
+          0.825,
+          0.40255680879378863
+        ],
+        [
+          0.85,
+          0.46360863740838276
+        ],
+        [
+          0.875,
+          0.5317384812434232
+        ],
+        [
+          0.9,
+          0.6075290785047549
+        ],
+        [
+          0.925,
+          0.6915926926077116
+        ],
+        [
+          0.95,
+          0.7845717256859188
+        ],
+        [
+          0.975,
+          0.8871393275138355
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1.025,
+          1.1238901973986068
+        ],
+        [
+          1.05,
+          1.2595789223784615
+        ],
+        [
+          1.075,
+          1.407868318080479
+        ],
+        [
+          1.1,
+          1.5695942562876786
+        ]
+      ]
+    },
+    {
+      "type": "Auxiliary",
+      "name": "u_battery",
+      "formula": "cost_sensitivity_battery * perceived_adequacy_battery"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "u_fuelcell",
+      "formula": "cost_sensitivity_fuelcell * perceived_adequacy_fuelcell"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_attractiveness",
+      "formula": "u_diesel + u_battery + u_fuelcell"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ra_diesel",
+      "formula": "u_diesel / total_attractiveness"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ra_battery",
+      "formula": "u_battery / total_attractiveness"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ra_fuelcell",
+      "formula": "u_fuelcell / total_attractiveness"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "vehicle_lifetime",
+      "formula": "12"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "tau_s",
+      "formula": "5"
+    }
+  ],
+  "flows": [
+    [
+      "diesel_price_growth",
+      "diesel_price"
+    ],
+    [
+      "electricity_price",
+      "electricity_price_decline"
+    ],
+    [
+      "hydrogen_price",
+      "hydrogen_price_decline"
+    ],
+    [
+      "capex_diesel_growth",
+      "capex_diesel"
+    ],
+    [
+      "capex_battery",
+      "capex_battery_decline"
+    ],
+    [
+      "capex_fuelcell",
+      "capex_fuelcell_decline"
+    ],
+    [
+      "maint_diesel_growth",
+      "maint_diesel"
+    ],
+    [
+      "maint_fuelcell",
+      "maint_fuelcell_decline"
+    ],
+    [
+      "years_passing",
+      "time_counter"
+    ],
+    [
+      "trust_battery_building",
+      "perceived_adequacy_battery"
+    ],
+    [
+      "trust_fuelcell_building",
+      "perceived_adequacy_fuelcell"
+    ],
+    [
+      "purchase_diesel",
+      "diesel_at_fleet"
+    ],
+    [
+      "diesel_at_fleet",
+      "retirement_diesel"
+    ],
+    [
+      "purchase_battery",
+      "battery_at_fleet"
+    ],
+    [
+      "battery_at_fleet",
+      "retirement_battery"
+    ],
+    [
+      "purchase_fuelcell",
+      "fc_at_fleet"
+    ],
+    [
+      "fc_at_fleet",
+      "retirement_fuelcell"
+    ],
+    [
+      "zehv_sales",
+      "cum_zehev_sales"
+    ],
+    [
+      "fc_sales",
+      "cum_fc_sales"
+    ],
+    [
+      "total_sales",
+      "cum_total_sales"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "zehv_cum_share",
+      "finalMin": 0.55,
+      "finalMax": 0.78,
+      "desc": "Paper Table C1 (baseline): ZEHV share of new AT sales since 2027 reaches 66.9% by 2050"
+    },
+    {
+      "variable": "fc_cum_share",
+      "finalMin": 0.05,
+      "finalMax": 0.3,
+      "desc": "Paper: FCT share of cumulative new RT+AT sales 17.4 pp in 2050 baseline (17-29% across scenarios); AT-only value not reported"
+    },
+    {
+      "variable": "perceived_adequacy_battery",
+      "finalMin": 0.95,
+      "finalMax": 1,
+      "desc": "Paper Section 5: perceived adequacy of charging network 0.99 in 2050 (0.44 in 2030, 0.79 in 2035, 0.92 in 2040)"
+    },
+    {
+      "variable": "diesel_at_fleet",
+      "finalMin": 0.05,
+      "finalMax": 0.6,
+      "desc": "Paper: more than a third of the RT+AT fleet still diesel in 2050; AT-only fleet share not reported, wide band"
+    }
+  ]
+}

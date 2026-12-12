@@ -1,0 +1,247 @@
+{
+  "case": 64,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "Oral one-compartment pharmacokinetics with an intravenous arm, nominal parameters (Shetty & Braga-Neto Section 5.2, absolute-bioavailability design)",
+  "slug": "64-oral-iv-pk-bioavailability-design",
+  "source": "Shetty & Braga-Neto 2026, 'LLM-IDEA: Identifiability-Driven Experimental Agent for Autonomous Discovery of Mechanistic World Models', arXiv:2610.11253v1 (https://arxiv.org/abs/2610.11253), Section 5.2 'A published non-identifiability (exploratory)'. Transcribed: the oral one-compartment closed form y(t) = F D ka / (V (ka - ke)) (e^(-ke t) - e^(-ka t)) with theta = (ka, ke, V, F) = (1.2, 0.25, 30, 0.6), 24 samples over 24 h, and the added intravenous arm 'where F = 1 by definition'. INFERRED: the stock-flow ODEs (gut amount dA_g/dt = -ka A_g with A_g(0) = F D; central amount dA_c/dt = ka A_g - ke A_c with A_c(0) = 0; y = A_c / V) are the standard linear first-order absorption model whose exact solution is the displayed closed form; the IV arm (dA_iv/dt = -ke A_iv, A_iv(0) = D, y_iv = A_iv / V) is the one-compartment model with F = 1 and instantaneous input. NOT IN THE PAPER: the dose D = 100 mg and units (ka, ke in 1/h, V in L, F dimensionless) come from the authors' release github.com/Suraskey/llm-idea tag v1.0, scripts/diagnostic_pk_bioavailability.py (DOSE = 100.0 mg; sampling linspace(0.25, 24, 24)); the paper's own reported IV-arm maximum difference of 1.7 between the nominal and flip-flop points anchors D/V = 100/30 mg/L (recomputed: 1.704 on that grid). The paper uses the closed form (no solver), so rk4 at dt = 0.01 h is inferred. The eliminated and AUC stocks are added accounting stocks used only for checks. See candidate assessment.md. This recipe is the nominal operating point theta = (1.2, 0.25, 30, 0.6), i.e. the 'oral + intravenous arm' design the ranker recommends (rank 4 of 4).",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 24,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "oral_drug_in_gut",
+      "formula": "0.6 * 100",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "oral_drug_in_central",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "oral_drug_eliminated",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "oral_concentration_auc",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "iv_drug_in_central",
+      "formula": "100",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "iv_drug_eliminated",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "iv_concentration_auc",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "oral_absorption",
+      "formula": "ka * oral_drug_in_gut"
+    },
+    {
+      "type": "FlowRate",
+      "name": "oral_elimination",
+      "formula": "ke * oral_drug_in_central"
+    },
+    {
+      "type": "FlowRate",
+      "name": "oral_auc_accrual",
+      "formula": "oral_concentration"
+    },
+    {
+      "type": "FlowRate",
+      "name": "iv_elimination",
+      "formula": "ke * iv_drug_in_central"
+    },
+    {
+      "type": "FlowRate",
+      "name": "iv_auc_accrual",
+      "formula": "iv_concentration"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "dose",
+      "formula": "100"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ka",
+      "formula": "1.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ke",
+      "formula": "0.25"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "volume",
+      "formula": "30"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bioavailability",
+      "formula": "0.6"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "oral_bioavailable_dose",
+      "formula": "bioavailability * dose"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "oral_concentration",
+      "formula": "oral_drug_in_central / volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "iv_concentration",
+      "formula": "iv_drug_in_central / volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "bioavailability_over_volume",
+      "formula": "bioavailability / volume"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "oral_total_accounted",
+      "formula": "oral_drug_in_gut + oral_drug_in_central + oral_drug_eliminated"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "iv_total_accounted",
+      "formula": "iv_drug_in_central + iv_drug_eliminated"
+    }
+  ],
+  "flows": [
+    [
+      "oral_drug_in_gut",
+      "oral_absorption"
+    ],
+    [
+      "oral_absorption",
+      "oral_drug_in_central"
+    ],
+    [
+      "oral_drug_in_central",
+      "oral_elimination"
+    ],
+    [
+      "oral_elimination",
+      "oral_drug_eliminated"
+    ],
+    [
+      "oral_auc_accrual",
+      "oral_concentration_auc"
+    ],
+    [
+      "iv_drug_in_central",
+      "iv_elimination"
+    ],
+    [
+      "iv_elimination",
+      "iv_drug_eliminated"
+    ],
+    [
+      "iv_auc_accrual",
+      "iv_concentration_auc"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "oral_concentration",
+      "finalMin": 0.0062,
+      "finalMax": 0.00632,
+      "desc": "Section 5.2 closed form at t = 24 h: y = 0.6*100*1.2/(30*0.95) * (e^-6 - e^-28.8) = 0.006262 mg/L (terminal phase, ke-limited)"
+    },
+    {
+      "variable": "oral_drug_in_central",
+      "finalMin": 0.186,
+      "finalMax": 0.1898,
+      "desc": "V * y(24) = 30 L * 0.006262 mg/L = 0.1879 mg"
+    },
+    {
+      "variable": "oral_drug_in_gut",
+      "finalMin": 0,
+      "finalMax": 1e-06,
+      "desc": "Bioavailable oral dose decays as F D e^(-ka t); at 24 h 60 e^-28.8 = 1.9e-11 mg, absorption complete"
+    },
+    {
+      "variable": "oral_drug_eliminated",
+      "finalMin": 59.8,
+      "finalMax": 59.82,
+      "desc": "Mass balance of the closed form: F D - A_g(24) - A_c(24) = 60 - 0.1879 - 0 = 59.812 mg"
+    },
+    {
+      "variable": "oral_concentration_auc",
+      "finalMin": 7.96,
+      "finalMax": 7.99,
+      "desc": "Integral of the Section 5.2 closed form from 0 to 24 h: F D ka/(V(ka-ke)) [(1-e^-6)/0.25 - (1-e^-28.8)/1.2] = 7.975 mg h/L (AUC to infinity F D/(V ke) = 8)"
+    },
+    {
+      "variable": "iv_concentration",
+      "finalMin": 0.00818,
+      "finalMax": 0.00835,
+      "desc": "IV arm (F = 1): y_iv(24) = (D/V) e^(-ke 24) = 3.333 e^-6 = 0.008263 mg/L"
+    },
+    {
+      "variable": "iv_concentration_auc",
+      "finalMin": 13.27,
+      "finalMax": 13.33,
+      "desc": "IV arm AUC 0-24 h = D/(V ke) (1 - e^-6) = 13.300 mg h/L; ratio of dose-normalized oral to IV AUC to infinity recovers F = 8/13.333 = 0.6, the absolute-bioavailability logic the paper cites"
+    },
+    {
+      "variable": "oral_total_accounted",
+      "finalMin": 59.999,
+      "finalMax": 60.001,
+      "desc": "Closed oral system apart from elimination: bioavailable dose F D = 60 mg conserved with the accounting stock"
+    },
+    {
+      "variable": "iv_total_accounted",
+      "finalMin": 99.999,
+      "finalMax": 100.001,
+      "desc": "IV dose D = 100 mg conserved with the accounting stock"
+    },
+    {
+      "variable": "bioavailability_over_volume",
+      "finalMin": 0.01999,
+      "finalMax": 0.02001,
+      "desc": "Section 5.2: oral data identify F and V only through F/V (confounded group {F, V}); F/V = 0.6/30 = 0.02 per L"
+    }
+  ]
+}
