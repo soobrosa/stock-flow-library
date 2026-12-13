@@ -4365,6 +4365,90 @@
       "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2610.08093",
       "published": "2026-10-06T10:23:16Z"
+    },
+    "2610.14052": {
+      "title": "A Gauge-Inspired Coupled Fokker--Planck System for Multistate Stochastic Dynamics: Formalism and 1-D Numerical Implementation",
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-05; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.14052",
+      "published": "2026-10-05T14:27:33Z"
+    },
+    "2610.06227": {
+      "title": "APOD: reasoning-guided agentic population ordinary differential equation discovery for pharmacological digital twins",
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-05; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.06227",
+      "published": "2026-10-05T12:33:10Z"
+    },
+    "2610.07189": {
+      "title": "Regulating a Monopolist through Capacity Control",
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.07189",
+      "published": "2026-10-05T18:07:35Z"
+    },
+    "2610.06791": {
+      "title": "Local universality of non-local quantum resources in rotationally invariant scattering",
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.06791",
+      "published": "2026-10-05T17:48:25Z"
+    },
+    "2610.07079": {
+      "title": "Few-Shot Bioactivity Prediction with Meta-Learning under Assay Heterogeneity",
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.07079",
+      "published": "2026-10-05T11:01:11Z"
+    },
+    "2610.06128": {
+      "title": "Integrating Survival-Based Aging Models with Data-Driven RUL Prognostics",
+      "firstSeen": "2026-12-13",
+      "lastSeen": "2026-12-13",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.06128",
+      "published": "2026-10-05T10:59:53Z"
     }
   }
 }
