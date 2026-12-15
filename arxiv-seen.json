@@ -4449,6 +4449,48 @@
       "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2610.06128",
       "published": "2026-10-05T10:59:53Z"
+    },
+    "2610.05556": {
+      "title": "How Simple Models Can Reproduce Multiple Epidemic Waves: Peak Topology, Minimal Dynamic Complexity, and Inference for Time-Varying Transmission",
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-15",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.05556",
+      "published": "2026-10-04T21:44:53Z"
+    },
+    "2610.05477": {
+      "title": "PKComb-BOIN12: A Pharmacokinetically Guided Bayesian Design for Dose Optimisation in Oncology Drug-Combination Trials",
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-15",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-04; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.05477",
+      "published": "2026-10-04T19:36:12Z"
+    },
+    "2610.05353": {
+      "title": "FACET: Factorized Asymmetric Conditioning for Efficient Transport in High-Fidelity Fluorescence Microscopy Synthesis",
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-15",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-04; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.05353",
+      "published": "2026-10-04T16:21:05Z"
     }
   }
 }
