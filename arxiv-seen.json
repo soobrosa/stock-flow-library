@@ -4491,6 +4491,118 @@
       "reason": "shortlisted backfill 2026-10-04; gate: extractable",
       "url": "https://arxiv.org/abs/2610.05353",
       "published": "2026-10-04T16:21:05Z"
+    },
+    "2612.22948": {
+      "title": "A cyber-physical platform for aeroelastic system evaluation and its application to rigid inverted flags",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.22948",
+      "published": "2026-12-14T18:58:45Z"
+    },
+    "2612.22395": {
+      "title": "Physics-Guided Spatiotemporal Dynamics and Representation Alignment for Interpretable Airport Delay Prediction in Open Aviation Networks",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.22395",
+      "published": "2026-12-14T14:53:41Z"
+    },
+    "2612.22261": {
+      "title": "Critical behavior of the susceptible-infected-recovered model with quenched superspreaders and strong disorder",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-16; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.22261",
+      "published": "2026-12-14T13:39:32Z"
+    },
+    "2612.23169": {
+      "title": "Little Red Dots and Other Overmassive Black Holes from Primordial Black Hole Seeds: A Two-Stage Model for Structure Formation",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.23169",
+      "published": "2026-12-14T19:00:54Z"
+    },
+    "2612.22812": {
+      "title": "Transformational Corridors for Sequential Decision Problems",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.22812",
+      "published": "2026-12-14T17:59:53Z"
+    },
+    "2612.23463": {
+      "title": "NeoGut: Multi-Label Neonatal Bowel Sound Segmentation Framework",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.23463",
+      "published": "2026-12-14T23:48:43Z"
+    },
+    "2612.22266": {
+      "title": "Bayesian Variational Deep Learning with Stochastic Perturbations and Langevin Expectation Maximization for Unsupervised Image-Quality Enhancement",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.22266",
+      "published": "2026-12-14T13:42:07Z"
+    },
+    "2610.04278": {
+      "title": "Do RUL explanations hold up? Faithfulness and stability of attributions on C-MAPSS",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.04278",
+      "published": "2026-10-03T04:10:39Z"
     }
   }
 }
