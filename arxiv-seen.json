@@ -4603,6 +4603,175 @@
       "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2610.04278",
       "published": "2026-10-03T04:10:39Z"
+    },
+    "2612.24220": {
+      "title": "The outbreak size in SIR-type models scales as $1-1/R_0^2$",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "compartmental",
+        "cohort"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-16; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.24220",
+      "published": "2026-12-15T10:56:20Z"
+    },
+    "2612.24235": {
+      "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": -3,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.24235",
+      "published": "2026-12-15T11:04:56Z"
+    },
+    "2612.25149": {
+      "title": "Purification-Aware Entanglement Distribution in Multi-Connected Wireless Quantum Networks",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.25149",
+      "published": "2026-12-15T18:59:54Z"
+    },
+    "2612.24583": {
+      "title": "Global Electricity, Water and Carbon Footprints of Data Center Expansion: Scenario-Based Projections and Uncertainty Analysis for 2026--2035",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.24583",
+      "published": "2026-12-15T14:42:07Z"
+    },
+    "2612.24095": {
+      "title": "STEP-NC edge-cloud manufacturing system featuring real-time workingstep navigation for tool breakage monitoring",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.24095",
+      "published": "2026-12-15T09:38:17Z"
+    },
+    "2612.23853": {
+      "title": "ReliMVTON: Multi-View Virtual Try-On via Target-Conditioned View Reliability",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-16; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.23853",
+      "published": "2026-12-15T06:37:04Z"
+    },
+    "2610.03053": {
+      "title": "A Mechanistic Model of the Human Menstrual Cycle",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.03053",
+      "published": "2026-10-02T09:33:11Z"
+    },
+    "2610.03573": {
+      "title": "Disentangling epidemics and percolation",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.03573",
+      "published": "2026-10-02T16:47:51Z"
+    },
+    "2610.02816": {
+      "title": "Gated Slot Attention-2: Two-Sided Associative Memory Correction in Linear Attention",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2610.02816",
+      "published": "2026-10-02T05:04:07Z"
+    },
+    "2610.02630": {
+      "title": "Hopf bifurcation in a predator-prey model with diffusion and spatial heterogeneity",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-02; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.02630",
+      "published": "2026-10-02T00:39:30Z"
+    },
+    "2610.03888": {
+      "title": "REACT: Physically and Chemically Consistent Reconstruction of Marine Active Tracers",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 10,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-02; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.03888",
+      "published": "2026-10-02T18:06:06Z"
+    },
+    "2610.03297": {
+      "title": "Experimental Bench Validation of a Computational Fluid-Structure Interaction Model of Transcatheter Aortic Valve Dynamics",
+      "firstSeen": "2026-12-16",
+      "lastSeen": "2026-12-16",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 9,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-02; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.03297",
+      "published": "2026-10-02T13:38:20Z"
     }
   }
 }
