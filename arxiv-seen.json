@@ -4772,6 +4772,174 @@
       "reason": "shortlisted backfill 2026-10-02; gate: extractable",
       "url": "https://arxiv.org/abs/2610.03297",
       "published": "2026-10-02T13:38:20Z"
+    },
+    "2612.26527": {
+      "title": "Operational Control of Slow Quantum Relaxation through Parity-Sector Populations",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.26527",
+      "published": "2026-12-16T13:05:32Z"
+    },
+    "2612.26349": {
+      "title": "Weighted likelihoods complement particle filter practice to account for observation noise misspecification",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.26349",
+      "published": "2026-12-16T10:53:04Z"
+    },
+    "2610.02589": {
+      "title": "Static Output Feedback Control for Multi-Agent Systems Using Nash Equilibrium",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": -4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.02589",
+      "published": "2026-10-01T23:35:06Z"
+    },
+    "2610.01636": {
+      "title": "Autocatalysis and Boundary Stability in Chemical Reaction Systems",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 11,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-01; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.01636",
+      "published": "2026-10-01T13:04:49Z"
+    },
+    "2610.01111": {
+      "title": "Compartmental epidemiological models with infection-driven immune escape",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.01111",
+      "published": "2026-10-01T05:51:11Z"
+    },
+    "2610.00862": {
+      "title": "A multi-scale immuno-epidemiological behavioral model for influenza-like illness: connecting scales through symptom scores",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2610.00862",
+      "published": "2026-10-01T00:25:28Z"
+    },
+    "2610.01851": {
+      "title": "Direct Modeling of Pore Size Evolution and Microcollapse in Lyophilization by Population Balance",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "2",
+      "families": [
+        "cohort"
+      ],
+      "score": 12,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-10-01; gate: extractable",
+      "url": "https://arxiv.org/abs/2610.01851",
+      "published": "2026-10-01T15:16:23Z"
+    },
+    "2610.01504": {
+      "title": "An Unfitted Hybrid High-Order Method for the Elastodynamics Problem with Imperfect Interface",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.01504",
+      "published": "2026-10-01T11:43:10Z"
+    },
+    "2610.31680": {
+      "title": "Local Thermodynamics and Rényi Bounds on Black Hole Mergers",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2610.31680",
+      "published": "2026-10-01T09:59:11Z"
+    },
+    "2610.01666": {
+      "title": "Routing in Line Networks with Handling Times",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 8,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.01666",
+      "published": "2026-10-01T13:26:07Z"
+    },
+    "2610.02377": {
+      "title": "Flow Matching for Fast Posterior Sampling in Bayesian Inverse Problems",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-10-01; gate: needs-review",
+      "url": "https://arxiv.org/abs/2610.02377",
+      "published": "2026-10-01T18:58:36Z"
+    },
+    "2610.06908": {
+      "title": "Heteroclinic cycles and long-time behavior in a singularly perturbed three-species Lotka--Volterra system",
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2610.06908",
+      "published": "2026-10-01T17:43:40Z"
     }
   }
 }
