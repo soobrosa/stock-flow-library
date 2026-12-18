@@ -4940,6 +4940,216 @@
       "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
       "url": "https://arxiv.org/abs/2610.06908",
       "published": "2026-10-01T17:43:40Z"
+    },
+    "2612.28961": {
+      "title": "A Fundamental Limit on the Adiabatic Index in Standing Accretion Shocks and The Near-Critical Nature of Core-Collapse Supernovae",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-18; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.28961",
+      "published": "2026-12-17T15:44:51Z"
+    },
+    "2612.29196": {
+      "title": "EpiSTAGE-Net: An Epidemic Spatial-Temporal Age-Aware Graph Network for Direct Multi-Horizon Forecasting",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.29196",
+      "published": "2026-12-17T17:24:25Z"
+    },
+    "2612.28591": {
+      "title": "A survey of AMLs in stochastic programming",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.28591",
+      "published": "2026-12-17T13:00:44Z"
+    },
+    "2612.27632": {
+      "title": "Calibrated Bounds for Virtual Population Predictions in Model-Informed Drug Development",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 10,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-18; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.27632",
+      "published": "2026-12-16T23:11:51Z"
+    },
+    "2612.28327": {
+      "title": "The Gap Between Link Prediction and Network Reconstruction in Financial Market",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.28327",
+      "published": "2026-12-17T10:14:53Z"
+    },
+    "2612.27626": {
+      "title": "Vehicle-to-home discharging halves the impacts of electrification on United States distribution grids",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "materials"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.27626",
+      "published": "2026-12-16T22:58:29Z"
+    },
+    "2609.40272": {
+      "title": "Skill-Based AI Agents for Power-System Studies",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "2",
+      "families": [
+        "native-sd"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.40272",
+      "published": "2026-09-30T17:44:35Z"
+    },
+    "2609.39184": {
+      "title": "Fiber-Resolved Microstructure Quantification from Multi-Shell Diffusion MRI using Detection Transformers",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.39184",
+      "published": "2026-09-30T07:41:04Z"
+    },
+    "2609.39809": {
+      "title": "A Stage-Structured Deterministic Model of Fall Armyworm Infestation on Maize Farming",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 9,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-30; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.39809",
+      "published": "2026-09-30T14:18:25Z"
+    },
+    "2609.39053": {
+      "title": "Structure-preserving Fourier Neural Operators for Long-time Cahn-Hilliard Dynamics under Coarse Temporal Supervision",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.39053",
+      "published": "2026-09-30T06:00:10Z"
+    },
+    "2609.39191": {
+      "title": "Combining standard chemoradiotherapy with CAR-T cell therapy in malignant gliomas: Insights from an impulsive mathematical framework and virtual trials",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-30; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.39191",
+      "published": "2026-09-30T07:44:22Z"
+    },
+    "2609.39872": {
+      "title": "Lattice of 456 semigroup varieties from equations of order up to 4",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.39872",
+      "published": "2026-09-30T14:50:31Z"
+    },
+    "2609.39511": {
+      "title": "Rotating bases for finite element exterior calculus: closed-form change of basis under vertex permutations",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.39511",
+      "published": "2026-09-30T11:12:27Z"
+    },
+    "2609.40000": {
+      "title": "Toward the Italian Astronomical Community's Contribution to HWO: Science, Technology, and Instrument Concepts",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "diffusion"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.40000",
+      "published": "2026-09-30T15:47:27Z"
+    },
+    "2609.40206": {
+      "title": "On the Compatibility of DEIM Subspaces for Nonlinear Forces Reduction in Projective Dynamics",
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.40206",
+      "published": "2026-09-30T17:18:51Z"
     }
   }
 }
