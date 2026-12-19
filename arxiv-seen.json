@@ -5150,6 +5150,202 @@
       "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
       "url": "https://arxiv.org/abs/2609.40206",
       "published": "2026-09-30T17:18:51Z"
+    },
+    "2609.37703": {
+      "title": "Stochastic gradient descent on the epigenetic landscape: a unified framework for cellular plasticity, tumor heterogeneity, and the asymptotic irrelevance of fitness",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 15,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-29; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.37703",
+      "published": "2026-09-29T14:39:00Z"
+    },
+    "2609.36731": {
+      "title": "Efficient Linkage-Based Compartmentalization on CHERI",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.36731",
+      "published": "2026-09-29T05:04:49Z"
+    },
+    "2609.37604": {
+      "title": "GraphVQ: Structure-Aware Autoregressive Decoding over Context-Quantized Graph Tokens",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.37604",
+      "published": "2026-09-29T13:53:26Z"
+    },
+    "2609.37352": {
+      "title": "The MCMC convergence graph: a diagnostic for multimodal posteriors",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.37352",
+      "published": "2026-09-29T12:18:01Z"
+    },
+    "2609.37894": {
+      "title": "Nonlinear Excitation of Ideal Anapoles",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.37894",
+      "published": "2026-09-29T15:58:39Z"
+    },
+    "2609.36594": {
+      "title": "Optimal detection of general moment changes: Simultaneous mean and covariance change detection and beyond",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.36594",
+      "published": "2026-09-29T03:14:17Z"
+    },
+    "2609.38140": {
+      "title": "Breaking the Uniformity Trap: Scaling Video Diffusion Model via SplitMoE",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.38140",
+      "published": "2026-09-29T17:55:19Z"
+    },
+    "2609.36468": {
+      "title": "Massachusetts' 2026 Clean Peak Standard Recalibration: Adaptation and Storage Tradeoffs",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.36468",
+      "published": "2026-09-29T01:27:29Z"
+    },
+    "2609.37885": {
+      "title": "Boids of a Feather Flock Together - Evolving Prey Behaviours Under Different Predator Attack Strategies",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.37885",
+      "published": "2026-09-29T15:55:18Z"
+    },
+    "2609.37652": {
+      "title": "Asymptotic spreading speeds of a road-field reaction-diffusion predator-prey model",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.37652",
+      "published": "2026-09-29T14:17:22Z"
+    },
+    "2609.37566": {
+      "title": "RAVEN: Receiver-Conditioned Action-Value Encoding for Finite-Alphabet Multi-Agent Communication",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.37566",
+      "published": "2026-09-29T13:35:18Z"
+    },
+    "2609.37083": {
+      "title": "Identifying ODEs from Unstructured Data with Causal Representation Learning",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.37083",
+      "published": "2026-09-29T09:14:12Z"
+    },
+    "2609.36478": {
+      "title": "Learning to Harvest Without Collapse in a Regenerative Commons: A Lagrangian Framework",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.36478",
+      "published": "2026-09-29T01:37:20Z"
+    },
+    "2611.34963": {
+      "title": "Emulating an Integrated Assessment Model to Project Long-Term Emissions and Carbon Dioxide Removal Pathways to 2300",
+      "firstSeen": "2026-12-19",
+      "lastSeen": "2026-12-19",
+      "version": "1",
+      "families": [
+        "climate"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2611.34963",
+      "published": "2026-09-29T17:59:37Z"
     }
   }
 }
