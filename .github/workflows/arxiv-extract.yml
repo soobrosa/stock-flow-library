@@ -4,6 +4,12 @@
 # comments on the "arXiv model builds" tracking issue — GitHub's default
 # notifications deliver them to the maintainer's inbox.
 #
+# Batch mode: dispatch with `arxiv_ids` (comma- or newline-separated) to
+# force a list of papers. Each paper gets its own droid exec session, so one
+# failure or rate-limit error cannot sink the rest; per-paper transcripts and
+# an extraction-status.txt summary are uploaded as artifacts. Keep batches
+# under the 75-minute job timeout (~10 papers at the observed ~5 min/paper).
+#
 # Provisioning notes (docs/arxiv-ci-extraction.md):
 # - The Droid CLI is installed from npm at a pinned version and authenticated
 #   with the FACTORY_API_KEY secret (no interactive login).
@@ -20,6 +26,9 @@ on:
     inputs:
       arxiv_id:
         description: "Force extraction of this arXiv ID (skips shortlist selection)"
+        required: false
+      arxiv_ids:
+        description: "Force extraction of these arXiv IDs, comma- or newline-separated (overrides arxiv_id)"
         required: false
   # Chain onto the scheduled daily discovery run only (not on the
   # repository_dispatch notifications, which would loop).
@@ -69,26 +78,60 @@ jobs:
         env:
           FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
           FACTORY_DROID_AUTO_UPDATE_ENABLED: "false"
+          ARXIV_ID: ${{ inputs.arxiv_id }}
+          ARXIV_IDS: ${{ inputs.arxiv_ids }}
         run: |
           TODAY=$(date -u +%F)
-          if [ -n "${{ inputs.arxiv_id }}" ]; then
-            MODE="Today is ${TODAY} (UTC). Forced extraction: extract exactly arXiv ID ${{ inputs.arxiv_id }}, regardless of the daily report."
-          else
-            MODE="Today is ${TODAY} (UTC). No forced ID: follow the paper-selection procedure against the most recent report (daily or backfill) per reports/arxiv/index.json."
+          PROMPT="$(cat scripts/EXTRACTION_PROMPT.md)"
+          # Batch list: arxiv_ids wins over arxiv_id. Keep only well-formed IDs
+          # so stray whitespace or junk input can't reach the prompt string.
+          IDS=""
+          if [ -n "$ARXIV_IDS" ]; then
+            IDS=$(printf '%s' "$ARXIV_IDS" | tr ',\n' '\n\n' | tr -d ' ' \
+              | grep -E '^[0-9]{4}\.[0-9]{4,5}$' || true)
+          elif [ -n "$ARXIV_ID" ]; then
+            IDS="$ARXIV_ID"
           fi
-          ./node_modules/.bin/droid exec --auto medium -o json \
-            "$(cat scripts/EXTRACTION_PROMPT.md)
+          : > extraction-status.txt
+          if [ -z "$IDS" ]; then
+            MODE="Today is ${TODAY} (UTC). No forced ID: follow the paper-selection procedure against the most recent report (daily or backfill) per reports/arxiv/index.json."
+            ./node_modules/.bin/droid exec --auto medium -o json \
+              "$PROMPT
 
           ${MODE}" 2>&1 | tee droid-exec-output.jsonl
-          # Print the billed usage from the final result event for the run summary.
-          jq -c 'select(.type == "result") | {num_turns, duration_ms, usage}' droid-exec-output.jsonl || true
+            # Print the billed usage from the final result event for the run summary.
+            jq -c 'select(.type == "result") | {num_turns, duration_ms, usage}' droid-exec-output.jsonl || true
+          else
+            TOTAL=$(printf '%s' "$IDS" | wc -w | tr -d ' ')
+            N=0
+            for id in $IDS; do
+              N=$((N+1))
+              echo "=== Forced extraction $N/$TOTAL : arXiv $id"
+              MODE="Today is ${TODAY} (UTC). Forced extraction: extract exactly arXiv ID $id, regardless of the daily report."
+              # pipefail so the droid exec exit code survives the tee, and a
+              # failed paper only marks itself, never the remaining batch.
+              if (set -o pipefail; ./node_modules/.bin/droid exec --auto medium -o json \
+                "$PROMPT
 
-      - name: Upload droid exec transcript
+          ${MODE}" 2>&1 | tee "droid-exec-${id}.jsonl"); then
+                echo "OK $id" >> extraction-status.txt
+              else
+                echo "FAIL $id" >> extraction-status.txt
+              fi
+              jq -c 'select(.type == "result") | {num_turns, duration_ms, usage}' "droid-exec-${id}.jsonl" || true
+            done
+            echo "=== Batch summary"
+            cat extraction-status.txt
+          fi
+
+      - name: Upload droid exec transcripts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: droid-exec-${{ github.run_id }}
-          path: droid-exec-output.jsonl
+          path: |
+            droid-exec*.jsonl
+            extraction-status.txt
           retention-days: 30
           if-no-files-found: ignore
 

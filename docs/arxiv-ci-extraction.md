@@ -7,7 +7,12 @@ the arXiv pipeline (discovery, ranking, full-text gate, reports) runs daily as
 the `arxiv-daily` workflow. The LLM half — paper reading, recipe transcription
 via `droid exec`, and Poietic validation on a macOS runner — runs as
 `arxiv-extract`, chained onto the daily discovery run and available manually
-with an optional forced arXiv ID. Ground truth for validating the CI path: the
+with an optional forced arXiv ID. Dispatch with `arxiv_ids` (comma- or
+newline-separated) to force a whole list: each paper runs in its own
+`droid exec` session so one failure cannot sink the batch, per-paper
+transcripts and an `extraction-status.txt` summary land in the transcript
+artifact, and batches must stay under the 75-minute job timeout (~10 papers at
+the observed ~5 min/paper). Ground truth for validating the CI path: the
 local extraction of
 [arXiv:2610.41042](https://arxiv.org/abs/2610.41042) (2026-12-05), whose recipe,
 simulation results, and checks live in `candidates/2026-12-05/2610.41042/`.
