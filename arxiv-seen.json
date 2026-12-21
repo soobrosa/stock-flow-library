@@ -5472,6 +5472,62 @@
       "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2609.34078",
       "published": "2026-09-28T01:12:57Z"
+    },
+    "2609.33466": {
+      "title": "Life-time patterns of reinfections: epidemic cohorts as traveling waves",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.33466",
+      "published": "2026-09-27T11:19:38Z"
+    },
+    "2609.34026": {
+      "title": "Uncovering Non-Normality in Information Flow: Network Structure and Dynamics of Social Media Cascades",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "version": "3",
+      "families": [
+        "cohort"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-09-27; gate: needs-review",
+      "url": "https://arxiv.org/abs/2609.34026",
+      "published": "2026-09-27T23:36:25Z"
+    },
+    "2609.33709": {
+      "title": "Domain-Adaptive Dual-Gating Mixture of Experts for Generalizable Speech Deepfake Detection",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.33709",
+      "published": "2026-09-27T16:13:43Z"
+    },
+    "2609.33387": {
+      "title": "From Grey-Box to Green-Box: When can Physics-Informed Machine Learning Reduce Carbon Footprints in Structural Health Monitoring?",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "version": "2",
+      "families": [
+        "climate"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.33387",
+      "published": "2026-09-27T09:08:20Z"
     }
   }
 }
