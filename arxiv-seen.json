@@ -5528,6 +5528,160 @@
       "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2609.33387",
       "published": "2026-09-27T09:08:20Z"
+    },
+    "2612.35298": {
+      "title": "Reinforcement Learning for Multitype Epidemic Control",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.35298",
+      "published": "2026-12-21T17:32:55Z"
+    },
+    "2612.35431": {
+      "title": "Simultaneous Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning using Variational Inference",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "process"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.35431",
+      "published": "2026-12-21T18:33:52Z"
+    },
+    "2612.34299": {
+      "title": "On the distribution of $L(σ,χ_d)$ and $L(σ,χ_p)$",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.34299",
+      "published": "2026-12-21T08:39:38Z"
+    },
+    "2612.34269": {
+      "title": "The energy-barrier scale limits passive quantum memory for every local Hamiltonian: One bath measurement bounds private information per site in dimensions $D\\ge2$",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": -3,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.34269",
+      "published": "2026-12-21T08:19:17Z"
+    },
+    "2612.33916": {
+      "title": "NextHAM-V2: Accurate and Symmetry-Exact Hamiltonian Learning for Quantum Responses across the Periodic Table",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": -6,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.33916",
+      "published": "2026-12-21T03:21:13Z"
+    },
+    "2612.34197": {
+      "title": "ContextPainter: Negative Context and Positive Local Modulation for Video Inpainting and Outpainting",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2612.34197",
+      "published": "2026-12-21T07:28:52Z"
+    },
+    "2612.34464": {
+      "title": "Optimal Dynamic Pricing under Price Bounds and Market Penetration Constraints: A Bass Diffusion Approach",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "diffusion"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-22; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.34464",
+      "published": "2026-12-21T10:21:45Z"
+    },
+    "2609.32585": {
+      "title": "Fitness is asymptotically irrelevant under uniform competition in phenotype-structured populations",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.32585",
+      "published": "2026-09-26T12:59:12Z"
+    },
+    "2609.32578": {
+      "title": "Structured Population Models for Follicular Development",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 9,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-26; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.32578",
+      "published": "2026-09-26T12:50:19Z"
+    },
+    "2609.32417": {
+      "title": "Stochastic maximal $L^p$-regularity for non-autonomous evolution equations with fractional derivative in UMD spaces",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.32417",
+      "published": "2026-09-26T09:44:52Z"
+    },
+    "2609.32502": {
+      "title": "TreeRef-BFN: Equivariance-Free De Novo Molecule Generation based on 2D Topology and Internal 3D Geometry",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.32502",
+      "published": "2026-09-26T11:43:38Z"
     }
   }
 }
