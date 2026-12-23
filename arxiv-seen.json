@@ -5682,6 +5682,146 @@
       "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2609.32502",
       "published": "2026-09-26T11:43:38Z"
+    },
+    "2612.37596": {
+      "title": "Structuring contact matrices only by age biases epidemic model outcomes",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.37596",
+      "published": "2026-12-22T17:54:55Z"
+    },
+    "2612.36126": {
+      "title": "Design, Development, and Preliminary Validation of a Novel 9-DOF Hybrid Manipulator for High-Throughput Agricultural Operations",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.36126",
+      "published": "2026-12-22T02:03:55Z"
+    },
+    "2612.37665": {
+      "title": "Independent sets in hypergraphs with forbidden intersections and degree bounds",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.37665",
+      "published": "2026-12-22T18:31:14Z"
+    },
+    "2612.36851": {
+      "title": "Fast Entanglement Spectroscopy Algorithm for Quantum Computers",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.36851",
+      "published": "2026-12-22T11:45:38Z"
+    },
+    "2612.36915": {
+      "title": "Robust Bayesian Inference for ODE Models using Energy Score Informed Power Posteriors",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 11,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-23; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.36915",
+      "published": "2026-12-22T12:30:32Z"
+    },
+    "2612.35874": {
+      "title": "Probabilistic End-to-End Hierarchical Forecasting with Conditional Flow Matching",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.35874",
+      "published": "2026-12-21T21:29:00Z"
+    },
+    "2609.31536": {
+      "title": "Collective impact of opinion formation on agent-based epidemic dynamics",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.31536",
+      "published": "2026-09-25T17:09:08Z"
+    },
+    "2609.30712": {
+      "title": "Disjunctive Submodular Functions: Envelopes and Applications to Inventory and 0-1 Quadratic Optimization",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.30712",
+      "published": "2026-09-25T02:38:16Z"
+    },
+    "2609.30914": {
+      "title": "Cross-Backend QIEO: Universal Runtime Portability across OpenMP5, CUDA, HIP, and Multi-Language Interfaces",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.30914",
+      "published": "2026-09-25T07:25:20Z"
+    },
+    "2609.35845": {
+      "title": "Hyperspherical Semantic Trajectory Analysis: Mapping Technological Diffusion across Academic Preprints, Patent Signals, and Compute Scaling",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "version": "1",
+      "families": [
+        "diffusion"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.35845",
+      "published": "2026-09-25T02:16:20Z"
     }
   }
 }
