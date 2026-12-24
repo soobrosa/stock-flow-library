@@ -5822,6 +5822,161 @@
       "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2609.35845",
       "published": "2026-09-25T02:16:20Z"
+    },
+    "2612.38262": {
+      "title": "Invasion Forced Waves in a Delayed Predator--Prey System: A Perturbation Method, Sharp Speed Thresholds, and Front Separation",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "cohort",
+        "ecology"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+2 matches 2 model families",
+      "url": "https://arxiv.org/abs/2612.38262",
+      "published": "2026-12-23T03:47:56Z"
+    },
+    "2612.39558": {
+      "title": "Trajectory-Adaptive Stopping Rules for Muon and its Variants",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.39558",
+      "published": "2026-12-23T17:22:54Z"
+    },
+    "2612.38900": {
+      "title": "Structured determinants and Smith equivalence of multivariate polynomial matrices",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.38900",
+      "published": "2026-12-23T11:43:39Z"
+    },
+    "2612.38743": {
+      "title": "Non-entangling capacity of the thermal-loss channel",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 7,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2612.38743",
+      "published": "2026-12-23T09:56:45Z"
+    },
+    "2612.38737": {
+      "title": "A Value Function Perturbation Approach to Continuous Network Design",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-24; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.38737",
+      "published": "2026-12-23T09:53:17Z"
+    },
+    "2612.39706": {
+      "title": "The Hofbauer-Sigmund conjecture for three-species Lotka-Volterra systems",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.39706",
+      "published": "2026-12-23T18:37:10Z"
+    },
+    "2612.38942": {
+      "title": "Hamilton--Jacobi Theories in k-Contact Geometry and Their Applications",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.38942",
+      "published": "2026-12-23T12:02:51Z"
+    },
+    "2612.38168": {
+      "title": "Diversity-Preserving RLVR via Information Projection",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.38168",
+      "published": "2026-12-23T02:08:22Z"
+    },
+    "2609.30072": {
+      "title": "PK/PD-integrated Bayesian platform design for phase II dose regimen optimization",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "2",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-24; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.30072",
+      "published": "2026-09-24T16:28:00Z"
+    },
+    "2609.30154": {
+      "title": "Inference of Stability Regimes in Natural Ecological Communities",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.30154",
+      "published": "2026-09-24T17:14:55Z"
+    },
+    "2609.28999": {
+      "title": "On the numerical limitations of dual Koopman von Neumann embeddings for solving conservative nonlinear ordinary differential equations on quantum computers",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "version": "2",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.28999",
+      "published": "2026-09-24T04:08:53Z"
     }
   }
 }
