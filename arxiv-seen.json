@@ -5977,6 +5977,146 @@
       "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +2 explicit ODE / recurrence / balance equations; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
       "url": "https://arxiv.org/abs/2609.28999",
       "published": "2026-09-24T04:08:53Z"
+    },
+    "2612.40346": {
+      "title": "A Case for Forecast-Free Energy Management in Campus and AI Data Center Microgrids Using Online Convex Learning",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.40346",
+      "published": "2026-12-24T05:24:41Z"
+    },
+    "2612.40061": {
+      "title": "Share First, Specialize Later: Temporal Parameter Sharing in Multi-Agent Reinforcement Learning",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.40061",
+      "published": "2026-12-23T23:03:29Z"
+    },
+    "2612.40050": {
+      "title": "Artificial intelligence, energy demand, and territorial governance: A cybernetic threshold framework for data center expansion",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted 2026-12-25; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.40050",
+      "published": "2026-12-23T22:41:46Z"
+    },
+    "2612.39939": {
+      "title": "Persistence of Lotka-Volterra Food Chains",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "deferred",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.39939",
+      "published": "2026-12-23T20:31:50Z"
+    },
+    "2609.28692": {
+      "title": "Driving Epidemic Models with AI Agents: the Epydemix Agent Framework",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "2",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.28692",
+      "published": "2026-09-23T18:31:43Z"
+    },
+    "2609.27283": {
+      "title": "Bayesian calibration of adaptive-behavior SIR models for multi-wave COVID-19 incidence in New York City",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-23; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.27283",
+      "published": "2026-09-23T03:21:00Z"
+    },
+    "2609.27668": {
+      "title": "Topological Inference for Organoids",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.27668",
+      "published": "2026-09-23T10:38:09Z"
+    },
+    "2609.27373": {
+      "title": "Attention Routing Stabilizes Early: Working-Set Inference for Recurrent Language Models",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "3",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.27373",
+      "published": "2026-09-23T05:21:10Z"
+    },
+    "2609.28823": {
+      "title": "Network Design against the Bullwhip Effect in Complex Supply Chains",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.28823",
+      "published": "2026-09-23T22:04:07Z"
+    },
+    "2609.28681": {
+      "title": "Improving Today, Narrowing Tomorrow: Collective Learning, Diversity, and Generativity",
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.28681",
+      "published": "2026-09-23T18:21:58Z"
     }
   }
 }
