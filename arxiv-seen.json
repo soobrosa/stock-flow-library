@@ -6117,6 +6117,62 @@
       "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
       "url": "https://arxiv.org/abs/2609.28681",
       "published": "2026-09-23T18:21:58Z"
+    },
+    "2609.27058": {
+      "title": "Stage-Supervised Latent Reasoning for Single-Shot JavaScript Deobfuscation",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.27058",
+      "published": "2026-09-22T20:59:21Z"
+    },
+    "2609.26473": {
+      "title": "Basic Reproduction Ratios for Almost Periodic Non-Densely Defined Cauchy Problems",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.26473",
+      "published": "2026-09-22T14:19:02Z"
+    },
+    "2612.17426": {
+      "title": "Exact approaches for Radio mean labeling: ILP and SAT",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.17426",
+      "published": "2026-09-22T06:26:13Z"
+    },
+    "2609.25626": {
+      "title": "Behaviors near infinity for mutually enhancing continuous-state population dynamics",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-09-22; gate: needs-review",
+      "url": "https://arxiv.org/abs/2609.25626",
+      "published": "2026-09-22T03:36:13Z"
     }
   }
 }
