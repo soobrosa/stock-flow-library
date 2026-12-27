@@ -6173,6 +6173,90 @@
       "reason": "shortlisted backfill 2026-09-22; gate: needs-review",
       "url": "https://arxiv.org/abs/2609.25626",
       "published": "2026-09-22T03:36:13Z"
+    },
+    "2609.24506": {
+      "title": "Proactive Incentive Regulation in Multi-Agent Systems with Environmental Feedback",
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.24506",
+      "published": "2026-09-21T12:45:49Z"
+    },
+    "2609.24262": {
+      "title": "Equivalent Modeling of Load-Side Systems With Distributed Renewable Generation Considering Fault Responses and Nodal Voltage Coherence",
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 12,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-09-21; gate: needs-review",
+      "url": "https://arxiv.org/abs/2609.24262",
+      "published": "2026-09-21T08:25:01Z"
+    },
+    "2609.25399": {
+      "title": "Self-limited stacking of non-Euclidean colloidal shells: From saddles to caps",
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "version": "1",
+      "families": [
+        "cohort"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.25399",
+      "published": "2026-09-21T20:41:20Z"
+    },
+    "2609.24338": {
+      "title": "Pharmacokinetic State Space Models for Unbiased Prediction of Haemodynamic Collapse",
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.24338",
+      "published": "2026-09-21T09:35:19Z"
+    },
+    "2609.24356": {
+      "title": "Assessment of the N-1 voltage security of a future Nordic energy system",
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.24356",
+      "published": "2026-09-21T09:46:22Z"
+    },
+    "2609.25179": {
+      "title": "Multi-Term Fourier Graph Neural Network with Sample Relationship Learning for Enhanced Remaining Useful Life Prediction",
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.25179",
+      "published": "2026-09-21T14:48:25Z"
     }
   }
 }
