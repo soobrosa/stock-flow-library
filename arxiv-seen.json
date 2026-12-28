@@ -6257,6 +6257,34 @@
       "reason": "+3 flows / rates / transitions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2609.25179",
       "published": "2026-09-21T14:48:25Z"
+    },
+    "2609.23429": {
+      "title": "Liouvillian Response for Temporal Information in Quantum Reservoir Computing",
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-28",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.23429",
+      "published": "2026-09-20T07:49:59Z"
+    },
+    "2609.23426": {
+      "title": "Non-Hermitian Quantum Mechanics I: Instantaneous Self-Energy",
+      "firstSeen": "2026-12-28",
+      "lastSeen": "2026-12-28",
+      "version": "1",
+      "families": [
+        "projects"
+      ],
+      "score": 0,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.23426",
+      "published": "2026-09-20T07:43:46Z"
     }
   }
 }
