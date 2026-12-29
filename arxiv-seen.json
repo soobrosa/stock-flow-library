@@ -6285,6 +6285,90 @@
       "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
       "url": "https://arxiv.org/abs/2609.23426",
       "published": "2026-09-20T07:43:46Z"
+    },
+    "2612.44725": {
+      "title": "Co-Optimizing Storage, Electrolyzer, and Grid Expansion at Nodal Resolution: Implications for German Transmission Planning",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 8,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-29; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.44725",
+      "published": "2026-12-28T12:07:40Z"
+    },
+    "2612.45276": {
+      "title": "Extracting a Bit More from Microscaling Formats",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.45276",
+      "published": "2026-12-28T18:04:44Z"
+    },
+    "2609.22986": {
+      "title": "On a Closed-Loop Controller for the Coevolutionary Model of Actions and Opinions via Broadcasting Information",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.22986",
+      "published": "2026-09-19T12:38:07Z"
+    },
+    "2609.23111": {
+      "title": "Inherit4Rec: Parameter Inheritance for Efficient Scaling of Recommendation Models",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "version": "2",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.23111",
+      "published": "2026-09-19T16:27:51Z"
+    },
+    "2609.22713": {
+      "title": "From daylight to darkness: a nonlocal model of circadian activity cycles",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.22713",
+      "published": "2026-09-19T02:52:16Z"
+    },
+    "2609.35806": {
+      "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29",
+      "version": "2",
+      "families": [
+        "projects"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.35806",
+      "published": "2026-09-19T07:58:51Z"
     }
   }
 }
