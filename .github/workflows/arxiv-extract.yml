@@ -4,6 +4,13 @@
 # comments on the "arXiv model builds" tracking issue — GitHub's default
 # notifications deliver them to the maintainer's inbox.
 #
+# Auto-promotion: the promote job commits every recipe the validate job
+# marked PASS into cases/ (renumbered) plus a notes.md line, and comments the
+# outcome on the tracking issue. needs-review papers never reach a recipe
+# (the extraction prompt refuses to write one) and FAILs fail validation, so
+# validation is the promotion gate; rollback is a plain git revert of the
+# promote commit.
+#
 # Batch mode: dispatch with `arxiv_ids` (comma- or newline-separated) to
 # force a list of papers. Each paper gets its own droid exec session, so one
 # failure or rate-limit error cannot sink the rest; per-paper transcripts and
@@ -235,6 +242,15 @@ jobs:
           cat validation-results.txt
           exit $STATUS
 
+      - name: Ensure validation-results.txt exists (promote job reads it)
+        # A job-level failure (toolchain, clone, …) must still leave the
+        # results file for the promote job and the models artifact.
+        if: always()
+        run: >
+          [ -f validation-results.txt ] ||
+          echo "validate job failed before any recipe was checked — see the job's step logs"
+          > validation-results.txt
+
       - name: Upload models and outputs
         if: always()
         uses: actions/upload-artifact@v4
@@ -243,6 +259,7 @@ jobs:
           path: |
             models/
             output/
+            validation-results.txt
           retention-days: 60
           if-no-files-found: ignore
 
@@ -265,12 +282,98 @@ jobs:
             echo
             echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo "Recipes + assessments: artifact \`candidates-${{ github.run_id }}\`; built models: artifact \`models-${{ github.run_id }}\`."
-            echo "Nothing is promoted into \`cases/\` until reviewed."
+            echo "PASS recipes are auto-promoted into \`cases/\` by the promote job; FAILs stay parked for review."
           } > notification.md
           ISSUE=$(gh issue list --search "arXiv model builds in:title" --state open --json number --jq '.[0].number')
           if [ -z "$ISSUE" ]; then
             ISSUE_URL=$(gh issue create --title "arXiv model builds (review queue)" \
-              --body "Tracking issue: one comment per model build. GitHub notifications deliver these to your inbox; nothing is promoted into cases/ until reviewed.")
+              --body "Tracking issue: one comment per model build. PASS-validated recipes are auto-promoted into cases/; FAILs and needs-review papers stay parked for review.")
             ISSUE="${ISSUE_URL##*/}"
           fi
           gh issue comment "$ISSUE" --body-file notification.md
+
+  promote:
+    # Commit the recipes the validate job marked PASS into cases/. Runs even
+    # when validate failed overall, so PASS recipes never wait behind a FAIL.
+    needs: [extract, validate]
+    if: >-
+      always() &&
+      needs.extract.outputs.has_candidates == 'true' &&
+      needs.validate.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download validated candidates
+        uses: actions/download-artifact@v4
+        with:
+          name: candidates-${{ github.run_id }}
+          path: candidates
+
+      - name: Download validation results
+        uses: actions/download-artifact@v4
+        with:
+          name: models-${{ github.run_id }}
+          path: validate-out
+
+      - name: Promote PASS recipes into cases/
+        id: promote
+        run: |
+          set -o pipefail
+          node scripts/promote_candidates.mjs validate-out/validation-results.txt \
+            "${{ github.run_id }}" | tee promotion.log
+          COUNT=$(grep -c '^PROMOTED ' promotion.log || true)
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push promotions
+        id: commit
+        if: steps.promote.outputs.count != '0'
+        env:
+          GH_REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cases/ reports/arxiv/notes.md
+          {
+            echo "Auto-promote ${{ steps.promote.outputs.count }} validated candidate(s) from CI run ${{ github.run_id }}"
+            echo
+            sed 's/^PROMOTED /- /' promotion.log
+          } > commit-message.txt
+          git commit -F commit-message.txt
+          # A daily report commit can land between validate and promote; rebase
+          # and retry instead of losing the promotion to a non-fast-forward.
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "push attempt $i failed; retrying"
+            sleep 10
+          done
+          echo "push failed after retries" >&2
+          exit 1
+
+      - name: Notify tracking issue (promotions)
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "Auto-promoted ${{ steps.promote.outputs.count }} recipe(s) from run ${{ github.run_id }}:"
+            echo
+            echo '```'
+            sed 's/^PROMOTED //' promotion.log
+            echo '```'
+            echo
+            echo "Commit: ${{ github.server_url }}/${{ github.repository }}/commit/$(git rev-parse HEAD)"
+            echo "Assessments remain in artifact \`candidates-${{ github.run_id }}\`; rollback is a git revert of that commit."
+          } > notification.md
+          ISSUE=$(gh issue list --search "arXiv model builds in:title" --state open --json number --jq '.[0].number')
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --body-file notification.md
+          fi

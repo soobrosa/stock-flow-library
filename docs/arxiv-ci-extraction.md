@@ -49,12 +49,27 @@ What local verification established before writing the workflow:
 | 1. discover | `ubuntu-latest` | existing `arxiv-daily` workflow, unchanged | nothing new |
 | 2. extract | `ubuntu-latest` | droid CLI headless with the loop prompt: reads today's report, picks gate-passing papers (max 3, 1 per family), scaffolds `candidates/`, reads each PDF, transcribes a `cases/*.json` recipe + `assessment.md` | `FACTORY_API_KEY` repo secret |
 | 3. validate | `macos-latest` | provisions the poietic CLI (below), installs poietic-mcp, runs `scripts/build_model.mjs` on each candidate recipe; failures keep their classification and logs | none |
+| 4. promote | `ubuntu-latest` | commits every PASS recipe into `cases/` via `scripts/promote_candidates.mjs` (renumbered, notes.md line) and comments the outcome on the tracking issue | `contents: write` |
+
+## Auto-promotion policy
+
+Validation is the promotion gate. A recipe only exists after the extractor's
+own gate accepted the paper (the extraction prompt refuses to write recipes
+for needs-review papers), and `scripts/build_model.mjs` must pass every
+check. The promote job therefore promotes exactly the PASS recipes of a run —
+the same rule the manual promotions followed (all 8 CI-validated candidates
+parked up to 2026-12-12 were promoted; no PASS candidate was ever rejected on
+review). Judgment lives upstream in extraction and validation; the promote
+step is mechanical renumbering (`case` integer, `N-` slug prefix, file
+rename) plus a `reports/arxiv/notes.md` line. FAILs and job-level failures
+stay parked in the CI artifacts for review. Rollback is a plain `git revert`
+of the promote commit.
 
 Triggering: job 2+3 run on `workflow_dispatch` (with optional `arxiv_id` input)
 while staged; only attach them to the daily schedule after they reproduce the
 local `2610.41042` result. Candidate artifacts are uploaded as workflow artifacts
-(60-day retention); nothing unreviewed is committed to `main`, and `cases/`
-promotion stays a manual step per the extraction plan.
+(60-day retention); the promote job (job 4) commits PASS recipes to `main`
+automatically — see "Auto-promotion policy" above.
 
 ## Poietic CLI provisioning (no daily builds)
 
