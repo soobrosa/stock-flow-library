@@ -6369,6 +6369,118 @@
       "reason": "+3 flows / rates / transitions; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2609.35806",
       "published": "2026-09-19T07:58:51Z"
+    },
+    "2612.47095": {
+      "title": "Trained Spatiotemporal Regularization for Perfusion MRI Deconvolution",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "1",
+      "families": [
+        "pharmacokinetic"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2612.47095",
+      "published": "2026-12-29T18:15:56Z"
+    },
+    "2612.46555": {
+      "title": "Historical steel use shapes the geography of future scrap availability",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.46555",
+      "published": "2026-12-29T13:14:39Z"
+    },
+    "2612.45985": {
+      "title": "Late-Life Prediction of Turbofan Remaining Useful Life from Multisensor Records across Operating Regimes",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2612.45985",
+      "published": "2026-12-29T05:52:32Z"
+    },
+    "2612.17408": {
+      "title": "Effects of infinite parameter limits on the structural identifiability of linear compartment models",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 7,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.17408",
+      "published": "2026-09-18T17:17:05Z"
+    },
+    "2609.21904": {
+      "title": "Compartmental Epidemiological Models: Discussing Fundamental Elements via the SIR Model",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 11,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-18; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.21904",
+      "published": "2026-09-18T15:31:41Z"
+    },
+    "2609.21170": {
+      "title": "Stochastic MPC under Heavy-Tailed Disturbances: An Extreme Value Theory Approach",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "2",
+      "families": [
+        "process"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.21170",
+      "published": "2026-09-18T00:32:40Z"
+    },
+    "2609.21532": {
+      "title": "Critical sets of Latin squares based on autoparatopisms",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 1,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.21532",
+      "published": "2026-09-18T09:24:27Z"
+    },
+    "2609.21500": {
+      "title": "Model-Free Control for Residential Heating: Deployment and Simulation of Nonlinear Data-Enabled Predictive Control",
+      "firstSeen": "2026-12-30",
+      "lastSeen": "2026-12-30",
+      "version": "2",
+      "families": [
+        "materials"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.21500",
+      "published": "2026-09-18T08:49:37Z"
     }
   }
 }
