@@ -6481,6 +6481,118 @@
       "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
       "url": "https://arxiv.org/abs/2609.21500",
       "published": "2026-09-18T08:49:37Z"
+    },
+    "2612.49035": {
+      "title": "Peak heights of arbitrary infection compartments in SIR-type epidemics",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; +1 matches a library domain; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.49035",
+      "published": "2026-12-30T18:22:47Z"
+    },
+    "2612.49009": {
+      "title": "Cross-Layer Cooperative Intelligence in Assistive and Rehabilitative Robots- A Futuristic Perspective",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 flows / rates / transitions; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.49009",
+      "published": "2026-12-30T18:03:08Z"
+    },
+    "2612.47717": {
+      "title": "Multimolecular transmission kinetics on hypergraphs: thresholds, effective exponents and dynamical consequences of higher-order incidence",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 7,
+      "decision": "extractable",
+      "reason": "shortlisted 2026-12-31; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.47717",
+      "published": "2026-12-30T04:14:19Z"
+    },
+    "2612.47701": {
+      "title": "Rare-species loss as a boundary-class transition in noisy Lotka-Volterra communities",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 9,
+      "decision": "needs-review",
+      "reason": "shortlisted 2026-12-31; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.47701",
+      "published": "2026-12-30T03:57:20Z"
+    },
+    "2609.21093": {
+      "title": "A Mean-Field Approach for Safe Routing of Multi-Destination Urban Air Mobility Networks",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "1",
+      "families": [
+        "native-sd"
+      ],
+      "score": 13,
+      "decision": "needs-review",
+      "reason": "shortlisted backfill 2026-09-17; gate: needs-review",
+      "url": "https://arxiv.org/abs/2609.21093",
+      "published": "2026-09-17T21:09:43Z"
+    },
+    "2609.20430": {
+      "title": "The dynamics of early transoceanic voyages: A resource-coupled model of crew health and survival",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 15,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-17; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.20430",
+      "published": "2026-09-17T14:09:51Z"
+    },
+    "2609.20327": {
+      "title": "Near-Optimal Single-Loop Predictor--Corrector Extragradient Method for Strongly Convex--Strongly Concave Minimax Optimization",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "2",
+      "families": [
+        "inventory"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.20327",
+      "published": "2026-09-17T13:02:58Z"
+    },
+    "2609.20535": {
+      "title": "FreqCondNorm: Towards Cross-domain Predictive Maintenance through a Frequency-Conditioned Transformer Foundation Model",
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31",
+      "version": "1",
+      "families": [
+        "reliability"
+      ],
+      "score": -2,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.20535",
+      "published": "2026-09-17T15:07:43Z"
     }
   }
 }
