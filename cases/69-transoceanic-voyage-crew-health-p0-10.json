@@ -1,0 +1,229 @@
+{
+  "case": 69,
+  "domain": "1. Epidemiology / public health",
+  "name": "Transoceanic voyage crew health coupled to provisions, healthy/ill/dead + provisioning level, p0 = 10 (Crokidakis Eqs. 2-6, Fig. 2(a))",
+  "source": "Crokidakis 2026, 'The dynamics of early transoceanic voyages: A resource-coupled model of crew health and survival', arXiv:2609.20430v1 (https://arxiv.org/abs/2609.20430); Sec. 2 incidence lambda(p) = alpha + beta/(1+p) (Eq. 2), health compartments Eqs. (3)-(5), provisioning Eq. (6), survival S = h + i (Eq. 7); Sec. 3 initial conditions h(0) = 1, i(0) = d(0) = 0; Fig. 2(a) scenario p0 = 10, T = 120 days; parameters from the Fig. 2 caption (all day^-1): alpha = 0.001, beta = 0.09, mu = 0.0002, gamma = 0.0007, delta = 0.004, c1 = 0.012, c2 = 0.006, rho = 0.001. Paper clamps p at zero (Sec. 2), so provisions carries no allows_negative flag; p stays well above zero in this scenario. INFERRED: solver and step not stated in the paper, fixed-step rk4 at dt = 0.1 day chosen; healthy_minus_ill is an added diagnostic for the operational crossover h(t_x) = i(t_x) (paper: t_x ~ 80 days for p0 = 10). Checks read from Fig. 2(a) curves at t = 120 days; see candidate assessment.md",
+  "slug": "69-transoceanic-voyage-crew-health-p0-10",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 120,
+    "timeStep": 0.1,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "healthy",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "ill",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "dead",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "provisions",
+      "formula": "10"
+    },
+    {
+      "type": "FlowRate",
+      "name": "falling_ill",
+      "formula": "incidence * healthy"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "gamma * ill"
+    },
+    {
+      "type": "FlowRate",
+      "name": "healthy_death",
+      "formula": "mu * healthy"
+    },
+    {
+      "type": "FlowRate",
+      "name": "ill_death",
+      "formula": "delta * ill"
+    },
+    {
+      "type": "FlowRate",
+      "name": "consumption_healthy",
+      "formula": "c1 * healthy"
+    },
+    {
+      "type": "FlowRate",
+      "name": "consumption_ill",
+      "formula": "c2 * ill"
+    },
+    {
+      "type": "FlowRate",
+      "name": "deterioration",
+      "formula": "rho * provisions"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "incidence",
+      "formula": "alpha + beta / (1 + provisions)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta",
+      "formula": "0.09"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mu",
+      "formula": "0.0002"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.0007"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "delta",
+      "formula": "0.004"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "c1",
+      "formula": "0.012"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "c2",
+      "formula": "0.006"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "rho",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "survival",
+      "formula": "healthy + ill"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "healthy_minus_ill",
+      "formula": "healthy - ill"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_fraction",
+      "formula": "healthy + ill + dead"
+    }
+  ],
+  "flows": [
+    [
+      "healthy",
+      "falling_ill"
+    ],
+    [
+      "falling_ill",
+      "ill"
+    ],
+    [
+      "ill",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "healthy"
+    ],
+    [
+      "healthy",
+      "healthy_death"
+    ],
+    [
+      "healthy_death",
+      "dead"
+    ],
+    [
+      "ill",
+      "ill_death"
+    ],
+    [
+      "ill_death",
+      "dead"
+    ],
+    [
+      "provisions",
+      "consumption_healthy"
+    ],
+    [
+      "provisions",
+      "consumption_ill"
+    ],
+    [
+      "provisions",
+      "deterioration"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "healthy",
+      "finalMin": 0.27,
+      "finalMax": 0.35,
+      "desc": "Fig. 2(a): h(120) ~ 0.31, healthy fraction falls continuously"
+    },
+    {
+      "variable": "ill",
+      "finalMin": 0.47,
+      "finalMax": 0.56,
+      "desc": "Fig. 2(a): i(120) ~ 0.52, ill outnumber healthy at arrival"
+    },
+    {
+      "variable": "dead",
+      "finalMin": 0.14,
+      "finalMax": 0.22,
+      "desc": "Fig. 2(a): d(120) ~ 0.18"
+    },
+    {
+      "variable": "survival",
+      "finalMin": 0.78,
+      "finalMax": 0.86,
+      "desc": "Fig. 2(a): S(120) ~ 0.82, survival stays high while operational capacity collapses (Sec. 3)"
+    },
+    {
+      "variable": "provisions",
+      "finalMin": 7.5,
+      "finalMax": 8.2,
+      "desc": "Fig. 2(a) inset: p falls from 10 to ~7.8-7.9 at t = 120"
+    },
+    {
+      "variable": "healthy_minus_ill",
+      "finalMin": -0.3,
+      "finalMax": -0.12,
+      "desc": "operational crossover t_x ~ 80 days < T (Fig. 2 caption, Sec. 3); Fig. 2(a) gap h - i ~ -0.21 at t = 120"
+    },
+    {
+      "variable": "total_fraction",
+      "finalMin": 0.999,
+      "finalMax": 1.001,
+      "desc": "normalization h + i + d = 1 (Eq. 1)"
+    }
+  ]
+}
