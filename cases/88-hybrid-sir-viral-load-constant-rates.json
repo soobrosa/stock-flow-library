@@ -1,0 +1,160 @@
+{
+  "case": 88,
+  "domain": "1. Epidemiology / public health",
+  "name": "SIR with vital dynamics: compartment masses of the hybrid viral-load SIR model under constant transition rates",
+  "source": "Borsotti & Fontana 2026, 'Existence, regularity, and asymptotic stability in a hybrid SIR model with viral load dynamics', arXiv:2612.12771v1 (https://arxiv.org/abs/2612.12771); macroscopic closure of the kinetic model for constant rates beta_SI(v) = beta, gamma_IR(v) = gamma (Eq. 76, Remark 1 Eq. 77); births epsilon * sum_J rho_J into S and per-compartment mortality epsilon * rho_J from Eq. (1); R0 = beta / (gamma + epsilon) from Remark 1; endemic equilibrium from Eqs. (39)-(41) and (78)-(80); Test 1 parameters beta = 2, gamma = 0.5, epsilon = 0.01 (Sec. 4.1-4.2, Fig. 1 caption R0 = 3.92); initial masses rho_S = 0.999, rho_I = 1e-3, rho_R = 0 and dt = 0.01 with RK4 for the epidemiological step (Sec. 4.1); final time 800 from the Fig. 1 time axis (inferred). Viral-load kinetics (Eqs. 4-5) do not enter the mass equations under constant rates and are omitted; see candidate assessment.md",
+  "slug": "88-hybrid-sir-viral-load-constant-rates",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 800,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "susceptible",
+      "formula": "0.999",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "infectious",
+      "formula": "0.001",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "recovered",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "births",
+      "formula": "epsilon * total_population"
+    },
+    {
+      "type": "FlowRate",
+      "name": "infection",
+      "formula": "beta * susceptible * infectious"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "gamma * infectious"
+    },
+    {
+      "type": "FlowRate",
+      "name": "susceptible_deaths",
+      "formula": "epsilon * susceptible"
+    },
+    {
+      "type": "FlowRate",
+      "name": "infectious_deaths",
+      "formula": "epsilon * infectious"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovered_deaths",
+      "formula": "epsilon * recovered"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta",
+      "formula": "2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "epsilon",
+      "formula": "0.01"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "susceptible + infectious + recovered"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "basic_reproduction_number",
+      "formula": "beta / (gamma + epsilon)"
+    }
+  ],
+  "flows": [
+    [
+      "births",
+      "susceptible"
+    ],
+    [
+      "susceptible",
+      "infection"
+    ],
+    [
+      "infection",
+      "infectious"
+    ],
+    [
+      "infectious",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "recovered"
+    ],
+    [
+      "susceptible",
+      "susceptible_deaths"
+    ],
+    [
+      "infectious",
+      "infectious_deaths"
+    ],
+    [
+      "recovered",
+      "recovered_deaths"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "susceptible",
+      "finalMin": 0.252,
+      "finalMax": 0.258,
+      "desc": "Theorem 4 / Eq. (78): rho_S converges to the endemic value (gamma + epsilon) / beta = 0.255; Fig. 1(D) shows |rho_S - rho_S_inf| far below 1e-6 by t = 800"
+    },
+    {
+      "variable": "infectious",
+      "finalMin": 0.0144,
+      "finalMax": 0.0148,
+      "desc": "Eq. (79): endemic infected mass epsilon (beta - gamma - epsilon) / (beta (gamma + epsilon)) = 0.01461; Fig. 1(D) shows ||nu_I - nu_I_inf||_TV converged by t = 800"
+    },
+    {
+      "variable": "recovered",
+      "finalMin": 0.723,
+      "finalMax": 0.738,
+      "desc": "Eq. (80): endemic recovered mass (gamma / epsilon) rho_I_inf = 0.7304; Fig. 1(D) shows ||nu_R - nu_R_inf||_TV converged by t = 800"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 0.9999,
+      "finalMax": 1.0001,
+      "desc": "Sec. 2.1 and Theorem 1 Step 2c: d/dt (rho_S + rho_I + rho_R) = 0 with total mass normalised to 1"
+    },
+    {
+      "variable": "basic_reproduction_number",
+      "finalMin": 3.91,
+      "finalMax": 3.93,
+      "desc": "Remark 1 and Fig. 1 caption: R_kin = R0 = beta / (gamma + epsilon) = 3.92 > 1 (supercritical, endemic regime)"
+    }
+  ]
+}
