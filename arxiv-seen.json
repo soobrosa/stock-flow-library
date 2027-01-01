@@ -6593,6 +6593,203 @@
       "reason": "+1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
       "url": "https://arxiv.org/abs/2609.20535",
       "published": "2026-09-17T15:07:43Z"
+    },
+    "2612.50478": {
+      "title": "Complexity and Stability of a Bump Function Based Temperature dependent Plankton system",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "compartmental",
+        "climate"
+      ],
+      "score": 13,
+      "decision": "extractable",
+      "reason": "shortlisted 2027-01-01; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.50478",
+      "published": "2026-12-31T13:32:19Z"
+    },
+    "2612.49445": {
+      "title": "Quantifying the opportunities and limitations of reactive vaccination against measles using a Bayesian-stochastic framework",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 8,
+      "decision": "deferred",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2612.49445",
+      "published": "2026-12-30T22:52:03Z"
+    },
+    "2612.49852": {
+      "title": "Spectral Correspondence and Bifurcation Analysis of Differential-Algebraic Equations via Stabilized ODE Completions",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "process"
+      ],
+      "score": 8,
+      "decision": "extractable",
+      "reason": "shortlisted 2027-01-01; gate: extractable",
+      "url": "https://arxiv.org/abs/2612.49852",
+      "published": "2026-12-31T05:55:33Z"
+    },
+    "2612.50726": {
+      "title": "TopoPix: Exhaustive Topology Enumeration of One-Capacitor AMOLED Pixel Circuits With a Diode-Connected Driving TFT",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 3,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.50726",
+      "published": "2026-12-31T15:42:05Z"
+    },
+    "2612.50966": {
+      "title": "Small-Erasure Expansions of Dual Bounds for the $(1,\\infty)$-Constrained BEC",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 6,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.50966",
+      "published": "2026-12-31T17:31:51Z"
+    },
+    "2612.50387": {
+      "title": "Transitions from high to low transport and spontaneous imbalance in interchange-driven Alfvénic turbulence",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 7,
+      "decision": "needs-review",
+      "reason": "shortlisted 2027-01-01; gate: needs-review",
+      "url": "https://arxiv.org/abs/2612.50387",
+      "published": "2026-12-31T12:40:37Z"
+    },
+    "2612.50165": {
+      "title": "Segregated bubbling and multiplicity for a critical Lotka--Volterra system in dimension three",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 equations, parameters, initial conditions; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2612.50165",
+      "published": "2026-12-31T10:04:24Z"
+    },
+    "2612.49444": {
+      "title": "Stochastic Model Predictive Control with Bilinear Gaussian Process-Koopman Models",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": -1,
+      "decision": "rejected",
+      "reason": "+2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.49444",
+      "published": "2026-12-30T22:51:59Z"
+    },
+    "2612.49439": {
+      "title": "Modeling behaviorally mediated biological control of potentially toxic invasive pests",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": -3,
+      "decision": "rejected",
+      "reason": "+1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2612.49439",
+      "published": "2026-12-30T22:47:27Z"
+    },
+    "2609.19291": {
+      "title": "Why Pretraining Fails to Share Cross-Lingual Knowledge",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "compartmental"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +3 equations, parameters, initial conditions; +1 matches 1 model family; -3 primarily conceptual, statistical, or agent-based",
+      "url": "https://arxiv.org/abs/2609.19291",
+      "published": "2026-09-16T18:02:29Z"
+    },
+    "2609.19455": {
+      "title": "The Behavior of Inventories over the Business Cycle: Evidence across Levels of Development",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "inventory"
+      ],
+      "score": 4,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family",
+      "url": "https://arxiv.org/abs/2609.19455",
+      "published": "2026-09-16T21:46:12Z"
+    },
+    "2609.18477": {
+      "title": "A Global Readiness and Sovereignty Capability Model for Post-Quantum Cryptography Migration",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 2,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +2 quantitative simulation or validation; +1 matches 1 model family; -4 mechanical/control-only \"system dynamics\"",
+      "url": "https://arxiv.org/abs/2609.18477",
+      "published": "2026-09-16T11:10:21Z"
+    },
+    "2609.17980": {
+      "title": "On the Optimal Co-location of Data Centers with Renewable Energy Sources in SIDS",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "energy"
+      ],
+      "score": 5,
+      "decision": "rejected",
+      "reason": "+3 explicit stocks / state variables; +1 matches 1 model family; +1 matches a library domain",
+      "url": "https://arxiv.org/abs/2609.17980",
+      "published": "2026-09-16T01:09:19Z"
+    },
+    "2609.18609": {
+      "title": "Optimum foraging area in a three-trophic food chain",
+      "firstSeen": "2027-01-01",
+      "lastSeen": "2027-01-01",
+      "version": "1",
+      "families": [
+        "ecology"
+      ],
+      "score": 9,
+      "decision": "extractable",
+      "reason": "shortlisted backfill 2026-09-16; gate: extractable",
+      "url": "https://arxiv.org/abs/2609.18609",
+      "published": "2026-09-16T12:59:30Z"
     }
   }
 }
