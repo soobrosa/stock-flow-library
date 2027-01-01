@@ -1,0 +1,237 @@
+{
+  "case": 87,
+  "domain": "1. Epidemiology / public health",
+  "name": "Transoceanic voyage crew health under low provisioning (Crokidakis Figs. 3-4, p0 = 1.9, pc = 1, T = 120 days)",
+  "source": "Crokidakis 2026, 'The dynamics of early transoceanic voyages: A resource-coupled model of crew health and survival', arXiv:2609.20430v1 (https://arxiv.org/abs/2609.20430), submitted to Int. J. Mod. Phys. C. DIRECT TRANSCRIPTION: normalized crew fractions h + i + d = 1 (Eq. 1, Sec. 2); illness incidence lambda(p) = alpha + beta / (1 + p) (Eq. 2); dh/dt = -lambda(p) h - mu h + gamma i (Eq. 3), di/dt = lambda(p) h - (gamma + delta) i (Eq. 4), dd/dt = mu h + delta i (Eq. 5), dp/dt = -c1 h - c2 i - rho p (Eq. 6) with p kept at zero on complete depletion (Sec. 2, below Eq. 6); all rates in day^-1; alpha = 0.001, beta = 0.09, mu = 0.0002, gamma = 0.0007, delta = 0.004, c1 = 0.012, c2 = 0.006, rho = 0.001 (Fig. 2 caption, reused for Figs. 3-4); h(0) = 1, i(0) = d(0) = 0 (Sec. 3); survival fraction S = h + i = 1 - d (Eq. 7). Scenario: p0 = 1.9, the largest p0 plotted for the pc = 1.0 series of Fig. 3 (symbols at p0 = 1.0, 1.1, ..., 1.9), integrated to T = 120 days, the maximum voyage duration of Figs. 3-4 (Sec. 3); critical provisioning time t_c defined by p(t_c) = pc (Eq. 8) with pc = 1.0 (Fig. 3). INFERRED/NORMALIZED: (i) the paper does not state its integrator or step; RK4 with dt = 0.1 day is chosen (an independent Python RK4 integration of Eqs. 2-6 gives identical end states to 4 decimals for dt = 1, 0.1 and 0.01 day); (ii) dp/dt is split into two outflows, consumption (c1 h + c2 i) and spoilage (rho p); (iii) the provisions stock is left non-negative (no allows_negative) because the paper explicitly clamps p at zero, and in this scenario p stays far above zero, so the engine guard never engages; (iv) time_above_stress_threshold is an added accounting stock (not in the paper) that accumulates days while p > pc; because p decreases monotonically its final value equals t_c (Eq. 8), capped at T; (v) the Fig. 4 heatmap checks are read at the grid location p0 ~ 1.9-2, T = 120 from color scales and are therefore loose. See candidate assessment.md",
+  "slug": "87-voyage-crew-health-low-provisions",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 120,
+    "timeStep": 0.1,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "healthy",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "ill",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "dead",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "provisions",
+      "formula": "1.9"
+    },
+    {
+      "type": "Stock",
+      "name": "time_above_stress_threshold",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "illness_onset",
+      "formula": "illness_incidence * healthy"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "recovery_rate * ill"
+    },
+    {
+      "type": "FlowRate",
+      "name": "accidental_death",
+      "formula": "healthy_mortality_rate * healthy"
+    },
+    {
+      "type": "FlowRate",
+      "name": "disease_death",
+      "formula": "ill_mortality_rate * ill"
+    },
+    {
+      "type": "FlowRate",
+      "name": "consumption",
+      "formula": "healthy_consumption_rate * healthy + ill_consumption_rate * ill"
+    },
+    {
+      "type": "FlowRate",
+      "name": "spoilage",
+      "formula": "deterioration_rate * provisions"
+    },
+    {
+      "type": "FlowRate",
+      "name": "stress_threshold_clock",
+      "formula": "if(provisions > critical_provision_level, 1, 0)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "baseline_incidence",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "provisioning_risk",
+      "formula": "0.09"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "healthy_mortality_rate",
+      "formula": "0.0002"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "recovery_rate",
+      "formula": "0.0007"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ill_mortality_rate",
+      "formula": "0.004"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "healthy_consumption_rate",
+      "formula": "0.012"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "ill_consumption_rate",
+      "formula": "0.006"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "deterioration_rate",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "illness_incidence",
+      "formula": "baseline_incidence + provisioning_risk / (1 + provisions)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "survival_fraction",
+      "formula": "healthy + ill"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_crew",
+      "formula": "healthy + ill + dead"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "critical_provision_level",
+      "formula": "1"
+    }
+  ],
+  "flows": [
+    [
+      "healthy",
+      "illness_onset"
+    ],
+    [
+      "illness_onset",
+      "ill"
+    ],
+    [
+      "ill",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "healthy"
+    ],
+    [
+      "healthy",
+      "accidental_death"
+    ],
+    [
+      "accidental_death",
+      "dead"
+    ],
+    [
+      "ill",
+      "disease_death"
+    ],
+    [
+      "disease_death",
+      "dead"
+    ],
+    [
+      "provisions",
+      "consumption"
+    ],
+    [
+      "provisions",
+      "spoilage"
+    ],
+    [
+      "stress_threshold_clock",
+      "time_above_stress_threshold"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "time_above_stress_threshold",
+      "finalMin": 104,
+      "finalMax": 116,
+      "desc": "Fig. 3, pc = 1.0 series: the symbol at p0 = 1.9 sits at t_c ~ 110 days (p reaches pc = 1 before the 120-day voyage ends)"
+    },
+    {
+      "variable": "provisions",
+      "finalMin": 0,
+      "finalMax": 1,
+      "desc": "Fig. 3 / Eq. (8): t_c(p0 = 1.9, pc = 1) ~ 110 < T = 120, so p(120) is below pc = 1 but provisions are not yet exhausted to a negative level (p >= 0, Sec. 2)"
+    },
+    {
+      "variable": "survival_fraction",
+      "finalMin": 0.65,
+      "finalMax": 0.76,
+      "desc": "Sec. 3 on Fig. 4 (lower right): for p0 <~ 2 and T >~ 100 approximately 70% of the initial crew is alive at arrival"
+    },
+    {
+      "variable": "healthy",
+      "finalMin": 0,
+      "finalMax": 0.1,
+      "desc": "Sec. 3 on Fig. 4 (upper left): in the same region only a small fraction remains healthy (deep purple, h ~ 0 at p0 ~ 2, T = 120)"
+    },
+    {
+      "variable": "ill",
+      "finalMin": 0.55,
+      "finalMax": 0.75,
+      "desc": "Sec. 3 on Fig. 4 (upper right): a large part of the surviving population is ill (i ~ 0.65 at p0 ~ 2, T = 120)"
+    },
+    {
+      "variable": "dead",
+      "finalMin": 0.24,
+      "finalMax": 0.33,
+      "desc": "Fig. 4 (lower left): mortality is concentrated at long voyages and low provisioning, reaching the top of the 0-0.3 color scale near p0 ~ 2, T = 120"
+    },
+    {
+      "variable": "total_crew",
+      "finalMin": 0.9999,
+      "finalMax": 1.0001,
+      "desc": "normalization h + i + d = 1 for all t (Eq. 1; death is absorbing, the crew is closed)"
+    }
+  ]
+}

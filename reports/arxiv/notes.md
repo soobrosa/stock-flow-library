@@ -21,3 +21,19 @@
 2026-12-31: auto-promoted from CI run 52985148156 (arXiv 2609.20430) -> cases/70-transoceanic-voyage-crew-health-p0-15.json
 2027-01-01: auto-promoted from CI run 53157560360 (arXiv 2609.18609) -> cases/71-three-trophic-food-chain-mean-field-coexistence.json
 2027-01-01: auto-promoted from CI run 53157560360 (arXiv 2609.18609) -> cases/72-three-trophic-food-chain-mean-field-top-predator-exclusion.json
+2026-12-10: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2610.21079) -> cases/73-multivariate-gamma-degradation-mean-paths.json
+2026-12-19: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2609.37703) -> cases/74-weighted-competition-limit-cycle.json
+2026-12-20: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2608.15356) -> cases/75-pk-escape-survival-functional-bolus.json
+2026-12-20: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2609.37703) -> cases/76-weighted-competition-limit-cycle.json
+2026-12-20: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2612.10932) -> cases/77-vascular-collapse-single-20gy.json
+2026-12-20: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2612.10932) -> cases/78-vascular-collapse-3x10gy-biweekly.json
+2026-12-20: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2612.10932) -> cases/79-vascular-collapse-3x10gy-every-2-days.json
+2026-12-20: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2612.10932) -> cases/80-vascular-collapse-35x2gy-daily.json
+2026-12-22: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2609.32578) -> cases/81-follicle-size-maturity-estradiol.json
+2026-12-24: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2609.30072) -> cases/82-pkpd-il6-turnover-reference-regimen.json
+2026-12-30: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2609.21904) -> cases/83-sir-measles-continuous.json
+2026-12-30: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2609.21904) -> cases/84-sir-measles-basic-discrete.json
+2026-12-30: auto-promoted from CI run local-backfill-2027-01-01 (arXiv 2609.21904) -> cases/85-sir-measles-exponential-discrete.json
+2026-12-20: hand-promoted (paper already in library; skipped by promote dedup) from local backfill of CI artifacts (arXiv 2610.18244) -> cases/86-lymphocyte-generations-f5-hypoexponential.json
+2026-12-20: hand-promoted (paper already in library; skipped by promote dedup) from local backfill of CI artifacts (arXiv 2609.20430) -> cases/87-voyage-crew-health-low-provisions.json
+2027-01-01: local backfill of the CI artifacts parked before auto-promote went live (runs Dec 10-30): revalidated all 18 candidate recipes locally against the same pinned toolchain (18/18 PASS), promoted 15 -> cases 73-87. The gamma-degradation FAIL (run 48480703146) fixed on review: Proposition-1 correlation auxiliaries evaluate 0/0 = NaN in the t = 0 row (all stocks start at 0, and the engine rejects any non-numeric cell), denominators now guarded with max(..., 1e-12) -> case 73; rule added to EXTRACTION_PROMPT.md. promote_candidates.mjs URL dedup fixed to substring match: prose-style source strings hid already-promoted papers (the first promote pass briefly duplicated the whole set; wiped before commit). Two paper-level dedup skips were genuinely new cases and hand-promoted: lymphocyte F5 (86), voyage low-provisions (87). Library now 52 cases (36-87), all validated.

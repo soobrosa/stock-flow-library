@@ -49,6 +49,11 @@ optional forced arXiv ID) after these instructions.
   rescales a stock's outflows to the stock value whenever the outflow *rate*
   exceeds the stock level, which silently distorts any stock that turns over
   faster than once per time unit (e.g. second-order kinetics, predation).
+- **Guard every ratio auxiliary whose denominator is zero at the initial time
+  with `max(denominator, 1e-12)`.** The engine rejects any non-numeric cell in
+  the simulation output, so a 0/0 in the t = 0 row (correlations, shares, or
+  normalized ratios over stocks that all start at 0) fails the whole build
+  even though every check passes.
   Papers' ODEs do not clamp; a transcription that clamps will fail its checks
   or, worse, pass wrong ones.
 - If the model cannot be transcribed faithfully (missing parameters, unclear

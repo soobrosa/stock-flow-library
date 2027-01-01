@@ -1,0 +1,168 @@
+{
+  "case": 85,
+  "domain": "1. Epidemiology / public health",
+  "name": "Exponential (discrete Kermack-McKendrick) SIR, frequency-dependent Bernoulli transmission (measles example)",
+  "slug": "85-sir-measles-exponential-discrete",
+  "source": {
+    "citation": "Barz, Furlanetto & Sasse (2026), Compartmental Epidemiological Models: Discussing Fundamental Elements via the SIR Model",
+    "url": "https://arxiv.org/abs/2609.21904",
+    "version": "v1",
+    "equationsUsed": "Eqs. 81-83 (S_{i+1} = exp(-beta' I_i / N) S_i, I_{i+1} = S_i - S_{i+1} + (1 - gamma) I_i, R_{i+1} = gamma I_i + R_i), escape probability exp(-beta' I / N) from Eqs. 74-77; Sec. 9.3 / Fig. 4 (basic vs exponential discrete models). Sec. 9.3 does not restate parameters; beta' = 1.5, gamma = 0.12, S0 = 4999, I0 = 1, R0 = 0, N = 5000, T = 50 are taken from the authors' notebook sir_disc_exp.ipynb (ref. [40]), which runs the exponential model with the same values as Sec. 9.1 (Fig. 4's basic curves coincide with Fig. 2).",
+    "scope": "Direct transcription under euler with timeStep 1: infection = S (1 - exp(-beta' I / N)) is exactly the incidence S_i - S_{i+1}. exp is written as euler_number ^ x (the engine's ^ operator; euler_number is the mathematical constant e, not a model parameter). peak_infectious / peak_update / observer_step are a measurement-only running-maximum observer. See candidate assessment.md."
+  },
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 50,
+    "timeStep": 1,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "susceptible",
+      "formula": "4999",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "infectious",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "recovered",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "infection",
+      "formula": "susceptible * (1 - escape_probability)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "escape_probability",
+      "formula": "euler_number ^ (0 - beta_prime * infectious / population_n)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "euler_number",
+      "formula": "2.718281828459045"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "gamma * infectious"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta_prime",
+      "formula": "1.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.12"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "population_n",
+      "formula": "5000"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "basic_reproduction_number",
+      "formula": "beta_prime / gamma"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "susceptible + infectious + recovered"
+    },
+    {
+      "type": "Stock",
+      "name": "peak_infectious",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "peak_update",
+      "formula": "max(0, infectious - peak_infectious) / observer_step"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "observer_step",
+      "formula": "1"
+    }
+  ],
+  "flows": [
+    [
+      "susceptible",
+      "infection"
+    ],
+    [
+      "infection",
+      "infectious"
+    ],
+    [
+      "infectious",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "recovered"
+    ],
+    [
+      "peak_update",
+      "peak_infectious"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "peak_infectious",
+      "finalMin": 3450,
+      "finalMax": 3650,
+      "desc": "Sec. 9.3 / Fig. 4: the exponential model 'smooths' the basic model's peak; the dashed I (exponential) curve peaks at about 0.71 of N on day 12 (digitized 0.713; no numeric value in the text); band 69%-73% of N"
+    },
+    {
+      "variable": "susceptible",
+      "finalMin": 0,
+      "finalMax": 25,
+      "desc": "Fig. 4: S (exponential) stays non-negative by construction (S_{i+1} = e^{-Lambda} S_i) and is about 0 at t = 50"
+    },
+    {
+      "variable": "infectious",
+      "finalMin": 10,
+      "finalMax": 60,
+      "desc": "Sec. 9 text: 'the epidemic is nearly over after approximately 50 days'; the paper's figure puts I(50)/N at about 0.005-0.008 (digitized), band 0.2%-1.2% of N"
+    },
+    {
+      "variable": "recovered",
+      "finalMin": 4925,
+      "finalMax": 4995,
+      "desc": "paper figure: R(50)/N is about 0.993-0.995 (digitized); band 98.5%-99.9% of N = 5000"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 4999.99,
+      "finalMax": 5000.01,
+      "desc": "Sec. 4: closed system, N = S + I + R constant (= S0 + I0 + R0 = 5000, Sec. 9.1)"
+    },
+    {
+      "variable": "basic_reproduction_number",
+      "finalMin": 12.49,
+      "finalMax": 12.51,
+      "desc": "Sec. 9.1: R'0 = beta'/gamma = 12.5 (Eq. 52)"
+    }
+  ]
+}

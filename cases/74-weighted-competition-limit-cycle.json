@@ -1,0 +1,316 @@
+{
+  "case": 74,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "Three-state phenotypic switching under weighted competition: sustained oscillation (counterexample to fitness irrelevance)",
+  "source": "Fassoni 2026, 'Stochastic gradient descent on the epigenetic landscape: a unified framework for cellular plasticity, tumor heterogeneity, and the asymptotic irrelevance of fitness', arXiv:2609.37703v1 (https://arxiv.org/abs/2609.37703). n-compartment model Eq. (2)/(4), u_i' = r_i u_i g + sum_j (k_ji u_j - k_ij u_i), with the weighted competition of Sec. 2.2 ('How far can uniform competition be relaxed?'): g = g(W) = 1 - W, W = sum_j w_j u_j. All parameters from Appendix A, Remark 2: cyclic switching 1 -> 2 -> 3 -> 1 at rate 0.2, reverse switching 2 -> 1, 3 -> 2, 1 -> 3 at rate 0.001, r = (30, 0.01, 0.01), w = (0.001, 0.001, 1); unique positive equilibrium u_eq = (500/501)(1, 1, 1), U_eq = 1500/501. Reported behaviour (Remark 2, Fig. 5): u_eq unstable (eigenvalues 0.310 +/- 0.928i, -1.262), attracting limit cycle of period about 15.5 with U oscillating between about 1.5 and about 43. FROM THE AUTHOR'S COMPANION CODE (fig2_competition.py in github.com/arturfassoni/sgd-epigenetic-landscape-review, cited under Data availability; not stated in the v1 text): initial state u(0) = 1.02 u_eq, run length 700, cycle statistics measured on t in [500, 700]. INFERRED/NORMALIZED: (i) the reaction term r_i u_i g(W) is split into non-negative proliferation and crowding_loss flows (g changes sign along the cycle); (ii) the solver is rk4 with dt = 0.01 instead of the author's LSODA (rtol 1e-10); (iii) cycle_max_total and cycle_min_total are added observer stocks (not in the paper) that record the extremes of U over the author's window t in [500, 700] by first-order tracking with time constant 0.02. Period is not checked (final-value checks only). See candidate assessment.md",
+  "slug": "74-weighted-competition-limit-cycle",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 700,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "state_1",
+      "formula": "1.0179640718562875",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "state_2",
+      "formula": "1.0179640718562875",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "state_3",
+      "formula": "1.0179640718562875",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "cycle_max_total",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "cycle_min_total",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "switch_1_to_2",
+      "formula": "forward_switch_rate * state_1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "switch_2_to_3",
+      "formula": "forward_switch_rate * state_2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "switch_3_to_1",
+      "formula": "forward_switch_rate * state_3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "switch_2_to_1",
+      "formula": "reverse_switch_rate * state_2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "switch_3_to_2",
+      "formula": "reverse_switch_rate * state_3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "switch_1_to_3",
+      "formula": "reverse_switch_rate * state_1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "proliferation_1",
+      "formula": "proliferation_rate_1 * state_1 * max(0, growth_modulation)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "proliferation_2",
+      "formula": "proliferation_rate_2 * state_2 * max(0, growth_modulation)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "proliferation_3",
+      "formula": "proliferation_rate_3 * state_3 * max(0, growth_modulation)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "crowding_loss_1",
+      "formula": "proliferation_rate_1 * state_1 * max(0, -growth_modulation)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "crowding_loss_2",
+      "formula": "proliferation_rate_2 * state_2 * max(0, -growth_modulation)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "crowding_loss_3",
+      "formula": "proliferation_rate_3 * state_3 * max(0, -growth_modulation)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "cycle_max_rise",
+      "formula": "if(time > cycle_window_start - half_step, max(0, total_population - cycle_max_total) / tracking_time, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "cycle_min_rise",
+      "formula": "if(time > cycle_window_start - half_step, 0, max(0, total_population - cycle_min_total) / tracking_time)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "cycle_min_fall",
+      "formula": "max(0, cycle_min_total - total_population) / tracking_time"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "forward_switch_rate",
+      "formula": "0.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "reverse_switch_rate",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "proliferation_rate_1",
+      "formula": "30"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "proliferation_rate_2",
+      "formula": "0.01"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "proliferation_rate_3",
+      "formula": "0.01"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "competition_weight_1",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "competition_weight_2",
+      "formula": "0.001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "competition_weight_3",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "weighted_population",
+      "formula": "competition_weight_1 * state_1 + competition_weight_2 * state_2 + competition_weight_3 * state_3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "growth_modulation",
+      "formula": "1 - weighted_population"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "state_1 + state_2 + state_3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "equilibrium_total",
+      "formula": "1500 / 501"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "cycle_window_start",
+      "formula": "500"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "half_step",
+      "formula": "0.005"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "tracking_time",
+      "formula": "0.02"
+    }
+  ],
+  "flows": [
+    [
+      "state_1",
+      "switch_1_to_2"
+    ],
+    [
+      "switch_1_to_2",
+      "state_2"
+    ],
+    [
+      "state_2",
+      "switch_2_to_3"
+    ],
+    [
+      "switch_2_to_3",
+      "state_3"
+    ],
+    [
+      "state_3",
+      "switch_3_to_1"
+    ],
+    [
+      "switch_3_to_1",
+      "state_1"
+    ],
+    [
+      "state_2",
+      "switch_2_to_1"
+    ],
+    [
+      "switch_2_to_1",
+      "state_1"
+    ],
+    [
+      "state_3",
+      "switch_3_to_2"
+    ],
+    [
+      "switch_3_to_2",
+      "state_2"
+    ],
+    [
+      "state_1",
+      "switch_1_to_3"
+    ],
+    [
+      "switch_1_to_3",
+      "state_3"
+    ],
+    [
+      "proliferation_1",
+      "state_1"
+    ],
+    [
+      "proliferation_2",
+      "state_2"
+    ],
+    [
+      "proliferation_3",
+      "state_3"
+    ],
+    [
+      "state_1",
+      "crowding_loss_1"
+    ],
+    [
+      "state_2",
+      "crowding_loss_2"
+    ],
+    [
+      "state_3",
+      "crowding_loss_3"
+    ],
+    [
+      "cycle_max_rise",
+      "cycle_max_total"
+    ],
+    [
+      "cycle_min_rise",
+      "cycle_min_total"
+    ],
+    [
+      "cycle_min_total",
+      "cycle_min_fall"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "cycle_max_total",
+      "finalMin": 40,
+      "finalMax": 46,
+      "desc": "Remark 2 / Fig. 5b: along the attracting limit cycle the total population peaks at about 43, far above U_eq = 1500/501 (about 3), so the unstable equilibrium is not approached"
+    },
+    {
+      "variable": "cycle_min_total",
+      "finalMin": 1.35,
+      "finalMax": 1.65,
+      "desc": "Remark 2 / Fig. 5b: along the limit cycle the total population dips to about 1.5"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 1.35,
+      "finalMax": 46,
+      "desc": "Remark 2: at t = 700 the state lies on the limit cycle, so U is within the reported oscillation range (about 1.5 to 43); phase at t = 700 is not reported"
+    },
+    {
+      "variable": "state_1",
+      "finalMin": 0,
+      "desc": "Appendix A, proof of Theorem 1, Step 1: solutions of Eq. (4) stay nonnegative"
+    }
+  ]
+}

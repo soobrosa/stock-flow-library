@@ -1,0 +1,158 @@
+{
+  "case": 83,
+  "domain": "1. Epidemiology / public health",
+  "name": "Basic continuous SIR, frequency-dependent transmission (measles example)",
+  "slug": "83-sir-measles-continuous",
+  "source": {
+    "citation": "Barz, Furlanetto & Sasse (2026), Compartmental Epidemiological Models: Discussing Fundamental Elements via the SIR Model",
+    "url": "https://arxiv.org/abs/2609.21904",
+    "version": "v1",
+    "equationsUsed": "Eqs. 43-45 (continuous SIR with frequency-dependent transmission, Phi_SI = beta' S I / N, Eq. 42; Phi_IR = gamma I, Eq. 12); Eq. 52 (R'0 = beta'/gamma); Sec. 9.1-9.2 parameters beta' = 1.5 /day, gamma = 0.12 /day, S0 = 4999, I0 = 1, R0 = 0, N = 5000, T = 50 days; reported result Sec. 9.2 / Fig. 3 (peak I about 72% of N on day 8, epidemic nearly over by day 50). Parameters confirmed against the authors' notebook sir_basic_cont.ipynb (ref. [40], github.com/fernandodeeke/epidemy).",
+    "scope": "Direct transcription. Inferred: fixed rk4 timeStep 0.05 (paper integrates with adaptive RK45 and plots 500 points over [0, 50]); peak_infectious / peak_update / observer_step are a measurement-only running-maximum observer (not part of the paper's model) so the paper's reported peak can be checked with final-value checks. See candidate assessment.md."
+  },
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 50,
+    "timeStep": 0.05,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "susceptible",
+      "formula": "4999",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "infectious",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "recovered",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "infection",
+      "formula": "beta_prime * susceptible * infectious / population_n"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "gamma * infectious"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta_prime",
+      "formula": "1.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.12"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "population_n",
+      "formula": "5000"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "basic_reproduction_number",
+      "formula": "beta_prime / gamma"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "susceptible + infectious + recovered"
+    },
+    {
+      "type": "Stock",
+      "name": "peak_infectious",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "peak_update",
+      "formula": "max(0, infectious - peak_infectious) / observer_step"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "observer_step",
+      "formula": "0.05"
+    }
+  ],
+  "flows": [
+    [
+      "susceptible",
+      "infection"
+    ],
+    [
+      "infection",
+      "infectious"
+    ],
+    [
+      "infectious",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "recovered"
+    ],
+    [
+      "peak_update",
+      "peak_infectious"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "peak_infectious",
+      "finalMin": 3500,
+      "finalMax": 3700,
+      "desc": "Sec. 9.2: the continuous model peaks at approximately 72% of the population on the eighth day (Fig. 3 digitized: 0.718 at t = 8.2); band 70%-74% of N"
+    },
+    {
+      "variable": "susceptible",
+      "finalMin": 0,
+      "finalMax": 25,
+      "desc": "Fig. 3: susceptibles are exhausted (S(50)/N is about 0); R'0 = 12.5"
+    },
+    {
+      "variable": "infectious",
+      "finalMin": 10,
+      "finalMax": 60,
+      "desc": "Sec. 9 text: 'the epidemic is nearly over after approximately 50 days'; the paper's figure puts I(50)/N at about 0.005-0.008 (digitized), band 0.2%-1.2% of N"
+    },
+    {
+      "variable": "recovered",
+      "finalMin": 4925,
+      "finalMax": 4995,
+      "desc": "paper figure: R(50)/N is about 0.993-0.995 (digitized); band 98.5%-99.9% of N = 5000"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 4999.99,
+      "finalMax": 5000.01,
+      "desc": "Sec. 4: closed system, N = S + I + R constant (= S0 + I0 + R0 = 5000, Sec. 9.1)"
+    },
+    {
+      "variable": "basic_reproduction_number",
+      "finalMin": 12.49,
+      "finalMax": 12.51,
+      "desc": "Sec. 9.1: R'0 = beta'/gamma = 12.5 (Eq. 52)"
+    }
+  ]
+}

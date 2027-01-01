@@ -70,7 +70,11 @@ for (const recipePath of passPaths.sort()) {
   // candidates/<date>/<arxiv-id>/cases/<file>.json
   const [, date, arxivId] = recipePath.split('/');
   const url = `https://arxiv.org/abs/${arxivId}`;
-  if (existingUrls.has(url) || [...existingUrls].some((u) => u.startsWith(url))) {
+  // Substring match: sources are usually prose ("Author 2026, 'Title',
+  // arXiv:2612.10932v1 (https://arxiv.org/abs/2612.10932); ...") where the
+  // URL sits mid-string, so a startsWith check lets already-promoted papers
+  // through and duplicates the whole case set.
+  if (existingUrls.has(url) || [...existingUrls].some((u) => u.includes(url))) {
     console.log(`SKIP ${recipePath} — arXiv ${arxivId} already has a case in the library.`);
     continue;
   }

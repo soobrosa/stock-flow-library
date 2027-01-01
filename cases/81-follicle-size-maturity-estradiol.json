@@ -1,0 +1,409 @@
+{
+  "case": 81,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "Ovarian follicle size-maturity competition with estradiol output, cow 419 first wave (Christhuraj et al. Eq. 45, 53-54, Fig. 3 list f)",
+  "source": "Christhuraj, Iuliano & Lange 2026, 'Structured Population Models for Follicular Development', arXiv:2609.32578v1 (https://arxiv.org/abs/2609.32578); Section 2.3 maturity-dependent size-stage ODEs Eq. (45a)-(45b) (first-moment reduction of PSPM Eq. (44), Theorem 1) for N = 3 follicles, size competition from Lange et al. 2019 Eq. (36); Section 2.4 estradiol Eq. (53) (Stotzel et al. 2012 bovine model, c_E2_Foll = 2.19, c_E2 = 1.23) driven by Eq. (54) Foll^2 = (epsilon/xi)^nu * sum_i (x_i^nu - s_i^nu); all parameters and initial conditions from Fig. 3 (cow 419, wave 1, Cummins et al. 2012 data): gamma = 0.0705, eta = 0.00558, kappa = 0.000162, nu = 2.475, xi = 15.3 mm, x(0) = (2.92, 2.79, 2.34) mm, alpha = 0.033 /mm/day (unit from Fig. 5), epsilon = 1, E2(0) = 0.3, s(0) = list (f) = (0.31, 0.21, 0.11) mm (the list reused in Fig. 4 / Eq. 49). INFERRED: horizon 0..11 days from the extent of the plotted Fig. 3 curves (paper gives no explicit final time); paper integrates with the Mathematica ODE solver (Sec. A.2), fixed-step rk4 at dt = 0.01 day chosen here; each net ODE right-hand side is split into non-negative inflow/outflow pairs (growth gamma term vs. competition kappa term, maturation alpha term) with identical sum, valid because 0 < s_i < x_i < xi (Prop. 10); E2 axis is labelled pg/ml in Fig. 3 although Stotzel et al. state normalized units (Sec. 2.4). Checks are digitized from the Fig. 3 vector paths at t = 11 d; see candidate assessment.md",
+  "slug": "81-follicle-size-maturity-estradiol",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 11,
+    "timeStep": 0.01,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "diameter_1",
+      "formula": "2.92",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "diameter_2",
+      "formula": "2.79",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "diameter_3",
+      "formula": "2.34",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "maturity_1",
+      "formula": "0.31",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "maturity_2",
+      "formula": "0.21",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "maturity_3",
+      "formula": "0.11",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "estradiol",
+      "formula": "0.3",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "size_growth_1",
+      "formula": "diameter_1 * headroom_1 * gamma"
+    },
+    {
+      "type": "FlowRate",
+      "name": "size_suppression_1",
+      "formula": "diameter_1 * headroom_1 * kappa * competition_1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturity_growth_1",
+      "formula": "maturity_1 * headroom_1 * gamma"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturity_suppression_1",
+      "formula": "maturity_1 * headroom_1 * kappa * competition_1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturation_1",
+      "formula": "alpha * maturity_1 * (diameter_1 - maturity_1)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "size_growth_2",
+      "formula": "diameter_2 * headroom_2 * gamma"
+    },
+    {
+      "type": "FlowRate",
+      "name": "size_suppression_2",
+      "formula": "diameter_2 * headroom_2 * kappa * competition_2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturity_growth_2",
+      "formula": "maturity_2 * headroom_2 * gamma"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturity_suppression_2",
+      "formula": "maturity_2 * headroom_2 * kappa * competition_2"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturation_2",
+      "formula": "alpha * maturity_2 * (diameter_2 - maturity_2)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "size_growth_3",
+      "formula": "diameter_3 * headroom_3 * gamma"
+    },
+    {
+      "type": "FlowRate",
+      "name": "size_suppression_3",
+      "formula": "diameter_3 * headroom_3 * kappa * competition_3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturity_growth_3",
+      "formula": "maturity_3 * headroom_3 * gamma"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturity_suppression_3",
+      "formula": "maturity_3 * headroom_3 * kappa * competition_3"
+    },
+    {
+      "type": "FlowRate",
+      "name": "maturation_3",
+      "formula": "alpha * maturity_3 * (diameter_3 - maturity_3)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "estradiol_secretion",
+      "formula": "c_e2_foll * foll_squared"
+    },
+    {
+      "type": "FlowRate",
+      "name": "estradiol_clearance",
+      "formula": "c_e2 * estradiol"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.0705"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "eta",
+      "formula": "0.00558"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "kappa",
+      "formula": "0.000162"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "nu",
+      "formula": "2.475"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "xi",
+      "formula": "15.3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha",
+      "formula": "0.033"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "epsilon",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "c_e2_foll",
+      "formula": "2.19"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "c_e2",
+      "formula": "1.23"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "size_power_1",
+      "formula": "diameter_1 ^ nu"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "size_power_2",
+      "formula": "diameter_2 ^ nu"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "size_power_3",
+      "formula": "diameter_3 ^ nu"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "competition_1",
+      "formula": "eta * size_power_1 + size_power_2 + size_power_3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "competition_2",
+      "formula": "eta * size_power_2 + size_power_1 + size_power_3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "competition_3",
+      "formula": "eta * size_power_3 + size_power_1 + size_power_2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "headroom_1",
+      "formula": "xi - diameter_1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "headroom_2",
+      "formula": "xi - diameter_2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "headroom_3",
+      "formula": "xi - diameter_3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "foll_squared",
+      "formula": "(epsilon / xi) ^ nu * ((size_power_1 - maturity_1 ^ nu) + (size_power_2 - maturity_2 ^ nu) + (size_power_3 - maturity_3 ^ nu))"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "relative_maturity_1",
+      "formula": "maturity_1 / diameter_1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "relative_maturity_2",
+      "formula": "maturity_2 / diameter_2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "relative_maturity_3",
+      "formula": "maturity_3 / diameter_3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "dominance_index",
+      "formula": "gamma / kappa / xi ^ nu + 1 - eta"
+    }
+  ],
+  "flows": [
+    [
+      "size_growth_1",
+      "diameter_1"
+    ],
+    [
+      "diameter_1",
+      "size_suppression_1"
+    ],
+    [
+      "maturity_growth_1",
+      "maturity_1"
+    ],
+    [
+      "maturity_1",
+      "maturity_suppression_1"
+    ],
+    [
+      "maturation_1",
+      "maturity_1"
+    ],
+    [
+      "size_growth_2",
+      "diameter_2"
+    ],
+    [
+      "diameter_2",
+      "size_suppression_2"
+    ],
+    [
+      "maturity_growth_2",
+      "maturity_2"
+    ],
+    [
+      "maturity_2",
+      "maturity_suppression_2"
+    ],
+    [
+      "maturation_2",
+      "maturity_2"
+    ],
+    [
+      "size_growth_3",
+      "diameter_3"
+    ],
+    [
+      "diameter_3",
+      "size_suppression_3"
+    ],
+    [
+      "maturity_growth_3",
+      "maturity_3"
+    ],
+    [
+      "maturity_3",
+      "maturity_suppression_3"
+    ],
+    [
+      "maturation_3",
+      "maturity_3"
+    ],
+    [
+      "estradiol_secretion",
+      "estradiol"
+    ],
+    [
+      "estradiol",
+      "estradiol_clearance"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "diameter_1",
+      "finalMin": 15.15,
+      "finalMax": 15.3,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path: dominant (blue) follicle diameter 15.26 mm, saturating at xi = 15.3 mm (cannot exceed xi, Thm 9); range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "diameter_2",
+      "finalMin": 0.38,
+      "finalMax": 0.6,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path: atretic (orange) follicle diameter 0.48 mm after peaking at ~9.3 mm near day 4.9; range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "diameter_3",
+      "finalMin": 0.025,
+      "finalMax": 0.045,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path: atretic (green) follicle diameter 0.034 mm after peaking at ~6.7 mm near day 2.7; range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "maturity_1",
+      "finalMin": 13.15,
+      "finalMax": 13.6,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path, top-right panel, initial-value list (f) (dotted blue): total maturity 13.38 mm; range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "maturity_2",
+      "finalMin": 0.16,
+      "finalMax": 0.27,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path, top-right panel, list (f) (dotted orange): 0.21 mm after peaking at ~2.6 mm near day 6.7; range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "maturity_3",
+      "finalMin": 0.003,
+      "finalMax": 0.009,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path, top-right panel, list (f) (dotted green): 0.006 mm, at the plot floor; range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "estradiol",
+      "finalMin": 0.62,
+      "finalMax": 0.71,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path, bottom-left panel, list (f) (dotted dark curve): E2 = 0.667 after dip to 0.22 at day 0.6 and peak 1.39 at day 6.7; range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "relative_maturity_1",
+      "finalMin": 0.86,
+      "finalMax": 0.89,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path, bottom-right panel, list (f): dominant follicle s/x = 0.877, rising toward 1 (Prop. 10); range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "relative_maturity_2",
+      "finalMin": 0.41,
+      "finalMax": 0.46,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path, bottom-right panel, list (f): atretic follicle s/x plateaus at 0.438 ('dies in place', Sec. 2.3); range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "relative_maturity_3",
+      "finalMin": 0.128,
+      "finalMax": 0.142,
+      "desc": "Fig. 3 (cow 419, wave 1), model curve at t = 11 d (right end of plotted horizon), read from the PDF vector path, bottom-right panel, list (f): atretic follicle s/x plateaus at 0.135; range covers the digitized value plus the spread from the half-unit rounding of the printed parameters (gamma, eta, kappa, nu, xi, alpha)"
+    },
+    {
+      "variable": "dominance_index",
+      "finalMin": 1,
+      "finalMax": 1.999,
+      "desc": "Sec. 2.3 (citing Lange et al. 2019 Eq. 10): number of dominant follicles d = [gamma/kappa/xi^nu + 1 - eta]; Fig. 3 shows exactly one dominant follicle, so the index must lie in [1, 2)"
+    }
+  ]
+}

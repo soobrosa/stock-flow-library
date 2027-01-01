@@ -1,0 +1,158 @@
+{
+  "case": 84,
+  "domain": "1. Epidemiology / public health",
+  "name": "Basic discrete SIR (Euler difference equations, unit step), frequency-dependent transmission (measles example)",
+  "slug": "84-sir-measles-basic-discrete",
+  "source": {
+    "citation": "Barz, Furlanetto & Sasse (2026), Compartmental Epidemiological Models: Discussing Fundamental Elements via the SIR Model",
+    "url": "https://arxiv.org/abs/2609.21904",
+    "version": "v1",
+    "equationsUsed": "Eqs. 46-48 (basic discrete SIR, frequency-dependent: S_{n+1} = S_n - beta' S_n I_n / N, I_{n+1} = I_n + beta' S_n I_n / N - gamma I_n, R_{n+1} = R_n + gamma I_n), i.e. Euler steps of Eqs. 5-7 with Delta t = 1 (Eqs. 8-10); Eq. 52; Sec. 9.1 parameters beta' = 1.5, gamma = 0.12, S0 = 4999, I0 = 1, R0 = 0, N = 5000, T = 50 steps (days); reported result Sec. 9.1 / Fig. 2 (peak I about 83% of N on day 11). Confirmed against the authors' notebook sir_basic_discrete.ipynb (ref. [40]).",
+    "scope": "Direct transcription: the engine's euler solver with timeStep 1 reproduces the paper's difference equations step for step. S goes slightly negative around day 11 (the paper notes this in Sec. 9.3), so allows_negative is essential. peak_infectious / peak_update / observer_step are a measurement-only running-maximum observer (exact running max under euler with step 1). See candidate assessment.md."
+  },
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 50,
+    "timeStep": 1,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "susceptible",
+      "formula": "4999",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "infectious",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "recovered",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "infection",
+      "formula": "beta_prime * susceptible * infectious / population_n"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery",
+      "formula": "gamma * infectious"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta_prime",
+      "formula": "1.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "gamma",
+      "formula": "0.12"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "population_n",
+      "formula": "5000"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "basic_reproduction_number",
+      "formula": "beta_prime / gamma"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_population",
+      "formula": "susceptible + infectious + recovered"
+    },
+    {
+      "type": "Stock",
+      "name": "peak_infectious",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "peak_update",
+      "formula": "max(0, infectious - peak_infectious) / observer_step"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "observer_step",
+      "formula": "1"
+    }
+  ],
+  "flows": [
+    [
+      "susceptible",
+      "infection"
+    ],
+    [
+      "infection",
+      "infectious"
+    ],
+    [
+      "infectious",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "recovered"
+    ],
+    [
+      "peak_update",
+      "peak_infectious"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "peak_infectious",
+      "finalMin": 4050,
+      "finalMax": 4250,
+      "desc": "Sec. 9.1: the maximum number of infectious individuals reaches approximately 83% of the population on the eleventh day (Fig. 2 digitized: 0.831 at t = 11); band 81%-85% of N"
+    },
+    {
+      "variable": "susceptible",
+      "finalMin": -25,
+      "finalMax": 25,
+      "desc": "Fig. 2: S dips just below zero at day 11 (the basic discrete model can generate negative S, Sec. 9.3) and stays at about 0; band |S| <= 0.5% of N"
+    },
+    {
+      "variable": "infectious",
+      "finalMin": 10,
+      "finalMax": 60,
+      "desc": "Sec. 9 text: 'the epidemic is nearly over after approximately 50 days'; the paper's figure puts I(50)/N at about 0.005-0.008 (digitized), band 0.2%-1.2% of N"
+    },
+    {
+      "variable": "recovered",
+      "finalMin": 4925,
+      "finalMax": 4995,
+      "desc": "paper figure: R(50)/N is about 0.993-0.995 (digitized); band 98.5%-99.9% of N = 5000"
+    },
+    {
+      "variable": "total_population",
+      "finalMin": 4999.99,
+      "finalMax": 5000.01,
+      "desc": "Sec. 4: closed system, N = S + I + R constant (= S0 + I0 + R0 = 5000, Sec. 9.1)"
+    },
+    {
+      "variable": "basic_reproduction_number",
+      "finalMin": 12.49,
+      "finalMax": 12.51,
+      "desc": "Sec. 9.1: R'0 = beta'/gamma = 12.5 (Eq. 52)"
+    }
+  ]
+}

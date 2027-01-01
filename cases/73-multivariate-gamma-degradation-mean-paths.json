@@ -1,0 +1,261 @@
+{
+  "case": 73,
+  "domain": "11. Reliability & maintainability engineering",
+  "name": "Multivariate Gamma degradation with shared random effect and shared shock damage: mean degradation paths (NIST epoxy coating fit)",
+  "source": "Niu 2026, 'Reliability and Preventive Maintenance for Multivariate Gamma Degradation with Shared Random Effects and Cumulative Environmental Shock Damage', arXiv:2610.21079v1 (https://arxiv.org/abs/2610.21079); model Eq. (1)-(2) Y_k(t) = X_k(t) + Z(t), X_k | lambda ~ Ga(eta_k(t), lambda), Z | lambda ~ Ga(eta_0(t), lambda), lambda ~ Ga(omega, rho); mean E[Y_k(t)] = rho/(omega-1) [eta_k(t) + eta_0(t)] and covariance from Proposition 1 (Sec. 2); power-law shape functions eta_k(t) = beta_k t^alpha_k, eta_0(t) = t^alpha_0 (Sec. 7); Table 2 point estimates alpha_0 = 0.75795, alpha = (0.75509, 1.1504, 0.24904), beta = (0.70902, 0.19371, 0.13339), rho = 368.28, omega = 41484 for the 353 nm / 100% ND / 35 C / 25% RH coating condition (n = 4 units, K = 3 FTIR peaks at 1250, 1510, 2925 cm^-1); time in days, horizon to the final observation time t = 111.7 days (Sec. 7). Stocks are the deterministic MEAN paths E[X_k(t)] and E[Z(t)] (INFERRED normalisation: the paper's model is stochastic; the recipe carries only its first moments). Each flow is the expected Gamma-process increment per step, rho/(omega-1) [eta(t+dt) - eta(t)] / dt, matching the increment form Delta eta = eta(t_j) - eta(t_(j-1)) used in Sec. 4; forward Euler at dt = 0.1 day is INFERRED (the paper integrates nothing; Euler with the increment form telescopes to the closed-form mean exactly at grid times, whereas d eta/dt = alpha beta t^(alpha-1) is singular at t = 0 for alpha < 1). Correlation auxiliaries follow Proposition 1 (unconditional) and Eq. (1) given lambda (conditional). Reliability R(t), MTTF and the preventive-replacement optimum depend on the full distribution and are not represented; see candidate assessment.md",
+  "slug": "73-multivariate-gamma-degradation-mean-paths",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 111.7,
+    "timeStep": 0.1,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "mean_intrinsic_damage_1250",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "mean_intrinsic_damage_1510",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "mean_intrinsic_damage_2925",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "mean_shared_shock_damage",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "intrinsic_degradation_1250",
+      "formula": "mean_scale * (beta_1 * (time + increment_step) ^ alpha_1 - beta_1 * time ^ alpha_1) / increment_step"
+    },
+    {
+      "type": "FlowRate",
+      "name": "intrinsic_degradation_1510",
+      "formula": "mean_scale * (beta_2 * (time + increment_step) ^ alpha_2 - beta_2 * time ^ alpha_2) / increment_step"
+    },
+    {
+      "type": "FlowRate",
+      "name": "intrinsic_degradation_2925",
+      "formula": "mean_scale * (beta_3 * (time + increment_step) ^ alpha_3 - beta_3 * time ^ alpha_3) / increment_step"
+    },
+    {
+      "type": "FlowRate",
+      "name": "shock_damage_accumulation",
+      "formula": "mean_scale * ((time + increment_step) ^ alpha_0 - time ^ alpha_0) / increment_step"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha_0",
+      "formula": "0.75795"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha_1",
+      "formula": "0.75509"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha_2",
+      "formula": "1.1504"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "alpha_3",
+      "formula": "0.24904"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta_1",
+      "formula": "0.70902"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta_2",
+      "formula": "0.19371"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "beta_3",
+      "formula": "0.13339"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "rho",
+      "formula": "368.28"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "omega",
+      "formula": "41484"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "increment_step",
+      "formula": "0.1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mean_scale",
+      "formula": "rho / (omega - 1)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mean_degradation_1250",
+      "formula": "mean_intrinsic_damage_1250 + mean_shared_shock_damage"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mean_degradation_1510",
+      "formula": "mean_intrinsic_damage_1510 + mean_shared_shock_damage"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "mean_degradation_2925",
+      "formula": "mean_intrinsic_damage_2925 + mean_shared_shock_damage"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "shape_total_1250",
+      "formula": "mean_degradation_1250 / mean_scale"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "shape_total_1510",
+      "formula": "mean_degradation_1510 / mean_scale"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "shape_total_2925",
+      "formula": "mean_degradation_2925 / mean_scale"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "shape_shock",
+      "formula": "mean_shared_shock_damage / mean_scale"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "conditional_correlation_1250_1510",
+      "formula": "shape_shock / max(shape_total_1250 * shape_total_1510, 1e-12) ^ 0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "conditional_correlation_1250_2925",
+      "formula": "shape_shock / max(shape_total_1250 * shape_total_2925, 1e-12) ^ 0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "conditional_correlation_1510_2925",
+      "formula": "shape_shock / max(shape_total_1510 * shape_total_2925, 1e-12) ^ 0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "correlation_1250_1510",
+      "formula": "(shape_total_1250 * shape_total_1510 + shape_shock * (omega - 1)) / max(shape_total_1250 * (shape_total_1250 + omega - 1) * shape_total_1510 * (shape_total_1510 + omega - 1), 1e-12) ^ 0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "correlation_1250_2925",
+      "formula": "(shape_total_1250 * shape_total_2925 + shape_shock * (omega - 1)) / max(shape_total_1250 * (shape_total_1250 + omega - 1) * shape_total_2925 * (shape_total_2925 + omega - 1), 1e-12) ^ 0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "correlation_1510_2925",
+      "formula": "(shape_total_1510 * shape_total_2925 + shape_shock * (omega - 1)) / max(shape_total_1510 * (shape_total_1510 + omega - 1) * shape_total_2925 * (shape_total_2925 + omega - 1), 1e-12) ^ 0.5"
+    }
+  ],
+  "flows": [
+    [
+      "intrinsic_degradation_1250",
+      "mean_intrinsic_damage_1250"
+    ],
+    [
+      "intrinsic_degradation_1510",
+      "mean_intrinsic_damage_1510"
+    ],
+    [
+      "intrinsic_degradation_2925",
+      "mean_intrinsic_damage_2925"
+    ],
+    [
+      "shock_damage_accumulation",
+      "mean_shared_shock_damage"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "mean_degradation_1250",
+      "finalMin": 0.5328,
+      "finalMax": 0.5436,
+      "desc": "Sec. 7: by Proposition 1 the estimated mean degradation of Y1 (1250 cm^-1) at the final observation time t = 111.7 days is 0.5382 (band +/-1%)"
+    },
+    {
+      "variable": "mean_degradation_1510",
+      "finalMin": 0.7001,
+      "finalMax": 0.7143,
+      "desc": "Sec. 7: estimated mean degradation of Y2 (1510 cm^-1) at t = 111.7 days is 0.7072, the largest of the three PCs (band +/-1%)"
+    },
+    {
+      "variable": "mean_degradation_2925",
+      "finalMin": 0.3173,
+      "finalMax": 0.3237,
+      "desc": "Sec. 7: estimated mean degradation of Y3 (2925 cm^-1) at t = 111.7 days is 0.3205, the smallest of the three PCs (band +/-1%)"
+    },
+    {
+      "variable": "conditional_correlation_1250_1510",
+      "finalMin": 0.5113,
+      "finalMax": 0.5153,
+      "desc": "Sec. 7: estimated rho{Y1, Y2 | lambda} = 0.5133 (evaluation time not stated; t = 111.7 INFERRED, see assessment.md)"
+    },
+    {
+      "variable": "conditional_correlation_1250_2925",
+      "finalMin": 0.7605,
+      "finalMax": 0.7645,
+      "desc": "Sec. 7: estimated rho{Y1, Y3 | lambda} = 0.7625, the strongest pairwise dependence"
+    },
+    {
+      "variable": "conditional_correlation_1510_2925",
+      "finalMin": 0.6632,
+      "finalMax": 0.6672,
+      "desc": "Sec. 7: estimated rho{Y2, Y3 | lambda} = 0.6652"
+    },
+    {
+      "variable": "correlation_1250_1510",
+      "finalMin": 0.5121,
+      "finalMax": 0.5161,
+      "desc": "Sec. 7: unconditional rho{Y1, Y2} = 0.5141, only slightly above the conditional value because omega is large"
+    },
+    {
+      "variable": "correlation_1250_2925",
+      "finalMin": 0.7607,
+      "finalMax": 0.7647,
+      "desc": "Sec. 7: unconditional rho{Y1, Y3} = 0.7627"
+    },
+    {
+      "variable": "correlation_1510_2925",
+      "finalMin": 0.6635,
+      "finalMax": 0.6675,
+      "desc": "Sec. 7: unconditional rho{Y2, Y3} = 0.6655"
+    }
+  ]
+}

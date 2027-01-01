@@ -1,0 +1,264 @@
+{
+  "case": 79,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "MSKvd vascular compartment capacity: 10 Gy x 3, two days apart (collapse on a partly recovered vasculature)",
+  "slug": "79-vascular-collapse-3x10gy-every-2-days",
+  "source": "Pardo-Montero & Otero-Casal 2026, 'A compartmental radiobiological model of vascular damage and indirect cell death in hypofractionated radiotherapy', arXiv:2612.10932v1 [physics.med-ph] (https://arxiv.org/abs/2612.10932). Scenario: Fig. 1C (10 Gy x 3 at t = 0, 2, 4 d). Transcribed: the MSKvd compartment-capacity sub-model of Sec. 2.3, Eq. (12) dQ/dt = -(Q0 - Qmin)/tmin + mu (1 - Q/QMAX) Q while t - t0 < tmin, else mu (1 - Q/QMAX) Q, with the Hill collapse of Eq. (13) Qmin = Q0 (1 - D^m/(D^m + D50^m)); Q0 = Q(t0) is reset at each fraction delivery time t0 and QMAX = Q(t = 0) (Sec. 2.3 text); Fig. 1 parameters tmin = 1 d, mu = 0.462 d^-1, m = 2; relative capacity Q(0) = QMAX = 1 as plotted in Fig. 1 (same equation for compartments P and I, Sec. 2.3). INFERRED: (i) D50 = 15 Gy, NOT the 10 Gy printed in the Fig. 1 caption: at D = D50 Eq. (13) gives a 50% collapse, and dQ/dt <= -0.5 + mu/4 bounds Q(1 d) <= 0.62 for any 10 Gy fraction, which contradicts the plotted 10 Gy troughs of about 0.748 (Fig. 1B/C); the 2 Gy x 35 plateau of Fig. 1D (0.962) equals the quasi-steady balance 1 - h/(mu tmin) only for h = 4/229 (D50 = 15 Gy, 0.917 for 10 Gy); 15 Gy is one of the Table 1 reference values and a free (D50, m) fit to 30 digitized Fig. 1 points returns exactly (15, 2); (ii) the paper gives no solver or step for Fig. 1, so forward Euler with dt = 0.01 d is chosen (the capacity_at_last_fraction sample-and-hold of Q0 = Q(t0) is exact under Euler; dt = 0.001 changes results by < 0.001); (iii) the fraction schedule is encoded as evenly spaced fractions starting at t = 0 (last_fraction_time); (iv) collapse and recovery are separate non-negative flows; capacity_at_last_fraction and capacity_at_day_* are accounting stocks (not in the paper) that hold Q0 and record Q at the digitized times. Out of scope: the cell-population MSK/MSKvd ODEs (Eqs. 3-11, 15) and the Song et al. fit (Table 2), whose compartment-reorganisation rule is only described verbally. See candidate assessment.md",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.01,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "compartment_capacity",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "capacity_at_last_fraction",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "capacity_at_day_2",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "capacity_at_day_3",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "capacity_at_day_5",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "vascular_collapse",
+      "formula": "if(in_collapse_window > 0.5, (collapse_reference_capacity - minimum_capacity) / collapse_duration, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "vascular_recovery",
+      "formula": "recovery_rate * (1 - compartment_capacity / maximum_capacity) * compartment_capacity"
+    },
+    {
+      "type": "FlowRate",
+      "name": "reference_capacity_raise",
+      "formula": "if(fraction_step > 0.5, max(0, compartment_capacity - capacity_at_last_fraction) / time_step, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "reference_capacity_drop",
+      "formula": "if(fraction_step > 0.5, max(0, capacity_at_last_fraction - compartment_capacity) / time_step, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery_until_day_2",
+      "formula": "if(time < 2 - half_step, vascular_recovery, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "collapse_until_day_2",
+      "formula": "if(time < 2 - half_step, vascular_collapse, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery_until_day_3",
+      "formula": "if(time < 3 - half_step, vascular_recovery, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "collapse_until_day_3",
+      "formula": "if(time < 3 - half_step, vascular_collapse, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "recovery_until_day_5",
+      "formula": "if(time < 5 - half_step, vascular_recovery, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "collapse_until_day_5",
+      "formula": "if(time < 5 - half_step, vascular_collapse, 0)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "dose_per_fraction",
+      "formula": "10"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "number_of_fractions",
+      "formula": "3"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "fraction_interval",
+      "formula": "2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "collapse_duration",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "recovery_rate",
+      "formula": "0.462"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "d50",
+      "formula": "15"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "hill_exponent",
+      "formula": "2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "maximum_capacity",
+      "formula": "1"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "time_step",
+      "formula": "0.01"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "half_step",
+      "formula": "time_step / 2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "last_fraction_time",
+      "formula": "min(floor((time + half_step) / fraction_interval), number_of_fractions - 1) * fraction_interval"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "time_since_last_fraction",
+      "formula": "time - last_fraction_time"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "fraction_step",
+      "formula": "if(time_since_last_fraction < half_step, 1, 0)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "in_collapse_window",
+      "formula": "if(time_since_last_fraction < collapse_duration - half_step, 1, 0)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "collapse_reference_capacity",
+      "formula": "if(fraction_step > 0.5, compartment_capacity, capacity_at_last_fraction)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "collapsed_fraction",
+      "formula": "dose_per_fraction ^ hill_exponent / (dose_per_fraction ^ hill_exponent + d50 ^ hill_exponent)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "minimum_capacity",
+      "formula": "collapse_reference_capacity * (1 - collapsed_fraction)"
+    }
+  ],
+  "flows": [
+    [
+      "vascular_recovery",
+      "compartment_capacity"
+    ],
+    [
+      "compartment_capacity",
+      "vascular_collapse"
+    ],
+    [
+      "reference_capacity_raise",
+      "capacity_at_last_fraction"
+    ],
+    [
+      "capacity_at_last_fraction",
+      "reference_capacity_drop"
+    ],
+    [
+      "recovery_until_day_2",
+      "capacity_at_day_2"
+    ],
+    [
+      "capacity_at_day_2",
+      "collapse_until_day_2"
+    ],
+    [
+      "recovery_until_day_3",
+      "capacity_at_day_3"
+    ],
+    [
+      "capacity_at_day_3",
+      "collapse_until_day_3"
+    ],
+    [
+      "recovery_until_day_5",
+      "capacity_at_day_5"
+    ],
+    [
+      "capacity_at_day_5",
+      "collapse_until_day_5"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "capacity_at_day_2",
+      "finalMin": 0.805,
+      "finalMax": 0.835,
+      "desc": "Fig. 1C: partial recovery to about 0.820 when the second fraction is delivered at t = 2 d; digitized from Fig. 1 (arXiv HTML fig1_prima.png; 1 px = 0.0027 capacity units; range = reading +/- about 0.015 for pixel and line-width error)"
+    },
+    {
+      "variable": "capacity_at_day_3",
+      "finalMin": 0.645,
+      "finalMax": 0.675,
+      "desc": "Fig. 1C second trough about 0.659 at t = 3 d (Q0 = Q(2 d), so the collapse is proportionally smaller in absolute terms); digitized from Fig. 1 (arXiv HTML fig1_prima.png; 1 px = 0.0027 capacity units; range = reading +/- about 0.015 for pixel and line-width error)"
+    },
+    {
+      "variable": "capacity_at_day_5",
+      "finalMin": 0.605,
+      "finalMax": 0.64,
+      "desc": "Fig. 1C deepest (third) trough about 0.622 at t = 5 d; digitized from Fig. 1 (arXiv HTML fig1_prima.png; 1 px = 0.0027 capacity units; range = reading +/- about 0.015 for pixel and line-width error)"
+    },
+    {
+      "variable": "capacity_at_last_fraction",
+      "finalMin": 0.735,
+      "finalMax": 0.765,
+      "desc": "Fig. 1C: Q(t0 = 4 d) about 0.749 just before the third fraction; this is the running Q0 = Q(t0) of Sec. 2.3; digitized from Fig. 1 (arXiv HTML fig1_prima.png; 1 px = 0.0027 capacity units; range = reading +/- about 0.015 for pixel and line-width error)"
+    },
+    {
+      "variable": "compartment_capacity",
+      "finalMin": 0.995,
+      "finalMax": 1.0001,
+      "desc": "Fig. 1C: capacity is back at QMAX = 1 from about day 20 to day 40"
+    }
+  ]
+}

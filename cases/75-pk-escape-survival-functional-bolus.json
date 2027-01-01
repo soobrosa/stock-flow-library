@@ -1,0 +1,325 @@
+{
+  "case": 75,
+  "domain": "7. Pharmacokinetics / physiology",
+  "name": "Stochastic pharmacokinetic escape: Feller survival functional of a tumor micro-cluster under an exponentially decaying bolus (Bernal-Alvarado et al. Fig. 1)",
+  "source": "Bernal-Alvarado, Delepine & Delepine 2026, 'Stochastic Pharmacokinetic Escape: A Field-Theoretic Approach to Fluctuation-Induced Tumor Relapse', arXiv:2608.15356v1 (https://arxiv.org/abs/2608.15356). DIRECT TRANSCRIPTION: Sec. IV, sanctuary-site Feller reduction with immune fields absorbed (N = T = 0): effective drift lambda(t) = a1 - b_tau D(t) (Eq. 28), corrected noise strength sigma(t) = a1 + b_tau D(t) (Eq. 26), survival probability P_surv(t) = 1 - exp(-2 C_ini / Lambda(t)) (Eq. 31), noise-integrated survival functional Lambda(t) = int_0^t sigma(s) exp(-int_s^t lambda(u) du) ds (Eq. 32) as printed, leading-order functional Lambda_0(t) = a1 int_0^t exp(-int_s^t lambda) ds (Eq. 37), bolus drug profile D(t) = D0 exp(-C0 t) (Eq. 34), closed form Lambda = 2 Lambda_0 - 1 + exp(-a1 t + (b_tau D0 / C0)(1 - exp(-C0 t))) (Eq. 38); parameters D0 = 5, C0 = 0.18, a1 = 0.22, b_tau = 0.060, C_ini = 2 (Fig. 1 caption; a1, b_tau, C0 also in Table IV); time and drug units dimensionless as in the paper. INFERRED/NORMALIZED: (i) Eq. (32) is integrated as the equivalent initial-value problem dLambda/dt = sigma(t) - lambda(t) Lambda, Lambda(0) = 0 (Leibniz rule on Eq. 32; likewise dLambda_0/dt = a1 - lambda Lambda_0), and Eq. (34) as the stock D with clearance outflow C0 D from D(0) = D0; (ii) the net term -lambda Lambda changes sign when lambda crosses zero (t ~ 1.72), so it is split into a non-negative amplification inflow max(0, -lambda) Lambda and an attenuation outflow max(0, lambda) Lambda; (iii) horizon 0..80 from the Fig. 1 time axis; the paper evaluates Fig. 1 by closed form and quadrature, so solver rk4 with dt = 0.02 (the Table IV time step) is chosen here; (iv) exp(x) is written euler_number ^ x, and P_surv uses max(Lambda, 1e-12) so the t = 0 value is the limit P_surv = 1 instead of a division by zero; (v) elapsed_time is a clock stock so the Eq. (38) closed form is evaluated consistently inside RK4 stages; (vi) negative_drift_duration, eq38_residual_integral, survival_functional_peak, leading_order_peak and survival_probability_trough are accounting stocks for the checks only (running extremes use a relaxation gain of 50 per time unit) and never feed back into the dynamics. See candidate assessment.md",
+  "slug": "75-pk-escape-survival-functional-bolus",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 80,
+    "timeStep": 0.02,
+    "solver": "rk4"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "active_drug",
+      "formula": "initial_drug_concentration",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "survival_functional",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "leading_order_functional",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "elapsed_time",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "negative_drift_duration",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "eq38_residual_integral",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "survival_functional_peak",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "leading_order_peak",
+      "formula": "0",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "survival_probability_trough",
+      "formula": "1",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "drug_clearance",
+      "formula": "drug_decay_rate * active_drug"
+    },
+    {
+      "type": "FlowRate",
+      "name": "noise_accumulation",
+      "formula": "noise_strength"
+    },
+    {
+      "type": "FlowRate",
+      "name": "functional_amplification",
+      "formula": "max(0, -effective_drift) * survival_functional"
+    },
+    {
+      "type": "FlowRate",
+      "name": "functional_attenuation",
+      "formula": "max(0, effective_drift) * survival_functional"
+    },
+    {
+      "type": "FlowRate",
+      "name": "leading_noise_accumulation",
+      "formula": "tumor_growth_rate"
+    },
+    {
+      "type": "FlowRate",
+      "name": "leading_amplification",
+      "formula": "max(0, -effective_drift) * leading_order_functional"
+    },
+    {
+      "type": "FlowRate",
+      "name": "leading_attenuation",
+      "formula": "max(0, effective_drift) * leading_order_functional"
+    },
+    {
+      "type": "FlowRate",
+      "name": "clock_advance",
+      "formula": "1"
+    },
+    {
+      "type": "FlowRate",
+      "name": "negative_drift_accrual",
+      "formula": "if(effective_drift < 0, 1, 0)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "residual_accrual",
+      "formula": "max(eq38_residual, -eq38_residual)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "peak_rise",
+      "formula": "tracker_gain * max(0, survival_functional - survival_functional_peak)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "leading_peak_rise",
+      "formula": "tracker_gain * max(0, leading_order_functional - leading_order_peak)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "trough_fall",
+      "formula": "tracker_gain * max(0, survival_probability_trough - survival_probability)"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "tumor_growth_rate",
+      "formula": "0.22"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "drug_cytotoxicity_tumor",
+      "formula": "0.060"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "initial_drug_concentration",
+      "formula": "5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "drug_decay_rate",
+      "formula": "0.18"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "initial_cluster_size",
+      "formula": "2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "effective_drift",
+      "formula": "tumor_growth_rate - drug_cytotoxicity_tumor * active_drug"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "noise_strength",
+      "formula": "tumor_growth_rate + drug_cytotoxicity_tumor * active_drug"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "euler_number",
+      "formula": "2.718281828459045"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "functional_floor",
+      "formula": "0.000000000001"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "survival_probability",
+      "formula": "1 - euler_number ^ (-2 * initial_cluster_size / max(survival_functional, functional_floor))"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "eq38_boundary_term",
+      "formula": "euler_number ^ (-tumor_growth_rate * elapsed_time + drug_cytotoxicity_tumor * initial_drug_concentration / drug_decay_rate * (1 - euler_number ^ (-drug_decay_rate * elapsed_time)))"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "eq38_closed_form",
+      "formula": "2 * leading_order_functional - 1 + eq38_boundary_term"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "eq38_residual",
+      "formula": "survival_functional - eq38_closed_form"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "tracker_gain",
+      "formula": "50"
+    }
+  ],
+  "flows": [
+    [
+      "active_drug",
+      "drug_clearance"
+    ],
+    [
+      "noise_accumulation",
+      "survival_functional"
+    ],
+    [
+      "functional_amplification",
+      "survival_functional"
+    ],
+    [
+      "survival_functional",
+      "functional_attenuation"
+    ],
+    [
+      "leading_noise_accumulation",
+      "leading_order_functional"
+    ],
+    [
+      "leading_amplification",
+      "leading_order_functional"
+    ],
+    [
+      "leading_order_functional",
+      "leading_attenuation"
+    ],
+    [
+      "clock_advance",
+      "elapsed_time"
+    ],
+    [
+      "negative_drift_accrual",
+      "negative_drift_duration"
+    ],
+    [
+      "residual_accrual",
+      "eq38_residual_integral"
+    ],
+    [
+      "peak_rise",
+      "survival_functional_peak"
+    ],
+    [
+      "leading_peak_rise",
+      "leading_order_peak"
+    ],
+    [
+      "survival_probability_trough",
+      "trough_fall"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "survival_functional",
+      "finalMin": 0.995,
+      "finalMax": 1.005,
+      "desc": "Fig. 1a and caption: Lambda(t) relaxes to the asymptotic plateau Lambda(inf) ~ 1.000 (marked line), reached well before t = 80"
+    },
+    {
+      "variable": "leading_order_functional",
+      "finalMin": 0.995,
+      "finalMax": 1.005,
+      "desc": "Sec. IV: Lambda(inf) = 2 Lambda_0(inf) - 1 with Lambda(inf) ~ 1.000, so Lambda_0 also plateaus at ~1.000 (Fig. 1a dotted curve merges with Lambda by t ~ 50)"
+    },
+    {
+      "variable": "survival_probability",
+      "finalMin": 0.978,
+      "finalMax": 0.985,
+      "desc": "Eq. (33) with Lambda(inf) ~ 1.000 and C_ini = 2: P_surv(inf) = 1 - exp(-4) ~ 0.982; Fig. 1b plateau just below 1 (~0.98)"
+    },
+    {
+      "variable": "survival_functional_peak",
+      "finalMin": 1.92,
+      "finalMax": 2.12,
+      "desc": "Fig. 1a (figure-read): Lambda(t) overshoots to a maximum of ~2.02 near t ~ 8 before relaxing to 1"
+    },
+    {
+      "variable": "leading_order_peak",
+      "finalMin": 1.18,
+      "finalMax": 1.32,
+      "desc": "Fig. 1a (figure-read): the leading-order Lambda_0(t) peaks at ~1.25 near t ~ 11, below Lambda(t) (Lambda > Lambda_0 at all finite t, Sec. IV)"
+    },
+    {
+      "variable": "survival_probability_trough",
+      "finalMin": 0.84,
+      "finalMax": 0.88,
+      "desc": "Fig. 1b (figure-read): P_surv(t) dips to a minimum of ~0.86 near t ~ 8 (where Lambda peaks) before recovering to its plateau"
+    },
+    {
+      "variable": "negative_drift_duration",
+      "finalMin": 1.65,
+      "finalMax": 1.8,
+      "desc": "Eq. (35): lambda(t) = a1 - b_tau D0 exp(-C0 t) is negative early because b_tau D0 = 0.3 > a1 = 0.22 and turns positive at t = ln(b_tau D0 / a1) / C0 = 1.72"
+    },
+    {
+      "variable": "eq38_residual_integral",
+      "finalMax": 0.0001,
+      "desc": "Eq. (38) and Fig. 1a inset: the closed form 2 Lambda_0 - 1 + exp(-a1 t + (b_tau D0/C0)(1 - exp(-C0 t))) equals Eq. (32) exactly (paper: max relative deviation < 3e-15 against quadrature), so the time-integrated |residual| over 0..80 is pure integration error"
+    }
+  ]
+}
