@@ -50,6 +50,7 @@ What local verification established before writing the workflow:
 | 2. extract | `ubuntu-latest` | droid CLI headless with the loop prompt: reads today's report, picks gate-passing papers (max 3, 1 per family), scaffolds `candidates/`, reads each PDF, transcribes a `cases/*.json` recipe + `assessment.md` | `FACTORY_API_KEY` repo secret |
 | 3. validate | `macos-latest` | provisions the poietic CLI (below), installs poietic-mcp, runs `scripts/build_model.mjs` on each candidate recipe; failures keep their classification and logs | none |
 | 4. promote | `ubuntu-latest` | commits every PASS recipe into `cases/` via `scripts/promote_candidates.mjs` (renumbered, notes.md line) and comments the outcome on the tracking issue | `contents: write` |
+| 5. backfill-sweep | `macos-latest` | separate `backfill-promote.yml` workflow, daily: downloads the parked `candidates-` artifacts and recorded PASS verdicts of all `arxiv-extract` runs from the last 30 days, re-validates recipes that never got a verdict (runner shortage, job-level failure), promotes via the same idempotent script, comments on the tracking issue | `actions: read`, `contents: write` |
 
 ## Auto-promotion policy
 
@@ -64,6 +65,14 @@ step is mechanical renumbering (`case` integer, `N-` slug prefix, file
 rename) plus a `reports/arxiv/notes.md` line. FAILs and job-level failures
 stay parked in the CI artifacts for review. Rollback is a plain `git revert`
 of the promote commit.
+
+Coverage of the promote job is per-run: it only sees the run that produced it.
+The daily backfill sweep (job 5) covers everything else — candidates parked
+before auto-promotion went live, and candidates from runs whose validate job
+died before checking (e.g. macOS runner shortage). It trusts a recorded PASS
+verdict and re-validates anything without one, so no candidate ever depends on
+a manual local run to reach `cases/`. Its window is 30 days, inside the
+60-day artifact retention; past that the artifacts are gone entirely.
 
 Triggering: job 2+3 run on `workflow_dispatch` (with optional `arxiv_id` input)
 while staged; only attach them to the daily schedule after they reproduce the
