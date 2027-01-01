@@ -19,3 +19,5 @@
 2026-12-12: promoted all 8 CI-validated candidates parked on the tracking issue: 2610.41042 ZEHV truck-fleet transition -> case 63 (waiting since Dec 5); 2610.11253 oral/IV one-compartment PK pair (Shetty & Braga-Neto) -> cases 64-65 (bioavailability design, flip-flop); 2610.10922 snowball EBM triad -> cases 66-68 (seasonal deglaciation, runaway, perennial ice). Candidate-era slug/case fields renumbered to promoted numbering. Library now 33 cases (36-68), all passing make.
 2026-12-31: auto-promoted from CI run 52985148156 (arXiv 2609.20430) -> cases/69-transoceanic-voyage-crew-health-p0-10.json
 2026-12-31: auto-promoted from CI run 52985148156 (arXiv 2609.20430) -> cases/70-transoceanic-voyage-crew-health-p0-15.json
+2027-01-01: auto-promoted from CI run 53157560360 (arXiv 2609.18609) -> cases/71-three-trophic-food-chain-mean-field-coexistence.json
+2027-01-01: auto-promoted from CI run 53157560360 (arXiv 2609.18609) -> cases/72-three-trophic-food-chain-mean-field-top-predator-exclusion.json

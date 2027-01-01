@@ -1,0 +1,198 @@
+{
+  "case": 71,
+  "domain": "3. Ecology & resource management",
+  "name": "Three-trophic food chain, mean-field density map with strong top predator (Massoni et al. Eq. 4-5, Fig. 2, h_z = 1.0)",
+  "source": "Massoni, Menezes, de Aguiar & Araujo 2026, 'Optimum foraging area in a three-trophic food chain', arXiv:2609.18609v1 (https://arxiv.org/abs/2609.18609); mean-field closure (q_{a|b} -> a^t, Sec. 2.2 below Eq. (5)) of the single-site density map Eq. (4) with transition probabilities Eq. (2) and closure functions Eq. (5), reduced to the no-mutation monomorphic case of Fig. 2 (mu_y = mu_z = 0, second foraging type absent: y2 = z2 = 0, so psi*phi_i = Phi and Phi = 1 - (1 - h q)^v); trade-off h_A = g_A / v_A from Eq. (1); h_x = 0.5, d_y = 0.15, d_z = 0.2 from Sec. 2.3; v_x = 4 nearest neighbours from Sec. 2.2; v_y = v_z = 4 and g_y = 1.2 (h_y = 0.3) from the Fig. 2 caption; h_z = 1.0 (g_z = 4) is one sampled point of the Fig. 2 x-axis (h_z = 0.10..1.00, step 0.02, read from the Fig. 2 SVG); Eq. (4) is a discrete-time map, transcribed exactly as Euler with timestep 1 (one map iteration per time unit); run length 10^4 iterations from the Fig. 2 caption transient of 10^4 MCS; initial densities are NOT reported in the paper: x = y = z = 0.25 is an inferred neutral interior start (the reported quantity is the converged density); checks digitized from the mean-field (triangle) series of the Fig. 2 SVG; see candidate assessment.md",
+  "slug": "71-three-trophic-food-chain-mean-field-coexistence",
+  "simulation": {
+    "startTime": 0,
+    "finalTime": 10000,
+    "timeStep": 1,
+    "solver": "euler"
+  },
+  "nodes": [
+    {
+      "type": "Stock",
+      "name": "prey",
+      "formula": "0.25",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "mesopredator",
+      "formula": "0.25",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "Stock",
+      "name": "top_predator",
+      "formula": "0.25",
+      "extra": {
+        "allows_negative": true
+      }
+    },
+    {
+      "type": "FlowRate",
+      "name": "prey_colonization",
+      "formula": "empty_sites * (1 - (1 - h_x * prey) ^ v_x)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "mesopredator_predation",
+      "formula": "prey * (1 - (1 - h_y * mesopredator) ^ v_y)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "top_predation",
+      "formula": "mesopredator * (1 - d_y) * (1 - (1 - h_z * top_predator) ^ v_z)"
+    },
+    {
+      "type": "FlowRate",
+      "name": "mesopredator_death",
+      "formula": "d_y * mesopredator"
+    },
+    {
+      "type": "FlowRate",
+      "name": "top_predator_death",
+      "formula": "d_z * top_predator"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "empty_sites",
+      "formula": "1 - prey - mesopredator - top_predator"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "h_x",
+      "formula": "0.5"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "v_x",
+      "formula": "4"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "d_y",
+      "formula": "0.15"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "d_z",
+      "formula": "0.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "v_y",
+      "formula": "4"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "v_z",
+      "formula": "4"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "g_y",
+      "formula": "1.2"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "g_z",
+      "formula": "4"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "h_y",
+      "formula": "g_y / v_y"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "h_z",
+      "formula": "g_z / v_z"
+    },
+    {
+      "type": "Auxiliary",
+      "name": "total_occupancy",
+      "formula": "prey + mesopredator + top_predator + empty_sites"
+    }
+  ],
+  "flows": [
+    [
+      "prey_colonization",
+      "prey"
+    ],
+    [
+      "prey",
+      "mesopredator_predation"
+    ],
+    [
+      "mesopredator_predation",
+      "mesopredator"
+    ],
+    [
+      "mesopredator",
+      "top_predation"
+    ],
+    [
+      "top_predation",
+      "top_predator"
+    ],
+    [
+      "mesopredator",
+      "mesopredator_death"
+    ],
+    [
+      "top_predator",
+      "top_predator_death"
+    ]
+  ],
+  "checks": [
+    {
+      "variable": "prey",
+      "finalMin": 0.6064,
+      "finalMax": 0.6104,
+      "desc": "Fig. 2a mean-field (triangle) series at h_z = 1.0: X = 0.6084 (SVG-digitized, +/- 0.002); prey density increases monotonically with h_z (Sec. 3)"
+    },
+    {
+      "variable": "mesopredator",
+      "finalMin": 0.0816,
+      "finalMax": 0.0856,
+      "desc": "Fig. 2b mean-field series at h_z = 1.0: Y = 0.0836 (SVG-digitized, +/- 0.002)"
+    },
+    {
+      "variable": "top_predator",
+      "finalMin": 0.2292,
+      "finalMax": 0.2332,
+      "desc": "Fig. 2c mean-field series at h_z = 1.0: Z = 0.2312 (SVG-digitized, +/- 0.002); three-trophic coexistence state"
+    },
+    {
+      "variable": "empty_sites",
+      "finalMin": 0.0748,
+      "finalMax": 0.0788,
+      "desc": "u = 1 - X - Y - Z = 1 - 0.6084 - 0.0836 - 0.2312 = 0.0768 from the Fig. 2 mean-field readings and Eq. (4) closure (+/- 0.002)"
+    },
+    {
+      "variable": "h_y",
+      "finalMin": 0.2999,
+      "finalMax": 0.3001,
+      "desc": "Fig. 2 caption: g_y = 1.2 with v_y = 4 'results in h_y = 0.3' (Eq. (1))"
+    },
+    {
+      "variable": "h_z",
+      "finalMin": 0.9999,
+      "finalMax": 1.0001,
+      "desc": "Fig. 2 x-axis point h_z = 1.0 (h_z = g_z / v_z, Eq. (1))"
+    },
+    {
+      "variable": "total_occupancy",
+      "finalMin": 0.9999,
+      "finalMax": 1.0001,
+      "desc": "Eq. (4): u = 1 - x - y1 - y2 - z1 - z2, densities are occupancy probabilities summing to 1"
+    }
+  ]
+}
