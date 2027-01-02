@@ -110,10 +110,18 @@ jobs:
 
       - name: Validate recipes without a recorded verdict
         # FAILs do not fail the sweep: they stay parked for review, same as
-        # the per-run validate job.
+        # the per-run validate job. Recipes whose paper already has a case
+        # are skipped: old runs' models- artifacts predate
+        # validation-results.txt uploads, so without this pre-pass the sweep
+        # would re-validate the whole library every day.
         run: |
           for recipe in $(find candidates -name '*.json' -path '*/cases/*'); do
             grep -qF "PASS $recipe" sweep/validation-results.txt && continue
+            arxiv_id=$(echo "$recipe" | cut -d/ -f3)
+            if grep -q "arxiv.org/abs/$arxiv_id" cases/*.json 2>/dev/null; then
+              echo "=== paper already in library, skipping: $recipe"
+              continue
+            fi
             echo "=== no recorded verdict, validating: $recipe"
             if POIETIC_MCP_SERVER="$POIETIC_MCP_SERVER" POIETIC_BIN="$POIETIC_BIN" \
                node scripts/build_model.mjs "$recipe"; then
